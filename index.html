@@ -261,6 +261,10 @@ svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 .evo div{text-align:center}
 .evo svg{width:100%;height:auto;max-height:96px;opacity:0;animation:rise .5s forwards}
 .evo div:nth-child(2) svg{animation-delay:.1s}.evo div:nth-child(3) svg{animation-delay:.2s}.evo div:nth-child(4) svg{animation-delay:.3s}.evo div:nth-child(5) svg{animation-delay:.4s}
+.evo .locked svg{filter:brightness(0);opacity:.16}
+@media (prefers-color-scheme:dark){.evo .locked svg{filter:brightness(0) invert(1);opacity:.14}}
+.evo .locked span b{color:var(--muted)}
+.evo .cur svg{filter:drop-shadow(0 0 6px var(--accent-soft))}
 .evo span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px;hyphens:manual;-webkit-hyphens:manual}
 .evo span b{display:block;color:var(--accent);font:400 8px/1.6 "Press Start 2P",monospace}
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
@@ -345,13 +349,13 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
       <div class="evo" id="evo"></div>
 
       <div class="ab">
-        <div class="a"><span class="pxl">Точка А</span><b>Сейчас</b><p>Не знаю, что продавать. Нет продукта, нет системы, нет денег с онлайна.</p></div>
-        <div class="b"><span class="pxl">Точка Б</span><b>Через 3 дня</b><p>Свой продукт, проверенный спросом. Оплата, воронка, контент и понятный план, что делать дальше.</p></div>
+        <div class="a"><span class="pxl">Точка А</span><b>Сейчас</b><p>Хочу начать зарабатывать в интернете, но не знаю, что продавать. Нет продукта, нет системы, нет денег в онлайне.</p></div>
+        <div class="b"><span class="pxl">Точка Б</span><b>Через 3 дня</b><p>Есть свой цифровой продукт, воронка продаж, контент и первые результаты. Понятный план, что делать дальше, и понимание, как расти.</p></div>
       </div>
 
       <div class="quest">
         <span class="pxl">Главная миссия</span>
-        <p>Создать цифровой продукт, запустить его и заработать на нём реальные деньги. Каждая выполненная задача даёт опыт, каждая продажа меняет жизнь твоего персонажа.</p>
+        <p>Создать цифровой продукт, запустить его и заработать на нём реальные деньги. Каждая выполненная задача даёт опыт, а каждая продажа меняет жизнь твоего персонажа и твою жизнь в реальном времени.</p>
       </div>
 
       <div class="road">
@@ -927,8 +931,11 @@ function renderRoad(){
   $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
   $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
   const sx=S.p.sex||"m";
-  const shy=n=>esc(n).replace("Исследо","Исследо&shy;").replace("Предпри","Предпри&shy;").replace("Созда","Созда&shy;").replace("Марке","Марке&shy;");
-  $("#evo").innerHTML=[1,2,3,4,5].map(l=>`<div>${charSVG(sx,l)}<span><b>LV${l}</b>${shy(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`).join("");
+  const shy=n=>esc(n).replace("Исследо","Исследо&shy;").replace("Предпри","Предпри&shy;").replace("Созда","Созда&shy;").replace("Покори","Покори&shy;");
+  const cur=level();
+  $("#evo").innerHTML=[1,2,3,4,5].map(l=>l<=cur
+    ? `<div class="${l===cur?"cur":""}">${charSVG(sx,l)}<span><b>LV${l}</b>${shy(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`
+    : `<div class="locked">${charSVG(sx,l)}<span><b>LV${l}</b>???</span></div>`).join("");
 }
 
 /* ================= TIMER ================= */
@@ -977,7 +984,7 @@ const LEVELS = [
   {m:"Новичок", f:"Новичок", d:"Пока ничего не понимаю, но хочу свой продукт"},
   {m:"Исследователь", f:"Исследовательница", d:"Нашёл идею, на которую есть спрос, и подключил оплату"},
   {m:"Создатель", f:"Создательница", d:"Собрал свой продукт и воронку в боте"},
-  {m:"Маркетолог", f:"Маркетолог", d:"Запустил контент, люди идут в воронку"},
+  {m:"Покоритель", f:"Покорительница", d:"Запустил контент, люди идут в воронку"},
   {m:"Предприниматель", f:"Предпринимательница", d:"Продаёт, считает цифры и масштабирует связку"}
 ];
 const TIERS = [
@@ -993,69 +1000,132 @@ function cash(){ return S.sales.reduce((s,x)=>s+x.sum,0); }
 function tierOf(c){ let t=0; TIERS.forEach((x,i)=>{ if(x.sum>0 && c>=x.sum) t=i; }); return t; }
 function tier(){ return tierOf(cash()); }
 
-/* Pixel sprites are drawn from rectangles on a 24×32 grid. */
-const SKIN="#F2C29B", SKIN2="#E0A57E", INK="#22191A", MOUTH="#B5554C";
-function charRects(sex,l){
-  const R=[], r=(x,y,w,h,c)=>R.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
-  const f = sex==="f", hair = f?"#7B3F22":"#3B2A20", acc = f?"#E0569B":"#1F9D72";
-  const O = [
-    {top:"#9AA0A6", pants:"#4A5568", shoes:"#2D2D2D"},
-    {top:acc, pants:"#3B4A6B", shoes:"#F4F4F4"},
-    {top:"#F4F6F8", pants:"#2F3B52", shoes:"#3A2A20", skirt:f?"#6D5BD0":null},
-    {top:f?"#9D2C6B":"#2C5F8A", pants:"#1F2937", shoes:"#111827", skirt:f?"#1F2937":null},
-    {top:f?"#B0124F":"#1E2433", pants:"#1E2433", shoes:"#0B0B0B", skirt:f?"#B0124F":null}
-  ][l-1];
-  r(5,31,14,1,"rgba(0,0,0,.18)");
-  if(O.skirt){ const long=l===5; r(7,22,10,long?7:4,O.skirt); if(long){ r(9,29,2,1,SKIN); r(13,29,2,1,SKIN); } else { r(9,26,2,4,SKIN); r(13,26,2,4,SKIN); } }
-  else { r(8,22,3,8,O.pants); r(13,22,3,8,O.pants); }
-  r(7,30,4,1,O.shoes); r(13,30,4,1,O.shoes);
-  r(7,13,10,9,O.top); r(6,13,1,2,O.top); r(17,13,1,2,O.top);
-  r(5,14,2,7,O.top); r(17,14,2,7,O.top); r(5,21,2,1,SKIN); r(17,21,2,1,SKIN);
-  r(11,12,2,1,SKIN2);
-  r(8,4,8,8,SKIN); r(8,11,8,1,SKIN2); r(7,7,1,2,SKIN); r(16,7,1,2,SKIN);
-  if(f){ r(7,2,10,3,hair); r(6,4,2,10,hair); r(16,4,2,10,hair); r(8,5,2,1,hair); if(l===1){ r(17,1,1,2,hair); r(6,2,1,1,hair); } }
-  else { r(8,2,8,2,hair); r(7,3,2,3,hair); r(15,3,2,2,hair); r(9,4,4,1,hair); if(l===1){ r(10,1,1,1,hair); r(13,1,2,1,hair); } }
-  r(10,7,1,2,INK); r(13,7,1,2,INK);
-  if(l===1){ r(9,6,2,1,hair); r(13,6,2,1,hair); r(11,10,2,1,MOUTH); }
-  else { r(10,9,1,1,MOUTH); r(11,10,2,1,MOUTH); r(13,9,1,1,MOUTH); }
-  if(f){ r(9,9,1,1,"#F29CA3"); r(14,9,1,1,"#F29CA3"); }
-  if(l===1){ // hoodie strings + question mark
-    r(7,13,10,1,"#7E848A"); r(10,14,1,3,"#E5E7EB"); r(13,14,1,3,"#E5E7EB");
-    r(19,0,3,1,"#8B9197"); r(21,1,1,2,"#8B9197"); r(20,2,1,1,"#8B9197"); r(20,4,1,1,"#8B9197"); }
-  if(l===2){ // glasses + idea bulb
-    r(9,7,3,2,"#1F2937"); r(12,7,1,1,"#1F2937"); r(13,7,3,2,"#1F2937"); r(10,7,1,1,"#9FD8FF"); r(14,7,1,1,"#9FD8FF");
-    r(19,0,3,3,"#FFD43B"); r(20,3,1,1,"#9CA3AF"); r(18,1,1,1,"#FFE58A"); r(22,1,1,1,"#FFE58A"); }
-  if(l===3){ // shirt + laptop
-    r(9,13,2,1,"#D1D5DB"); r(13,13,2,1,"#D1D5DB"); r(12,14,1,1,"#9CA3AF");
-    r(9,16,6,4,"#374151"); r(10,17,4,2,"#7DD3FC"); r(7,20,10,1,"#9CA3AF"); }
-  if(l===4){ // jacket + phone + growth chart
-    r(11,13,2,9,"#F4F6F8"); r(10,13,1,2,"#F4F6F8"); r(13,13,1,2,"#F4F6F8");
-    r(18,18,2,3,"#111827"); r(18,19,2,1,"#7DD3FC");
-    r(19,4,1,2,acc); r(21,2,1,4,acc); r(23,0,1,6,acc); }
-  if(l===5){ // suit / dress, shades, gold
-    if(f){ r(10,13,4,1,"#FACC15"); } else { r(11,13,2,9,"#F4F6F8"); r(11,14,2,6,"#C9A227"); }
-    r(9,7,7,2,"#0B0B0B"); r(10,7,1,1,"#4B5563"); r(14,7,1,1,"#4B5563");
-    r(17,20,2,1,"#FACC15");
-    r(19,1,3,3,"#F5C518"); r(20,2,1,1,"#FFE58A"); r(23,0,1,1,"#FFE58A"); r(18,4,1,1,"#FFE58A"); }
-  return R.join("");
+/* Pixel sprites: drawn into a 32×44 pixel buffer with automatic shading and a dark outline,
+   then merged into horizontal runs of <rect>. */
+const PW=32, PH=44, SKIN="#F5C9A6", INK="#2B1D2A", MOUTH="#B4463F", OUTLINE="#241A26";
+function tint(hex, amt){
+  const n=parseInt(hex.slice(1),16), ch=[n>>16,(n>>8)&255,n&255];
+  return "#"+ch.map(c=>Math.max(0,Math.min(255,Math.round(amt<0?c*(1+amt):c+(255-c)*amt)))).map(v=>v.toString(16).padStart(2,"0")).join("");
 }
-function charSVG(sex,l){ return `<svg class="px" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">${charRects(sex,l)}</svg>`; }
-function headSVG(sex,l){ return `<svg class="px" viewBox="5 0 14 14" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="0" width="14" height="14" fill="var(--accent-soft)"/>${charRects(sex,l)}</svg>`; }
+function spriteBuffer(sex,l){
+  const B=Array.from({length:PH},()=>Array(PW).fill(null));
+  const p=(x,y,c)=>{ if(x>=0&&x<PW&&y>=0&&y<PH) B[y][x]=c; };
+  const clr=(x,y)=>{ if(y>=0&&y<PH) B[y][x]=null; };
+  // box with volume: light left edge, dark right edge, darker bottom row
+  const box=(x,y,w,h,c,vol=true)=>{ for(let j=0;j<h;j++) for(let i=0;i<w;i++){ let col=c;
+    if(vol){ if(i===0&&w>2) col=tint(c,.2); else if(i>=w-2&&w>4) col=tint(c,-.22); else if(i===w-1&&w>2) col=tint(c,-.22); if(j===h-1&&h>2) col=tint(col,-.14); }
+    p(x+i,y+j,col); } };
+  const f=sex==="f", hair=f?"#8A4526":"#3A2A22", hairHi=tint(hair,.3), acc=f?"#E0569B":"#1FA37A";
+  const O=[
+    {top:"#A3A9B0", pants:"#556074", shoes:"#3A3A3A"},
+    {top:acc, pants:"#3E5A8A", shoes:"#F2F2F2"},
+    {top:"#F3F5F7", pants:"#34405A", shoes:"#5A3A28", skirt:f?"#7C6BD6":null},
+    {top:f?"#A3336F":"#2F6FA3", pants:"#232B3A", shoes:"#161B26", skirt:f?"#232B3A":null},
+    {top:f?"#B3124F":"#20263A", pants:"#20263A", shoes:"#111111", skirt:f?"#B3124F":null}
+  ][l-1];
+
+  // legs / skirt / shoes
+  if(O.skirt && l===5){ box(9,29,14,11,O.skirt); box(12,40,2,1,SKIN,false); box(18,40,2,1,SKIN,false); box(10,41,5,2,O.shoes); box(17,41,5,2,O.shoes); }
+  else {
+    if(O.skirt){ box(9,29,14,6,O.skirt); box(11,35,3,5,SKIN); box(18,35,3,5,SKIN); }
+    else { box(10,29,12,3,O.pants); box(10,32,5,8,O.pants); box(17,32,5,8,O.pants); }
+    box(9,40,6,3,O.shoes); box(17,40,6,3,O.shoes);
+    if(l===2){ box(9,42,6,1,"#C9CED6",false); box(17,42,6,1,"#C9CED6",false); }
+  }
+  // torso, rounded shoulders
+  box(9,18,14,12,O.top); clr(9,18); clr(22,18);
+  // arms + hands
+  box(6,19,3,9,O.top); box(23,19,3,9,O.top); clr(6,19); clr(25,19);
+  box(6,28,3,2,SKIN); box(23,28,3,2,SKIN);
+  // neck
+  box(14,16,4,2,tint(SKIN,-.14),false);
+  // head, rounded
+  box(9,4,14,13,SKIN); [[9,4],[22,4],[9,16],[22,16]].forEach(([x,y])=>clr(x,y));
+  for(let y=5;y<16;y++) p(21,y,tint(SKIN,-.08));
+  box(8,10,1,3,SKIN,false); box(23,10,1,3,SKIN,false);
+  // hair
+  if(f){
+    box(9,2,14,4,hair,false); box(8,3,1,3,hair,false); box(23,3,1,3,hair,false);
+    box(6,5,4,16,hair); box(22,5,4,16,hair); clr(6,20); clr(25,20); clr(6,5); clr(25,5);
+    for(let x=10;x<22;x++) if(x%4!==3) p(x,6,hair);
+    p(10,7,hair); p(11,7,hair); p(20,7,hair); p(21,7,hair);
+    p(12,3,hairHi); p(13,3,hairHi); p(14,3,hairHi); p(7,8,hairHi); p(7,9,hairHi);
+  } else {
+    box(9,2,14,4,hair,false); box(8,4,2,6,hair,false); box(22,4,2,5,hair,false);
+    for(let x=10;x<22;x++) if(x%3!==0) p(x,6,hair);
+    [10,11,14,19,20].forEach(x=>p(x,7,hair));
+    p(12,3,hairHi); p(13,3,hairHi); p(16,3,hairHi);
+  }
+  if(l===1){ p(11,1,hair); p(15,0,hair); p(15,1,hair); p(19,1,hair); p(20,1,hair); }
+  // face
+  box(12,10,2,2,INK,false); box(18,10,2,2,INK,false); p(12,10,"#FFFFFF"); p(18,10,"#FFFFFF");
+  if(f){ p(11,10,INK); p(20,10,INK); }
+  if(l===1){ p(11,9,hair); p(12,8,hair); p(13,8,hair); p(18,8,hair); p(19,8,hair); p(20,9,hair); }
+  else { box(12,8,2,1,hair,false); box(18,8,2,1,hair,false); }
+  p(16,12,tint(SKIN,-.18));
+  if(l===1){ p(15,14,MOUTH); p(16,14,MOUTH); }
+  else { p(14,13,MOUTH); box(15,14,2,1,MOUTH,false); p(17,13,MOUTH); }
+  box(10,12,2,1,"#F2A0A6",false); box(20,12,2,1,"#F2A0A6",false);
+
+  // level details
+  if(l===1){ // hoodie: hood, strings, pocket; question mark
+    box(10,17,12,2,tint(O.top,-.18),false); p(13,19,"#EEEEEE"); p(13,20,"#EEEEEE"); p(13,21,"#EEEEEE"); p(18,19,"#EEEEEE"); p(18,20,"#EEEEEE"); p(18,21,"#EEEEEE");
+    box(12,25,8,3,tint(O.top,-.1),false);
+    const q="#8A9097"; box(27,0,3,1,q,false); p(26,1,q); p(30,1,q); p(30,2,q); p(29,3,q); p(28,4,q); p(28,6,q);
+  }
+  if(l===2){ // glasses, tee logo, idea bulb
+    box(11,9,4,4,INK,false); box(17,9,4,4,INK,false); box(12,10,2,2,"#CDEBFF",false); box(18,10,2,2,"#CDEBFF",false);
+    p(13,11,INK); p(19,11,INK); p(15,10,INK); p(16,10,INK);
+    box(15,21,2,2,"#FFFFFF",false);
+    box(26,0,4,4,"#FFD43B"); clr(26,0); clr(29,0); box(27,4,2,2,"#9CA3AF",false); p(25,1,"#FFE58A"); p(30,1,"#FFE58A"); p(27,1,"#FFF6C4");
+  }
+  if(l===3){ // collar, buttons, laptop
+    p(13,18,"#D7DBE0"); p(14,19,"#D7DBE0"); p(17,19,"#D7DBE0"); p(18,18,"#D7DBE0");
+    box(10,22,12,7,"#3B4252",false); box(11,23,10,5,"#7DD3FC",false); p(12,24,"#E0F7FF"); p(13,24,"#E0F7FF"); box(9,29,14,1,"#A3AAB5",false);
+  }
+  if(l===4){ // open jacket, phone, growth chart
+    box(14,18,4,12,"#F3F5F7",false); p(13,18,tint(O.top,-.3)); p(13,19,tint(O.top,-.3)); p(18,18,tint(O.top,-.3)); p(18,19,tint(O.top,-.3));
+    box(24,24,3,4,"#151A24",false); box(24,25,3,2,"#7DD3FC",false);
+    box(25,5,1,3,acc,false); box(27,3,1,5,acc,false); box(29,0,1,8,acc,false);
+  }
+  if(l===5){ // suit+tie / dress+necklace, shades, watch, gold coin
+    if(f){ box(12,18,8,1,"#FACC15",false); p(16,19,"#FACC15"); box(9,27,14,1,tint(O.top,-.35),false); }
+    else { box(14,18,4,12,"#F3F5F7",false); box(15,19,2,8,"#D4A72C",false); p(15,27,"#B08A1E"); p(13,18,tint(O.top,-.3)); p(18,18,tint(O.top,-.3)); }
+    box(11,10,4,2,"#0E0E12",false); box(17,10,4,2,"#0E0E12",false); box(15,10,2,1,"#0E0E12",false); p(12,10,"#5B6170"); p(18,10,"#5B6170");
+    box(23,27,3,1,"#FACC15",false);
+    box(26,0,4,4,"#F5C518"); clr(26,0); clr(29,0); clr(26,3); clr(29,3); p(27,1,"#FFE58A"); p(30,5,"#FFE58A"); p(25,5,"#FFE58A");
+  }
+  // outline: every empty pixel touching a filled one
+  const OB=B.map(r=>r.slice());
+  for(let y=0;y<PH;y++) for(let x=0;x<PW;x++) if(!B[y][x]){
+    if((B[y-1]&&B[y-1][x])||(B[y+1]&&B[y+1][x])||B[y][x-1]||B[y][x+1]) OB[y][x]=OUTLINE;
+  }
+  return OB;
+}
+function bufferRects(B,dx=0,dy=0){
+  const out=[];
+  for(let y=0;y<B.length;y++){ let x=0; while(x<B[y].length){ const c=B[y][x]; if(!c){x++;continue;} let w=1; while(B[y][x+w]===c) w++; out.push(`<rect x="${x+dx}" y="${y+dy}" width="${w}" height="1" fill="${c}"/>`); x+=w; } }
+  return out.join("");
+}
+const SPR_CACHE={};
+function charRects(sex,l){ const k=sex+l; return SPR_CACHE[k] || (SPR_CACHE[k]=`<rect x="8" y="43" width="16" height="1" fill="rgba(0,0,0,.18)"/>`+bufferRects(spriteBuffer(sex,l))); }
+function charSVG(sex,l){ return `<svg class="px" viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg">${charRects(sex,l)}</svg>`; }
+function headSVG(sex,l){ return `<svg class="px" viewBox="5 0 22 22" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="0" width="22" height="22" fill="var(--accent-soft)"/>${charRects(sex,l)}</svg>`; }
 function sceneSVG(sex,l,t){
-  const R=[], r=(x,y,w,h,c)=>R.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
+  const R=[], r=(x,y,w,h,c)=>R.push(`<rect x="${x*2}" y="${y*2}" width="${w*2}" height="${h*2}" fill="${c}"/>`);
   r(0,0,64,34,t>=5?"#FDE7C8":"#DCEFF7");
   r(6,5,6,2,"#fff"); r(8,4,3,1,"#fff"); r(40,7,8,2,"#fff"); r(42,6,4,1,"#fff");
   if(t>=5){ r(54,3,6,6,"#FACC15"); r(53,5,1,2,"#FDE68A"); r(60,5,1,2,"#FDE68A"); }
   r(0,34,64,6,"#8BC34A"); r(0,34,64,1,"#7CB342");
-  if(t>=4){ r(36,16,22,18,"#FDE68A"); r(34,15,26,2,"#B45309"); r(36,13,22,2,"#B45309"); r(39,11,16,2,"#B45309"); r(42,9,10,2,"#B45309");
-    r(45,26,4,8,"#7C2D12"); r(38,20,5,4,"#7DD3FC"); r(51,20,5,4,"#7DD3FC"); r(40,20,1,4,"#fff"); r(53,20,1,4,"#fff"); }
-  if(t>=5){ r(29,22,2,12,"#92400E"); r(25,20,10,2,"#16A34A"); r(27,19,6,1,"#22C55E"); r(24,22,2,1,"#16A34A"); r(34,22,2,1,"#16A34A"); r(2,36,12,3,"#38BDF8"); r(3,36,10,1,"#7DD3FC"); }
+  if(t>=4){ r(36,16,22,18,"#FDE68A"); r(56,16,2,18,"#F3D06B"); r(34,15,26,2,"#B45309"); r(36,13,22,2,"#B45309"); r(39,11,16,2,"#B45309"); r(42,9,10,2,"#B45309");
+    r(45,26,4,8,"#7C2D12"); r(48,30,1,1,"#FACC15"); r(38,20,5,4,"#7DD3FC"); r(51,20,5,4,"#7DD3FC"); r(40,20,1,4,"#fff"); r(53,20,1,4,"#fff"); }
+  if(t>=5){ r(29,22,2,12,"#92400E"); r(25,20,10,2,"#16A34A"); r(27,19,6,1,"#22C55E"); r(24,22,2,1,"#16A34A"); r(34,22,2,1,"#16A34A"); r(0,36,10,3,"#38BDF8"); r(1,36,8,1,"#7DD3FC"); }
   if(t===2){ r(36,26,16,2,"#8B5E3C"); r(37,28,2,6,"#6B4226"); r(49,28,2,6,"#6B4226");
     r(40,18,9,7,"#1F2937"); r(41,19,7,5,"#7DD3FC"); r(44,25,2,1,"#374151"); r(54,24,2,10,"#374151"); r(52,28,6,2,"#4B5563"); }
-  if(t>=3){ r(31,28,22,5,"#EF4444"); r(35,24,13,4,"#EF4444"); r(36,25,5,2,"#BAE6FD"); r(42,25,5,2,"#BAE6FD");
+  if(t>=3){ r(31,28,22,5,"#EF4444"); r(31,32,22,1,"#B91C1C"); r(35,24,13,4,"#EF4444"); r(36,25,5,2,"#BAE6FD"); r(42,25,5,2,"#BAE6FD");
     r(33,32,5,3,"#111827"); r(46,32,5,3,"#111827"); r(34,33,3,1,"#9CA3AF"); r(47,33,3,1,"#9CA3AF"); r(52,29,1,1,"#FDE047"); r(31,29,1,1,"#FCA5A5"); }
-  if(t>=1){ r(22,31,4,3,"#F5C518"); r(23,30,2,1,"#FFE58A"); r(26,32,4,2,"#F5C518"); r(22,33,8,1,"#C9971A"); }
-  return `<svg class="px" viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">${R.join("")}<g transform="translate(2 3)">${charRects(sex,l)}</g></svg>`;
+  if(t>=1){ r(20,31,4,3,"#F5C518"); r(21,30,2,1,"#FFE58A"); r(24,32,4,2,"#F5C518"); r(20,33,8,1,"#C9971A"); }
+  return `<svg class="px" viewBox="0 0 128 80" xmlns="http://www.w3.org/2000/svg">${R.join("")}<g transform="translate(4 25)">${charRects(sex,l)}</g></svg>`;
 }
 function renderHUD(){
   const l=level(), sex=S.p.sex||"m";
