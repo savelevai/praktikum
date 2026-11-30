@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практикум: цифровой продукт за 3 дня</title>
+<meta name="description" content="Интерактивный практикум: одна задача на экране, таймер фокуса, готовые промпты с твоими данными и шкала прогресса от нуля до первых продаж.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F1; --surface:#FFFFFF; --surface-2:#EAEFEA; --fg:#14201B; --muted:#58665F;
+  --line:#D9E0DA; --accent:#0E7A5C; --accent-2:#13A077; --accent-soft:#DDF1E9; --marker:#FFE066; --marker-fg:#14201B;
+  --warn:#B4531A; --warn-soft:#FBEADF;
+  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --r:14px; --shadow:0 1px 2px rgba(20,32,27,.06),0 8px 24px rgba(20,32,27,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0E1412; --surface:#151D1A; --surface-2:#1B2622; --fg:#E6EDE9; --muted:#97A59E;
+  --line:#26332E; --accent:#3CCB99; --accent-2:#5FE0B2; --accent-soft:#16352B; --marker:#E9C23C; --marker-fg:#14201B;
+  --warn:#F0955C; --warn-soft:#3A2418; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark }}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;margin:0;letter-spacing:-.005em}
+.hidden{display:none!important}
+
+/* ---------- Top bar: journey ---------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.journey{flex:1;min-width:0}
+.journey .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.journey .meta b{color:var(--fg);font-weight:600}
+.track{position:relative;height:10px;border-radius:99px;background:var(--surface-2)}
+.track .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.track .node{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--surface);border:2px solid var(--line);transition:.4s}
+.track .node.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.iconbtn{flex:none;height:38px;min-width:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.iconbtn:hover{border-color:var(--accent)}
+.iconbtn svg{width:18px;height:18px}
+
+/* ---------- Start screen ---------- */
+.hero{padding:40px 0 32px}
+.kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:99px}
+.hero h1{font-size:clamp(28px,7vw,42px);margin:16px 0 12px}
+.hero h1 mark{background:var(--marker);color:var(--marker-fg);padding:0 .12em;border-radius:4px}
+.hero p.lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+.road{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:0 0 20px}
+.road h3{font-size:15px;margin-bottom:16px}
+.road ol{list-style:none;margin:0;padding:0;position:relative}
+.road ol::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.road li{position:relative;display:grid;grid-template-columns:32px 1fr;gap:14px;padding:8px 0;opacity:0;transform:translateY(8px);animation:rise .5s forwards}
+.road li:nth-child(2){animation-delay:.08s}.road li:nth-child(3){animation-delay:.16s}.road li:nth-child(4){animation-delay:.24s}.road li:nth-child(5){animation-delay:.32s}
+.road .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:2px solid var(--line);font-size:12px;font-weight:700;font-family:var(--f-display);z-index:1}
+.road li.on .dot{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.road b{display:block;font-size:15.5px}
+.road span{color:var(--muted);font-size:14.5px}
+@keyframes rise{to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font-family:var(--f-display);font-size:22px}
+.stats span{font-size:12.5px;color:var(--muted)}
+.rules{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
+.rules b{color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:15px 22px;font-weight:700;font-size:16px;background:var(--accent);color:#fff;text-decoration:none;transition:transform .15s,filter .15s}
+@media (prefers-color-scheme:dark){.btn{color:#0E1412}}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.block{width:100%}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.btn.small{padding:9px 14px;font-size:14px;border-radius:10px}
+
+/* ---------- Mission ---------- */
+#screen-mission{padding:18px 0 120px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mhead .day{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;animation:slidein .35s cubic-bezier(.2,.8,.2,1)}
+.card.back{animation-name:slideback}
+@keyframes slidein{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes slideback{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.card h2{font-size:clamp(21px,5.4vw,27px);margin-bottom:10px}
+.why{color:var(--muted);margin:0 0 4px}
+.why b{color:var(--fg)}
+.result{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:14.5px}
+.result b{color:var(--accent)}
+
+/* timer */
+.timer{display:flex;align-items:center;gap:16px;margin:18px 0 4px;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.ring{position:relative;width:76px;height:76px;flex:none}
+.ring svg{width:76px;height:76px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring .bgc{stroke:var(--surface-2)}
+.ring .fgc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.timer .tctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.timer .tlabel{font-size:14px;color:var(--muted)}
+.timer .tbtns{display:flex;gap:6px;flex-wrap:wrap}
+.timer.running{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.timer.running .ring .fgc{filter:drop-shadow(0 0 4px var(--accent))}
+.timer.over{border-color:var(--warn);background:var(--warn-soft)}
+
+/* blocks */
+.block{margin-top:20px}
+.block>h3{font-size:14px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.block>h3 .num{font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:99px}
+.prompt{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.prompt .pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600}
+.prompt pre{margin:0;padding:14px;max-height:260px;overflow:auto;white-space:pre-wrap;word-wrap:break-word;font-family:var(--f-body);font-size:14.5px;line-height:1.5}
+.prompt.open pre{max-height:none}
+.prompt .more{display:block;width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:8px;font-size:13px;color:var(--muted)}
+.ph{background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:0 3px;font-weight:600}
+.fv{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 3px;font-weight:600}
+.copy{border:0;border-radius:8px;padding:8px 14px;background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;flex:none}
+@media (prefers-color-scheme:dark){.copy{color:#0E1412}}
+.copy.ok{background:var(--fg);color:var(--surface)}
+.pnote{font-size:13.5px;color:var(--muted);margin:8px 2px 0}
+.pnote .ph{font-size:12.5px}
+.tip{margin-top:10px;font-size:14.5px;padding:10px 12px;border-left:3px solid var(--marker);background:var(--surface-2);border-radius:0 10px 10px 0}
+
+.field{display:block;margin-bottom:12px}
+.field>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+input[type=text],input[type=number],input[type=url],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;transition:border-color .2s}
+textarea{min-height:84px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.saved{font-size:12px;color:var(--accent);opacity:0;transition:opacity .3s;margin-left:6px}
+.saved.on{opacity:1}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:500;transition:.15s;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip.on{color:#0E1412}}
+.chip small{opacity:.75;font-size:12px;margin-left:4px}
+
+.types{display:grid;gap:8px}
+.type{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;transition:.15s}
+.type:hover{border-color:var(--accent)}
+.type b{font-size:15px}
+.type .pr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.type .ex{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
+.type .lv{font-size:12px;color:var(--accent);letter-spacing:2px}
+.type.on{border-color:var(--accent);background:var(--accent-soft)}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;transition:.15s;font-size:15.5px;line-height:1.4;user-select:none}
+.check:hover{border-color:var(--accent)}
+.check .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:.2s}
+.check .box svg{width:14px;height:14px;stroke:#fff;stroke-width:3.5;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s .05s}
+.check.on{background:var(--accent-soft);border-color:transparent}
+.check.on .box{background:var(--accent);border-color:var(--accent);animation:pop .3s}
+.check.on .box svg{stroke-dashoffset:0}
+@media (prefers-color-scheme:dark){.check .box svg{stroke:#0E1412}}
+@keyframes pop{50%{transform:scale(1.2)}}
+
+.offerprev{font-family:var(--f-display);font-size:17px;line-height:1.45;padding:16px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin:4px 0 12px}
+
+.score{display:grid;gap:14px}
+.sidea{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.sidea.best{border-color:var(--accent);background:var(--accent-soft)}
+.sidea .st{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.sidea .tot{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.srow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
+.dots{display:flex;gap:4px}
+.dots button{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;padding:0}
+.dots button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.dots button.on{color:#0E1412}}
+.verdict{font-size:13px;margin-top:6px;color:var(--muted)}
+
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12.5px;text-align:center}
+.funnel div{background:var(--surface-2);border-radius:10px;padding:10px 4px;position:relative;font-weight:600;line-height:1.3}
+.funnel div:last-child{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.funnel div:last-child{color:#0E1412}}
+@media (max-width:480px){.funnel{grid-template-columns:1fr}.funnel div{padding:8px}}
+
+.trk{display:grid;gap:10px}
+.trow{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trow.best{border-color:var(--accent);background:var(--accent-soft)}
+.trow .hk{grid-column:1/-1;display:grid;grid-template-columns:1fr 140px;gap:8px}
+.trow input,.trow select{padding:8px 10px;font-size:15px}
+.trow label{font-size:12px;color:var(--muted)}
+.trow .cv{grid-column:1/-1;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:420px){.trow .hk{grid-template-columns:1fr}}
+
+.links{display:flex;flex-wrap:wrap;gap:8px}
+
+/* bottom action bar */
+.actions{position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.actions .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px;padding-block:12px}
+.actions .prev{width:52px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px}
+.actions .prev:disabled{opacity:.35;cursor:default}
+.done-btn.isdone{background:var(--surface-2);color:var(--fg)}
+.cnt{font-weight:500;opacity:.85;font-size:14px}
+
+/* overlays */
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(10,16,14,.55);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);width:100%;max-width:680px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px max(16px,env(safe-area-inset-left)) calc(24px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+@media (min-width:720px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet h2{font-size:20px}
+.mapday{margin-bottom:16px}
+.mapday h3{font-size:13px;color:var(--muted);margin-bottom:8px;font-family:var(--f-body);text-transform:uppercase;letter-spacing:.06em}
+.mapitem{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:8px;border-radius:10px;font-size:15px}
+.mapitem:hover{background:var(--surface-2)}
+.mapitem.cur{background:var(--accent-soft)}
+.mapitem .n{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.mapitem.done .n{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.mapitem.done .n{color:#0E1412}}
+.mapitem .m{font-size:12.5px;color:var(--muted)}
+.passport{display:grid;gap:8px;margin-bottom:16px}
+.passport div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.passport dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.passport dd{margin:2px 0 0;white-space:pre-wrap;font-size:15px}
+.passport dd.empty{color:var(--muted);font-style:italic}
+
+.celebrate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(10,16,14,.6);animation:fade .25s}
+.cel{background:var(--surface);border-radius:20px;max-width:460px;width:100%;padding:28px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:zoom .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes zoom{from{transform:scale(.85);opacity:0}}
+.cel .badge{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-size:28px;box-shadow:0 0 0 10px var(--accent-soft)}
+@media (prefers-color-scheme:dark){.cel .badge{color:#0E1412}}
+.cel h2{font-size:22px;margin-bottom:8px}
+.cel p{color:var(--muted);margin:0 0 10px}
+.cel ul{text-align:left;margin:0 0 20px;padding:0;list-style:none;display:grid;gap:6px}
+.cel li{background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.cel li::before{content:"✓ ";color:var(--accent);font-weight:700}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;animation:fade .2s;white-space:nowrap}
+footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top hidden" id="top">
+  <div class="wrap">
+    <div class="journey" aria-label="Прогресс">
+      <div class="meta"><span id="jLabel"><b>День 1</b> · Идея и оплата</span><span id="jPct">0%</span></div>
+      <div class="track" id="track"><i class="fill" id="fill"></i></div>
+    </div>
+    <button class="iconbtn" id="btnPass" title="Мой продукт" aria-label="Мой продукт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
+    <button class="iconbtn" id="btnMap" title="Карта практикума" aria-label="Карта практикума"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- Start -->
+  <section id="screen-start" class="wrap">
+    <div class="hero">
+      <span class="kicker">Практикум · SAVELEV</span>
+      <h1>Свой цифровой продукт <mark>за 3 дня</mark></h1>
+      <p class="lead">Не инструкция, которую читают, а тренажёр, который проходят. Одна задача на экране, таймер фокуса и готовые промпты, в которые сами подставляются твои данные.</p>
+
+      <div class="road">
+        <h3>Твой путь</h3>
+        <ol id="roadList"></ol>
+      </div>
+
+      <div class="stats">
+        <div><b id="sMissions">24</b><span>миссии</span></div>
+        <div><b id="sPrompts">19</b><span>готовых промптов</span></div>
+        <div><b>1–2 ч</b><span>в день</span></div>
+      </div>
+
+      <ul class="rules">
+        <li><b>Одна задача за раз.</b> Видишь только текущую миссию. Сделал, нажал «Готово», получил следующую.</li>
+        <li><b>Таймер фокуса.</b> На каждую миссию отведено время. Запускай и не отвлекайся.</li>
+        <li><b>Промпты заполняются сами.</b> Твои ответы из прошлых миссий подставляются в следующие промпты. Копируешь, вставляешь в ChatGPT или Claude, получаешь результат.</li>
+        <li><b>Прогресс сохраняется.</b> Можно закрыть страницу и вернуться завтра.</li>
+      </ul>
+
+      <button class="btn block" id="btnStart">Начать день 1</button>
+      <p style="text-align:center;margin:12px 0 0"><button class="iconbtn hidden" id="btnReset" style="display:inline-flex">Начать заново</button></p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section id="screen-mission" class="wrap hidden">
+    <div class="mhead"><span class="day" id="mDay">День 1</span><span id="mCount">Миссия 1 из 24</span></div>
+    <article class="card" id="card"></article>
+  </section>
+</main>
+
+<nav class="actions hidden" id="actions">
+  <div class="wrap">
+    <button class="prev" id="btnPrev" aria-label="Предыдущая миссия">‹</button>
+    <button class="btn done-btn" id="btnDone">Готово <span class="cnt" id="cnt"></span></button>
+  </div>
+</nav>
+
+<canvas id="confetti"></canvas>
+
+<script>
+/* ================= DATA ================= */
+const TRIBUTE = "https://t.me/tribute/app?startapp=r5ydnehcgwL9";
+
+const DAYS = [
+  {n:1, title:"Идея и оплата", got:"Идея, проверенная спросом, и заявка на приём оплаты"},
+  {n:2, title:"Продукт и воронка", got:"Готовый продукт, ссылка на оплату и бот с подарком"},
+  {n:3, title:"Трафик", got:"Первые ролики и посты, которые ведут людей в бота"},
+  {n:4, title:"Неделя 1 · Результаты", got:"Цифры по каждому варианту контента и рабочая связка"}
+];
+const MILESTONES = [
+  {t:"Точка А", d:"Нет идеи и понимания, с чего начать"},
+  {t:"День 1", d:"Идея, проверенная спросом, и приём оплаты"},
+  {t:"День 2", d:"Готовый продукт и воронка в чат-боте"},
+  {t:"День 3", d:"Контент запущен и ведёт людей в бота"},
+  {t:"Неделя 1", d:"Первые цифры, заявки и рабочая связка"}
+];
+
+/* Labels for values that get substituted into prompts */
+const LABELS = {
+  f1:"идея 1", f2:"идея 2", f3:"идея 3", interests:"твои интересы", testIdea:"идея для проверки",
+  pains:"боли аудитории их словами", idea:"твоя идея", format:"формат", audience:"для кого",
+  result:"конкретный результат", term:"срок", fear:"без чего", offer:"оффер", name:"название", price:"цена",
+  experience:"твой опыт и примеры", lead:"лид-магнит", channels:"каналы трафика", story:"твоя история", payLink:"ссылка на оплату"
+};
+
+const M = [
+/* ---------------- DAY 1 ---------------- */
+{day:1, title:"Подготовь рабочее место", min:10,
+ why:"Здесь не нужно ничего учить заранее. Нужны три вещи: нейросеть, документ для ответов и три свободных вечера подряд.",
+ result:"Нейросеть открыта, документ «Мой продукт» создан, даты стоят в календаре.",
+ blocks:[
+  {chips:"ai", label:"Где будешь работать?", options:["ChatGPT","Claude","Другая нейросеть"], hint:"Выбери одну и не прыгай между ними. Бесплатной версии на старте хватит."},
+  {checks:["Открыл нейросеть и проверил, что она отвечает","Создал документ «Мой продукт» для ответов нейросети","Выбрал 3 дня подряд и поставил напоминания"]},
+  {tip:"Три правила: делай, а не читай. Готово лучше, чем идеально. Одна идея до конца, новые идеи записывай в список «на потом»."}
+ ]},
+{day:1, title:"Выбери, что тебе по силам", min:10,
+ why:"Цифровой продукт создаётся один раз и продаётся много раз без твоего участия. Покупатель платит не за информацию, а за <b>сэкономленное время и готовое решение</b>. Лучший первый продукт решает одну маленькую проблему полностью.",
+ result:"Отмечены 3–4 формата, которые кажутся посильными.",
+ blocks:[{types:true},{tip:"Для первого продукта бери форматы с одной-двумя точками сложности: чек-лист, таблицу, промпт-пак, шаблоны."}]},
+{day:1, title:"Распакуй себя с нейросетью", min:30,
+ why:"Фраза «у меня нет знаний» почти всегда неправда. То, что ты делаешь легко, кто-то другой гуглит неделями. Пусть нейросеть возьмёт у тебя интервью и найдёт идеи.",
+ result:"Три идеи-финалиста записаны ниже.",
+ blocks:[
+  {chips:"path", label:"Какой путь ближе?", options:["Эксперт","На 2 шага впереди","Сборщик"], hint:"Эксперт: за твой навык уже платят. На 2 шага впереди: недавно сам прошёл путь. Сборщик: собираешь разбросанное и упрощаешь, опыт не нужен."},
+  {prompt:"p1", showIf:s=>s.v.path!=="Сборщик"},
+  {field:"interests", label:"Твои интересы (3–5 тем)", ph:"например: путешествия, кулинария, монтаж", showIf:s=>s.v.path==="Сборщик"},
+  {prompt:"p2", showIf:s=>s.v.path==="Сборщик"},
+  {field:"f1", label:"Идея-финалист 1", ph:"Меню на 7 дней для мам в декрете"},
+  {field:"f2", label:"Идея-финалист 2", ph:""},
+  {field:"f3", label:"Идея-финалист 3", ph:""},
+  {tip:"Отвечай нейросети подробно, даже если ответ кажется мелочью. Чем больше деталей, тем точнее идеи."}
+ ]},
+{day:1, title:"Проверь спрос в Wordstat", min:10,
+ why:"Главная ошибка новичка: месяц делать продукт, который никому не нужен. Хороший знак не «нет конкурентов», а «люди уже ищут и покупают похожее».",
+ result:"По каждой идее видно, ищут ли её люди.",
+ blocks:[
+  {links:[["Открыть Wordstat","https://wordstat.yandex.ru"]]},
+  {wordstat:true},
+  {tip:"Вбивай проблему простыми словами, как её ищет человек: «меню для похудения», а не «нутрициологический план»."}
+ ]},
+{day:1, title:"Услышь боль аудитории", min:15,
+ why:"Полистай YouTube, Instagram и TikTok по теме. Собери 20–50 живых комментариев и вопросов. Повторяющийся вопрос — готовая идея продукта, а слова людей потом станут твоими текстами.",
+ result:"Записаны 3 главные боли словами самих людей.",
+ blocks:[
+  {pick:"testIdea", label:"Какую идею проверяем сейчас?", from:["f1","f2","f3"]},
+  {prompt:"p4"},
+  {field:"pains", label:"Топ-3 боли, которые нашла нейросеть (цитатами)", ph:"«Не знаю, что готовить, чтобы худеть»", area:true},
+  {tip:"Копируй комментарии как есть, с ошибками и эмоциями. Это золото для рекламы."}
+ ]},
+{day:1, title:"Разбери конкурентов", min:10,
+ why:"Найди 3–5 похожих платных продуктов: поиск «[тема] гайд купить», «[тема] чек-лист». Конкуренты доказывают, что спрос есть, а их слабые места покажут, чем ты можешь быть лучше.",
+ result:"Понятно, что обязательно должно быть в продукте и чем отличаться.",
+ blocks:[{prompt:"p5"},{checks:["Нашёл 3 конкурентов","Получил разбор от нейросети и сохранил в документ"]}]},
+{day:1, title:"Запусти тест-пост", min:10,
+ why:"Самая честная проверка: спросить людей. Опубликуй короткий пост с болью и вопросом «взяли бы?». Ответы придут, пока ты делаешь следующие шаги.",
+ result:"Пост опубликован, плюсы собираются.",
+ blocks:[{prompt:"p6"},{checks:["Опубликовал пост в соцсетях, сторис или тематическом чате"]},{tip:"5–10 плюсов от незнакомых людей уже хороший сигнал."}]},
+{day:1, title:"Выбери одну идею", min:5,
+ why:"Оцени финалистов по пяти вопросам от 1 до 5. Побеждает идея с наибольшим баллом. Дальше работаем только с ней.",
+ result:"Выбрана одна идея, она подставится во все следующие промпты.",
+ blocks:[{score:true}]},
+{day:1, title:"Подключи приём оплаты", min:15,
+ why:"Tribute принимает оплату за цифровые продукты даже у физлица без ИП и самозанятости. Покупатель платит прямо в Telegram, бот сам выдаёт продукт. Подключаем сегодня: проверка личности занимает время.",
+ result:"Заявка в Tribute подана. В день запуска оплата уже будет работать.",
+ blocks:[
+  {links:[["Подключить Tribute",TRIBUTE]]},
+  {checks:["Зарегистрировался в Tribute по кнопке выше","Отправил данные на проверку по инструкции «Приём оплаты через Tribute»"]},
+  {tip:"Подключение бесплатное, комиссия 10% с продаж. Без сайта, кассы и договоров."}
+ ]},
+
+/* ---------------- DAY 2 ---------------- */
+{day:2, title:"Собери оффер", min:15,
+ why:"Оффер — одно предложение, после которого человек думает: «это для меня». Люди покупают не продукт, а результат и спокойствие.",
+ result:"Оффер, название и цена готовы.",
+ blocks:[
+  {offer:true},
+  {prompt:"p7"},
+  {field:"name", label:"Название продукта", ph:"Меню на 7 дней: худеешь без голода"},
+  {chips:"price", label:"Цена первого продукта", options:["290 ₽","390 ₽","490 ₽","690 ₽","990 ₽"], hint:"Для первого продукта держись 290–690 ₽: ниже порог, больше первых покупателей и отзывов."}
+ ]},
+{day:2, title:"Структура продукта", min:15,
+ why:"Ты не пишешь продукт с нуля, ты руководишь нейросетью. Первый проход: скелет из 5–10 разделов, где каждый заканчивается действием.",
+ result:"Есть структура с точкой А, точкой Б и «быстрой победой».",
+ blocks:[{chips:"format", label:"Формат продукта", options:["Чек-лист","Таблица / трекер","Промпт-пак","Шаблоны","Подборка / база","Мини-гайд","Планер / программа","Готовый скилл"]},{prompt:"p8"}]},
+{day:2, title:"Наполни разделы", min:30,
+ why:"Второй проход: нейросеть пишет каждый раздел, а ты добавляешь свой опыт. Именно он отличает твой продукт от ответа бесплатного чата.",
+ result:"Все разделы написаны и собраны в документе.",
+ blocks:[
+  {field:"experience", label:"Твой опыт, примеры и детали (3–5 пунктов)", ph:"Сама похудела на 8 кг в декрете, готовила за 30 минут, пока ребёнок спит…", area:true},
+  {prompt:"p9"},
+  {tip:"Повтори промпт для каждого раздела по очереди. Нейросеть ошибается в фактах и цифрах: всё про здоровье, деньги и законы проверяй."},
+  {checks:["Наполнил все разделы","Добавил свой опыт и примеры","Проверил факты, цифры и ссылки"]}
+ ]},
+{day:2, title:"Проверка строгим покупателем", min:15,
+ why:"Третий проход: нейросеть играет придирчивого покупателя, который заплатил и ждёт результат. Доводи до 8 из 10, обычно хватает 2–3 кругов правок.",
+ result:"Оценка 8 из 10 или выше.",
+ blocks:[{prompt:"p10"},{rating:true}]},
+{day:2, title:"Стандарт качества", min:5,
+ why:"Хороший продукт даёт ровно то, что обещал, за обещанный срок. Если хоть один пункт не выполнен, доработай до запуска.",
+ result:"Все шесть критериев выполнены.",
+ blocks:[{checks:[
+  "Быстрый результат: в первый день у человека уже что-то есть на руках",
+  "Каждый раздел заканчивается действием: «сделай», «заполни», «отправь»",
+  "Есть готовые инструменты: таблицы, шаблоны, промпты",
+  "Есть доказательства: мой опыт, примеры, цифры",
+  "Реальный срок: прошёл продукт сам и засёк время",
+  "Оффер обещает ровно то, что продукт даёт"]},
+  {tip:"Формула ценности: результат для человека стоит в разы больше цены. Тогда покупка очевидна."}]},
+{day:2, title:"Обложка", min:10,
+ why:"Человек решает купить за несколько секунд: по обложке, названию и первым строкам. Делаем обложку прямо в ChatGPT.",
+ result:"Обложка 4:5 с правильно написанным названием.",
+ blocks:[{chips:"mood", label:"Настроение обложки", options:["Спокойно и уверенно","Ярко и энергично","Строго и профессионально"]},{prompt:"p11"},{tip:"Ошибка в тексте на картинке? Попроси: «Оставь всё как есть, исправь только надпись»."}]},
+{day:2, title:"Описание и товар в Tribute", min:20,
+ why:"Пишем продающее описание и создаём товар. Ссылку на оплату не публикуем в соцсетях: её будет отправлять бот.",
+ result:"Товар создан, ссылка на оплату сохранена, тестовая покупка прошла.",
+ blocks:[
+  {prompt:"p12"},
+  {links:[["Открыть Tribute",TRIBUTE]]},
+  {field:"payLink", label:"Ссылка на оплату из Tribute", ph:"https://t.me/tribute/app?startapp=…"},
+  {checks:["Создал товар: название, описание, цена, обложка, файл","Купил продукт сам и проверил, что он пришёл"]},
+  {tip:"Проверка Tribute ещё идёт? Не жди. Сохрани описание и файл, иди дальше, ссылку вставишь позже."}
+ ]},
+{day:2, title:"Подарок для воронки", min:15,
+ why:"Лид-магнит — маленькая часть пользы бесплатно. Решает кусочек той же проблемы за 5–10 минут и вызывает желание продолжить.",
+ result:"Подарок выбран и написан.",
+ blocks:[{prompt:"p13"},{field:"lead", label:"Твой лид-магнит", ph:"Чек-лист: 10 продуктов, которые всегда должны быть в холодильнике"}]},
+{day:2, title:"Воронка в чат-боте", min:30,
+ why:"Воронка — путь человека от ролика до оплаты. Собираем её сегодня, чтобы завтра весь контент вёл в готовую систему, а не «в никуда».",
+ result:"Бот выдаёт подарок и присылает цепочку из 5 сообщений со ссылкой на оплату.",
+ blocks:[
+  {funnel:true},
+  {prompt:"p14"},
+  {checks:["Собрал бота в ChatPlace: подарок + цепочка сообщений","Вставил ссылку на оплату в 4-е и 5-е сообщение","Поставил ссылку на бота в шапку профиля","Прошёл воронку сам: от ссылки до оплаты"]}
+ ]},
+
+/* ---------------- DAY 3 ---------------- */
+{day:3, title:"Выбери каналы трафика", min:5,
+ why:"Один ролик — не тест. Тест — это 5–10 вариантов контента и цифры через несколько дней. Выбери 1–2 формата, где тебе проще делать контент каждый день.",
+ result:"Выбрано 1–2 канала.",
+ blocks:[{chips:"channels", multi:true, label:"Где будешь вести людей в бота?", options:["Вертикальные ролики (Reels, Shorts, TikTok, VK Клипы)","SEO-статьи","Pinterest"], hint:"Ролики дают быстрый охват. Статьи и пины приводят людей месяцами."}]},
+{day:3, title:"10 гипотез для контента", min:15,
+ why:"Гипотеза — догадка «если сделать так, люди будут переходить». Например: ролик с болью в первой секунде соберёт больше переходов, чем ролик с советом.",
+ result:"10 разных гипотез в документе.",
+ blocks:[{prompt:"p15"}]},
+{day:3, title:"Сделай 5 вариантов контента", min:40,
+ why:"Возьми лучшую гипотезу и сделай 5 вариантов. Меняй только хук и подачу, суть оставь: так будет видно, что именно сработало.",
+ result:"Минимум 5 единиц контента опубликованы.",
+ blocks:[{prompt:"p16"},{checks:["Сделал 5 вариантов","Опубликовал первые 1–3","Запланировал остальные на следующие дни"]},{tip:"Публикуй по очереди, 1–3 в день в каждом канале, а не все сразу."}]},
+{day:3, title:"Тёплая аудитория", min:20,
+ why:"Первые покупатели почти всегда приходят из окружения: друзья, подписчики, тематические чаты. Это нормально, и стесняться не нужно.",
+ result:"Анонс опубликован, 10 личных сообщений отправлено.",
+ blocks:[
+  {field:"story", label:"Почему ты это сделал (пара предложений)", ph:"Два года назад сама не понимала, что готовить…", area:true},
+  {prompt:"p17"},{prompt:"p18"},
+  {checks:["Опубликовал пост-анонс","Написал 10 людям лично"]}
+ ]},
+{day:3, title:"Ответы на сомнения", min:5,
+ why:"«Это есть бесплатно», «дорого», «кто ты такой». Подготовь спокойные честные ответы заранее и добавь их в бота и описание.",
+ result:"Ответы на 5 возражений готовы.",
+ blocks:[{prompt:"p19"}]},
+
+/* ---------------- WEEK 1 ---------------- */
+{day:4, title:"Цифры и рабочая связка", min:20,
+ why:"Через 2–3 дня после публикаций внеси цифры. Вариант с лучшей конверсией подсветится: это твоя связка. Её повторяешь и масштабируешь, остальное меняешь.",
+ result:"Найден лучший вариант контента и план на следующую неделю.",
+ blocks:[
+  {tracker:true},
+  {prompt:"p20"},
+  {tip:"Ориентиры: показы → переходы около 1%, переходы → бот 60%, бот → покупка 3%. Улучшай самое слабое звено: хук, подарок или цепочку."},
+  {checks:["Внёс цифры по всем вариантам","Выбрал лучший формат и делаю его чаще","Собираю отзывы и добавляю в описание"]}
+ ]}
+];
+
+/* Prompts. {{key}} is replaced by the user's answer; [..] stays as a placeholder to fill by hand. */
+const P = {
+p1:{t:"Распаковка личности", x:`Ты — опытный продюсер цифровых продуктов. Твоя задача — найти во мне знания и опыт, на которых можно сделать первый цифровой продукт, даже если мне кажется, что у меня ничего нет.
+
+Правила:
+- Задавай мне ОДИН вопрос за раз и жди ответа.
+- Задай 12 вопросов: о работе, учёбе, хобби, проблемах, которые я решил в жизни, о том, с чем ко мне обращаются друзья, на что я трачу время и деньги, что у меня получается легче, чем у других.
+- Если я отвечаю «не знаю» или коротко — задай уточняющий вопрос с примерами.
+- Говори просто, без терминов.
+
+После всех вопросов выдай:
+1. Мои 3 «золотые жилы» — темы, где я на 2 шага впереди других.
+2. 10 идей цифровых продуктов в форматах: {{types}}. Для каждой: формат, для кого, какую боль решает, цена 290–990 ₽, сколько дней на создание.
+3. Отметь 3 идеи, которые проще всего сделать за 3 дня, и объясни почему.
+
+Начни с первого вопроса.`},
+p2:{t:"Путь Сборщика", x:`У меня нет профессиональных навыков, но я хочу сделать первый цифровой продукт по пути «Сборщика»: собрать, проверить и упростить полезную информацию, которая разбросана по интернету.
+
+Мои интересы: {{interests}}
+Сколько времени готов тратить в день: [например, 1 час]
+
+Предложи 15 идей продуктов-подборок. Для каждой укажи:
+- Название продукта
+- Кто покупатель и почему он сам не соберёт это бесплатно
+- Что именно я собираю и где это искать
+- Формат (таблица, чек-лист, база, PDF)
+- Цена 190–690 ₽
+- Сколько часов уйдёт на сборку
+
+Отсортируй от самых простых к самым сложным. В конце выбери 3 лучшие идеи для новичка.`},
+p4:{t:"Анализ болей из комментариев", x:`Я проверяю спрос на идею цифрового продукта: {{testIdea}}.
+Ниже я вставлю 20–50 реальных комментариев и вопросов людей по этой теме из YouTube, Instagram и TikTok.
+
+Проанализируй их и выдай:
+1. Топ-7 болей: что людей бесит, пугает или не получается. Для каждой — сколько раз встречается и 2 цитаты дословно.
+2. Какие слова и выражения люди используют сами (мне нужны их формулировки для рекламы).
+3. Что люди уже пробовали и почему это не помогло.
+4. Какой результат они хотят получить своими словами.
+5. Вывод: есть ли спрос на мой продукт, и как его изменить, чтобы он точнее попал в главную боль.
+
+Вот материалы:
+[вставь комментарии]`},
+p5:{t:"Разбор конкурентов", x:`Я хочу сделать цифровой продукт: {{testIdea}}. Вот что я нашёл у конкурентов:
+Конкурент 1: [название, цена, что внутри, что пишут в отзывах]
+Конкурент 2: [...]
+Конкурент 3: [...]
+
+Сделай разбор:
+1. Общие сильные стороны — то, что обязательно должно быть и у меня.
+2. Слабые места и жалобы покупателей — чем я могу быть лучше.
+3. Что никто не делает, хотя покупатели об этом просят.
+4. 3 варианта, как мне отличаться, если я новичок без имени.
+5. Рекомендованная цена для моего первого продукта и почему.`},
+p6:{t:"Тест-пост с опросом", x:`Напиши короткий пост для соцсетей (до 600 символов), чтобы проверить спрос на мою идею продукта: {{testIdea}}.
+
+Пост должен:
+- начинаться с боли аудитории её же словами: {{pains}};
+- коротко рассказать, что я собираю решение этой проблемы;
+- заканчиваться вопросом: «Если бы это было готово, вы бы взяли? Напишите "+" в комментариях» или опросом с вариантами «Да, надо» / «Интересно, но позже» / «Не моё».
+
+Тон: простой, по-человечески, без пафоса и без слов «уникальный» и «эксклюзивный». Дай 3 варианта.`},
+p7:{t:"Конструктор оффера", x:`Мой продукт: {{idea}}
+Для кого: {{audience}}
+Главная боль аудитории (их словами): {{pains}}
+Чего они боятся или что пробовали без результата: {{fear}}
+Мой черновик оффера: {{offer}}
+
+Составь 10 вариантов оффера по формуле:
+«Я помогаю [кому] получить [конкретный измеримый результат] за [срок] без [страха/препятствия]».
+
+Требования:
+- Результат конкретный и проверяемый, без обещаний денег и «изменишь жизнь».
+- Простые слова, как говорит сама аудитория.
+- Не длиннее 20 слов.
+
+Потом выбери 3 лучших и для каждого придумай 5 вариантов названия продукта: короткое, понятное, с цифрой или сроком.`},
+p8:{t:"Структура продукта", x:`Ты — методолог цифровых продуктов. Помоги мне собрать структуру продукта.
+
+Название: {{name}}
+Оффер: {{offer}}
+Формат: {{format}}
+Аудитория: {{audience}}
+Главные боли: {{pains}}
+
+Составь структуру:
+1. С чего человек начинает (точка А) и что у него будет в конце (точка Б).
+2. Разделы продукта — от 5 до 10. Для каждого: название, что внутри, какое действие человек сделает, сколько минут займёт.
+3. Где нужны таблицы, шаблоны, примеры и чек-листы.
+4. «Быстрая победа» — что человек может сделать в первые 15 минут, чтобы сразу почувствовать результат.
+5. Чего в продукте быть НЕ должно (лишняя теория, вода).
+
+Принцип: минимум теории, максимум действий. Человек должен получить результат, а не прочитать текст.`},
+p9:{t:"Наполнение раздела", x:`Напиши раздел «[название раздела]» для моего продукта «{{name}}».
+
+Структура всего продукта (для контекста): [вставь структуру]
+Мой личный опыт, примеры и детали, которые надо использовать: {{experience}}
+
+Требования:
+- Пиши простым языком, как объясняешь другу. Короткие абзацы.
+- Каждый блок заканчивается конкретным действием: «сделай», «заполни», «запиши».
+- Добавь 1–2 примера из реальной жизни.
+- Если уместно, добавь чек-лист или таблицу.
+- Без воды и общих фраз вроде «важно понимать, что».
+- Объём: [например, 1–2 страницы].`},
+p10:{t:"Строгий покупатель", x:`Представь, что ты мой покупатель: {{audience}}. Ты заплатил {{price}} за продукт «{{name}}» и ждёшь: {{result}}.
+
+Прочитай продукт ниже и честно, жёстко оцени:
+1. Оценка от 1 до 10: стоит ли это своих денег? Почему?
+2. Где непонятно, что делать дальше?
+3. Где вода, повторы, банальщина, которую можно найти бесплатно за минуту?
+4. Чего не хватает, чтобы ты получил обещанный результат?
+5. Где ты бросил бы читать?
+6. Что добавить, чтобы ты рассказал о продукте подруге?
+
+Затем дай конкретный список правок по порядку важности.
+
+Продукт:
+[вставь текст продукта]`},
+p11:{t:"Обложка продукта", x:`Сгенерируй обложку для моего цифрового продукта.
+
+Название: {{name}}
+Формат продукта: {{format}}
+Для кого: {{audience}}
+Настроение: {{mood}}
+
+Требования:
+- вертикальный формат 4:5, подходит для Telegram и соцсетей;
+- название крупно и читаемо, без ошибок в словах;
+- объёмный мокап продукта: обложка книги, экран телефона или ноутбука с продуктом;
+- 2–3 цвета, чистый фон, без мелких деталей и лишнего текста.
+
+Сделай 3 варианта в разных стилях.`},
+p12:{t:"Продающее описание", x:`Напиши текст продающей страницы для моего цифрового продукта.
+
+Название: {{name}}
+Оффер: {{offer}}
+Цена: {{price}}
+Что внутри: [перечисли разделы и бонусы]
+Боли аудитории (их словами): {{pains}}
+Для кого НЕ подходит: [кому не стоит покупать]
+
+Структура страницы:
+1. Заголовок с результатом.
+2. «Узнаёшь себя?» — 4–5 болей словами аудитории.
+3. Что ты получишь — результат, а не список страниц.
+4. Что внутри — разделы с пользой каждого.
+5. Для кого подходит и для кого нет.
+6. Почему так дёшево (честное объяснение).
+7. Ответы на 5 частых вопросов и сомнений.
+8. Призыв купить.
+
+Тон: честный, простой, без давления и без обещаний заработка. Не придумывай отзывы и цифры, которых у меня нет.`},
+p13:{t:"Лид-магнит", x:`Мой платный продукт: «{{name}}». Оффер: {{offer}}. Цена: {{price}}.
+
+Придумай 5 вариантов бесплатного лид-магнита, который:
+- решает маленькую часть той же проблемы за 5–10 минут;
+- даёт быстрый результат, после которого хочется продолжения;
+- естественно подводит к платному продукту.
+
+Для каждого: название, формат (чек-лист, мини-таблица, 3 промпта, видео до 5 минут), что внутри, как он связан с платным продуктом. Потом выбери лучший и напиши его полный текст.`},
+p14:{t:"Цепочка сообщений для бота", x:`Напиши серию сообщений для Telegram-бота. Человек пришёл из соцсетей и забрал бесплатный подарок: {{lead}}.
+Цель — мягко подвести к покупке продукта: «{{name}}», {{offer}}, цена {{price}}.
+
+Серия из 5 сообщений:
+1. Сразу: выдача подарка + как им пользоваться + что будет дальше.
+2. Через 1 день: полезный совет + частая ошибка аудитории.
+3. Через 2 дня: моя история или история человека, который решил эту проблему.
+4. Через 3 дня: предложение купить продукт, что внутри, цена, ссылка: {{payLink}}.
+5. Через 4 дня: ответы на сомнения + напоминание.
+
+Каждое сообщение до 700 символов, живой тон, одна мысль на сообщение, без давления и выдуманных цифр.`},
+p15:{t:"10 гипотез для контента", x:`Мой продукт: «{{name}}», {{offer}}, цена {{price}}
+Аудитория и её боли: {{audience}}; {{pains}}
+Подарок в чат-боте: {{lead}}
+Форматы трафика, которые я тестирую: {{channels}}
+
+Придумай 10 гипотез для контента. Для каждой:
+- канал;
+- формат (ролик, пост, карусель, ответ в сообществе);
+- главная мысль и хук: первый кадр или первая строка;
+- почему это может сработать;
+- призыв: забрать подарок по ссылке в шапке профиля.
+
+Гипотезы должны отличаться подачей: боль, ошибка, история, список, «до и после», разрушение мифа.`},
+p16:{t:"5 вариантов одного контента", x:`Возьми гипотезу: [вставь лучшую гипотезу]
+Канал: {{channels}}
+
+Сделай 5 вариантов контента на эту тему. Для каждого:
+- хук на первые 2 секунды или первую строку;
+- текст или сценарий. Для ролика — по кадрам, до 30 секунд, без лица: текст на экране, руки, скриншоты, стоковые кадры;
+- призыв в конце: забрать подарок «{{lead}}» по ссылке в шапке.
+
+Меняй только хук и подачу, суть оставь одинаковой — так будет видно, что именно сработало.`},
+p17:{t:"Пост-анонс запуска", x:`Напиши пост-анонс о запуске моего первого цифрового продукта.
+
+Продукт: «{{name}}», {{offer}}, цена {{price}}
+Моя история: {{story}}
+Для кого: {{audience}}
+
+Требования:
+- Начни с истории или боли, а не с «Друзья, я запустил продукт!».
+- Честно скажи, что это первый продукт и для первых покупателей особая цена.
+- Перечисли 3–4 конкретных результата.
+- В конце — простой призыв и место для ссылки.
+- До 1000 символов, живой тон, без пафоса.
+
+Дай 2 варианта: для соцсетей и короткий для сторис.`},
+p18:{t:"Личные сообщения без спама", x:`Мне нужно написать личные сообщения знакомым и людям из моей аудитории про мой новый продукт: «{{name}}», {{offer}}.
+
+Напиши 3 шаблона:
+1. Для близких знакомых: попросить поддержки и честного мнения.
+2. Для людей, которым продукт реально может помочь: с упоминанием их ситуации.
+3. Для тех, кто поставил «+» под тест-постом: «ты просил — готово».
+
+Правила: коротко (до 300 символов), по-человечески, с местом для имени и личной детали, без давления. Не начинать со ссылки. Первое сообщение — вопрос или повод, ссылка только если человеку интересно.`},
+p19:{t:"Ответы на сомнения", x:`Мой продукт: «{{name}}», цена {{price}}, оффер: {{offer}}. Покупатели иногда сомневаются.
+
+Напиши короткие, честные и спокойные ответы на возражения:
+- «Это же всё есть бесплатно в интернете»
+- «Дорого» / «Подумаю»
+- «А мне точно поможет?»
+- «Кто ты такой, чтобы этому учить?»
+- «Нет времени»
+
+Для каждого — 2 варианта ответа до 250 символов. Без манипуляций и давления, с уважением к выбору человека.`},
+p20:{t:"Разбор результатов теста", x:`Я протестировал контент для продукта «{{name}}». Вот результаты:
+{{trackerData}}
+
+Проанализируй:
+1. Какие варианты сработали лучше и почему.
+2. Что общего у лучших: тема, хук, формат, канал.
+3. Какие 5 новых вариантов сделать на основе лучших.
+4. Что перестать делать.`}
+};
+
+const TYPES = [
+ ["Чек-лист","25 пунктов перед переездом","190–490 ₽",1],["Таблица / трекер","Трекер бюджета семьи","290–990 ₽",1],
+ ["Промпт-пак","50 промптов для мастера маникюра","290–990 ₽",1],["Шаблоны","30 шаблонов сторис для кондитера","390–1490 ₽",2],
+ ["Подборка / база","120 поставщиков упаковки","390–1990 ₽",2],["Мини-гайд","Как сдать на права с первого раза","390–990 ₽",2],
+ ["Планер / программа","Тренировки дома на 4 недели","490–1490 ₽",2],["Готовый скилл","Скилл, который пишет 30 постов в твоём стиле","990–4990 ₽",2],
+ ["Мини-курс","Монтаж рилс на телефоне за 3 урока","990–2990 ₽",3],["Марафон","21 день без сахара","490–1990 ₽",3],
+ ["Закрытый клуб","Новое меню каждую неделю + чат","290–990 ₽/мес",3]
+];
+const CRIT = ["Боль острая, людям срочно нужно решение","Люди уже платят за похожее","Сделаю первую версию за 3 дня","Результат объясняется одним предложением","Знаю, где сидят эти люди"];
+
+/* ================= STATE ================= */
+const KEY = "savelev-praktikum-v1";
+let S = {cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function composedOffer(){
+  const v=S.v; if(!(v.audience||v.result)) return "";
+  return `Я помогаю ${v.audience||"[кому]"} получить ${v.result||"[результат]"} за ${v.term||"[срок]"} без ${v.fear||"[чего боятся]"}`;
+}
+function val(k){
+  if (k==="offer") return composedOffer();
+  if (k==="types") return (S.v.types||[]).join(", ");
+  if (k==="channels") return (S.v.channels||[]).join(", ");
+  if (k==="testIdea") return S.v.testIdea || S.v.idea || S.v.f1 || "";
+  if (k==="trackerData") return (S.track||[]).filter(r=>r&&r.hook).map((r,i)=>`Вариант ${i+1}: канал ${r.ch||"—"}, хук «${r.hook}», показы ${r.views||0}, переходы ${r.clicks||0}, заявки ${r.leads||0}`).join("\n");
+  const x = S.v[k]; return Array.isArray(x) ? x.join(", ") : (x||"");
+}
+function labelFor(k){ return k==="types"?"форматы, которые тебе подходят": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
+
+/* prompt rendering: html with highlights + plain text for copying */
+function renderPrompt(id){
+  const src = P[id].x; const marks=[]; let missing=0;
+  let plain = src.replace(/\{\{(\w+)\}\}/g,(_,k)=>{ const v=val(k); if(!v) missing++; return v || `[${labelFor(k)}]`; });
+  let html = esc(src).replace(/\{\{(\w+)\}\}/g,(_,k)=>{ const v=val(k); marks.push(v?`<span class="fv">${esc(v)}</span>`:`<span class="ph">[${esc(labelFor(k))}]</span>`); return "\u0001"+(marks.length-1)+"\u0002"; });
+  html = html.replace(/\[([^\]\n]{1,80})\]/g,'<span class="ph">[$1]</span>').replace(/\u0001(\d+)\u0002/g,(_,i)=>marks[i]);
+  return {html, plain, missing};
+}
+
+/* ================= JOURNEY ================= */
+function dayOf(i){ return M[i].day; }
+function dayDone(d){ return M.every((m,i)=>m.day!==d || S.done[i]); }
+function pct(){ return Math.round(Object.keys(S.done).filter(k=>S.done[k]).length / M.length * 100); }
+function renderTrack(){
+  const tr=$("#track"); tr.querySelectorAll(".node").forEach(n=>n.remove());
+  MILESTONES.forEach((ms,i)=>{ const n=document.createElement("i"); n.className="node"+((i===0||dayDone(i))?" on":""); n.style.left=(i/(MILESTONES.length-1)*100)+"%"; n.title=ms.t+": "+ms.d; tr.appendChild(n); });
+  $("#fill").style.width=pct()+"%";
+  $("#jPct").textContent=pct()+"%";
+  const d=DAYS[dayOf(S.cur)-1]; $("#jLabel").innerHTML=`<b>${d.n<4?"День "+d.n:"Неделя 1"}</b> · ${esc(d.n<4?d.title:"Результаты")}`;
+}
+function renderRoad(){
+  $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
+  $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
+}
+
+/* ================= TIMER ================= */
+let T={id:null,end:0,left:0,total:0,running:false,idx:-1};
+function timerReset(i){ clearInterval(T.id); T={id:null,end:0,total:M[i].min*60,left:M[i].min*60,running:false,idx:i}; }
+function fmt(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function drawTimer(){
+  const box=$("#timer"); if(!box) return;
+  const C=2*Math.PI*32, frac=T.total?T.left/T.total:0;
+  box.querySelector(".fgc").style.strokeDashoffset = C*(1-frac);
+  box.querySelector(".t").textContent=fmt(T.left);
+  box.classList.toggle("running",T.running); box.classList.toggle("over",T.left<=0);
+  box.querySelector("#tGo").textContent = T.running?"Пауза": (T.left<T.total&&T.left>0?"Продолжить":"Старт");
+  box.querySelector(".tlabel").textContent = T.left<=0 ? "Время вышло. Сделал? Жми «Готово»." : T.running ? "Фокус. Только эта задача." : `На миссию ${M[T.idx].min} мин`;
+}
+function timerToggle(){
+  if(T.running){ clearInterval(T.id); T.running=false; drawTimer(); return; }
+  if(T.left<=0) T.left=T.total;
+  T.end=Date.now()+T.left*1000; T.running=true; chime(660,.2,.05);
+  T.id=setInterval(()=>{ T.left=(T.end-Date.now())/1000; if(T.left<=0){ T.left=0; clearInterval(T.id); T.running=false; chime(528,.6); setTimeout(()=>chime(792,.8),250); try{navigator.vibrate&&navigator.vibrate([200,100,200]);}catch(e){} } drawTimer(); },500);
+  drawTimer();
+}
+function timerAdd(){ T.total+=300; T.left+=300; if(T.running) T.end+=300000; drawTimer(); }
+
+/* ================= SOUND / FX ================= */
+let AC=null;
+function chime(f=528,d=.45,vol=.07){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended")AC.resume(); const o=AC.createOscillator(),g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(.0001,AC.currentTime); g.gain.exponentialRampToValueAtTime(vol,AC.currentTime+.03); g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d); o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+d);}catch(e){} }
+const cv=$("#confetti"), cx=cv.getContext("2d"); let parts=[], raf=null;
+function confetti(n=80, y=.7){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio;
+  const cs=getComputedStyle(document.documentElement), cols=[cs.getPropertyValue("--accent"),cs.getPropertyValue("--marker"),cs.getPropertyValue("--accent-2"),"#ff7a59"];
+  for(let i=0;i<n;i++) parts.push({x:cv.width/2,y:cv.height*y,vx:(Math.random()-.5)*16*devicePixelRatio,vy:-(Math.random()*14+6)*devicePixelRatio,r:(Math.random()*5+3)*devicePixelRatio,c:cols[i%cols.length].trim(),a:Math.random()*6,va:(Math.random()-.5)*.3,life:1});
+  if(!raf) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{p.vy+=.45*devicePixelRatio; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.life-=.008; cx.save(); cx.globalAlpha=Math.max(0,p.life); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c; cx.fillRect(-p.r,-p.r/2,p.r*2,p.r); cx.restore();});
+  parts=parts.filter(p=>p.life>0&&p.y<cv.height+50);
+  raf = parts.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+function toast(t){ const el=document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),1800); }
+
+/* ================= MISSION RENDER ================= */
+const CHECK_SVG='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+function blockHTML(b,bi){
+  const i=S.cur;
+  if(b.showIf && !b.showIf(S)) return "";
+  if(b.tip) return `<p class="tip">${esc(b.tip)}</p>`;
+  if(b.links) return `<div class="block links">${b.links.map(([t,u])=>`<a class="btn small" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`;
+  if(b.prompt){ const r=renderPrompt(b.prompt), n=Object.keys(P).indexOf(b.prompt)+1;
+    return `<div class="block"><h3><span class="num">Промпт</span>${esc(P[b.prompt].t)}</h3><div class="prompt" data-p="${b.prompt}"><div class="pbar"><span>Скопируй и вставь в нейросеть</span><button class="copy" data-copy="${b.prompt}">Копировать</button></div><pre>${r.html}</pre><button class="more" data-more>Развернуть целиком</button></div>${r.missing?`<p class="pnote">Пустые поля <span class="ph">[в скобках]</span> заполни в предыдущих миссиях или впиши руками.</p>`:`<p class="pnote">Зелёным подставлены твои ответы из прошлых миссий.</p>`}</div>`; }
+  if(b.field) return `<label class="field block"><span>${esc(b.label)}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="text" data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
+  if(b.chips){ const cur=S.v[b.chips]; const on=o=>b.multi?(cur||[]).includes(o):cur===o;
+    return `<div class="block"><h3>${esc(b.label)}</h3><div class="chips">${b.options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(b.hint)}</p>`:""}</div>`; }
+  if(b.pick){ const opts=b.from.map(k=>S.v[k]).filter(Boolean); if(!opts.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
+    if(!S.v[b.pick]) S.v[b.pick]=opts[0];
+    return `<div class="block"><h3>${esc(b.label)}</h3><div class="chips">${opts.map(o=>`<button class="chip${S.v[b.pick]===o?" on":""}" data-chip="${b.pick}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="pnote">Повтори этот шаг для каждой идеи, если есть время.</p></div>`; }
+  if(b.checks){ const st=S.checks[i]||[];
+    return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(c)}</span></li>`).join("")}</ul></div>`; }
+  if(b.types){ const sel=S.v.types||[];
+    return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе по силам</h3><div class="types">${TYPES.map(([n,ex,pr,lv])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="ex">${esc(ex)}</span><span class="lv">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
+  if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
+    return `<div class="block"><h3>Сколько запросов в месяц?</h3>${ids.map(k=>{const n=+(S.ws[k]||0);return `<label class="field"><span>${esc(S.v[k])}</span><input type="number" inputmode="numeric" min="0" data-ws="${k}" value="${S.ws[k]||""}" placeholder="число из Wordstat"><small data-wsv="${k}">${wsVerdict(n)}</small></label>`}).join("")}</div>`; }
+  if(b.score){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
+    return `<div class="block score" id="score">${scoreHTML(ids)}</div>`; }
+  if(b.offer){ return `<div class="block"><h3>Формула оффера</h3><div class="offerprev" id="offerPrev">${offerPrevHTML()}</div>
+    ${[["audience","Кому помогаешь","мамам в декрете"],["result","Какой конкретный результат","худеть без голода и готовить 30 минут в день"],["term","За какой срок","7 дней"],["fear","Без чего (страх или препятствие)","подсчёта калорий и срывов"]].map(([k,l,ph])=>`<label class="field"><span>${l}</span><input type="text" data-f="${k}" placeholder="${ph}" value="${esc(S.v[k]||"")}"></label>`).join("")}</div>`; }
+  if(b.rating){ const r=S.rating||0; return `<div class="block"><h3>Какую оценку поставил строгий покупатель?</h3><div class="dots" id="rating" style="flex-wrap:wrap">${Array.from({length:10},(_,k)=>`<button class="${r===k+1?"on":""}" data-rate="${k+1}">${k+1}</button>`).join("")}</div><p class="pnote" id="rateV">${rateVerdict(r)}</p></div>`; }
+  if(b.funnel) return `<div class="block"><h3>Как это работает</h3><div class="funnel"><div>Ролик или пост</div><div>Ссылка в шапке</div><div>Подарок в боте</div><div>5 сообщений за 4 дня</div><div>Оплата в Tribute</div></div></div>`;
+  if(b.tracker) return `<div class="block"><h3>Трекер вариантов</h3><div class="trk" id="trk">${trackerHTML()}</div></div>`;
+  return "";
+}
+function wsVerdict(n){ if(!n) return "Больше 1000 запросов в месяц — тема живая."; return n>=1000?"✓ Тема живая, спрос есть.": n>=300?"Спрос небольшой. Попробуй сформулировать шире или другими словами.":"Мало запросов. Проверь другие формулировки или бери следующую идею."; }
+function rateVerdict(r){ if(!r) return "Цель: 8 из 10 или выше."; return r>=8?"✓ Отлично, продукт готов к упаковке.":"Внеси правки из списка и прогони промпт ещё раз. Обычно хватает 2–3 кругов."; }
+function offerPrevHTML(){ const v=S.v, f=(k,p)=>v[k]?`<span class="fv">${esc(v[k])}</span>`:`<span class="ph">[${p}]</span>`; return `Я помогаю ${f("audience","кому")} получить ${f("result","результат")} за ${f("term","срок")} без ${f("fear","чего боятся")}`; }
+function scoreHTML(ids){
+  const tot=k=>CRIT.reduce((s,_,c)=>s+((S.scores[k]||[])[c]||0),0);
+  const best=ids.reduce((a,k)=>tot(k)>tot(a)?k:a,ids[0]);
+  return ids.map(k=>{const t=tot(k), sc=S.scores[k]||[]; const verdict=!sc.filter(Boolean).length?"":t>=20?"20–25: делаем.":t>=14?"14–19: сузь идею или найди более острую боль.":"Меньше 14: бери следующую идею.";
+   return `<div class="sidea${k===best&&t?" best":""}"><div class="st"><span>${esc(S.v[k])}</span><span class="tot">${t} / 25</span></div>${CRIT.map((c,ci)=>`<div class="srow"><span>${c}</span><div class="dots">${[1,2,3,4,5].map(n=>`<button class="${sc[ci]===n?"on":""}" data-sc="${k}" data-c="${ci}" data-n="${n}" aria-label="${n}">${n}</button>`).join("")}</div></div>`).join("")}<p class="verdict">${verdict}</p>${t?`<button class="btn small${S.v.idea===S.v[k]?"":" ghost"}" data-win="${k}" style="margin-top:8px">${S.v.idea===S.v[k]?"✓ Выбрана":"Выбрать эту идею"}</button>`:""}</div>`}).join("");
+}
+function trackerHTML(){
+  while(S.track.length<5) S.track.push({});
+  const conv=r=>r.clicks>0?((r.leads||0)/r.clicks*100):0;
+  let best=-1,bv=0; S.track.forEach((r,i)=>{const c=conv(r); if(c>bv){bv=c;best=i;}});
+  const chs=["Ролики","SEO","Pinterest","Другое"];
+  return S.track.map((r,i)=>`<div class="trow${i===best?" best":""}"><div class="hk"><input type="text" placeholder="Вариант ${i+1}: хук или идея" data-tr="${i}" data-k="hook" value="${esc(r.hook||"")}"><select data-tr="${i}" data-k="ch"><option value="">Канал</option>${chs.map(c=>`<option${r.ch===c?" selected":""}>${c}</option>`).join("")}</select></div>${[["views","Показы"],["clicks","Переходы"],["leads","Заявки"]].map(([k,l])=>`<div><label>${l}</label><input type="number" inputmode="numeric" min="0" data-tr="${i}" data-k="${k}" value="${r[k]||""}"></div>`).join("")}<div class="cv">${r.views>0?`CTR ${(r.clicks/r.views*100||0).toFixed(1)}% · `:""}${r.clicks>0?`переходы → заявки ${conv(r).toFixed(0)}%`:"Внеси цифры через 2–3 дня"}${i===best?" · <b style=\"color:var(--accent)\">лучший</b>":""}</div></div>`).join("");
+}
+
+function renderMission(dir){
+  const i=S.cur, m=M[i];
+  if(T.idx!==i) timerReset(i);
+  $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:"Неделя 1 · Результаты";
+  $("#mCount").textContent = `Миссия ${i+1} из ${M.length}`;
+  const C=(2*Math.PI*32).toFixed(1);
+  const card=$("#card");
+  card.className="card"+(dir<0?" back":"");
+  card.innerHTML = `<h2>${esc(m.title)}</h2><p class="why">${m.why}</p>
+    <div class="timer" id="timer"><div class="ring"><svg viewBox="0 0 76 76"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fgc" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span class="t">${fmt(T.left)}</span></div>
+    <div class="tctl"><span class="tlabel"></span><div class="tbtns"><button class="btn small" id="tGo">Старт</button><button class="btn small ghost" id="tAdd">+5 мин</button></div></div></div>
+    ${m.blocks.map(blockHTML).join("")}
+    <p class="result"><b>Результат миссии:</b> ${esc(m.result)}</p>`;
+  void card.offsetWidth;
+  drawTimer(); updateDoneBtn(); renderTrack();
+  $("#btnPrev").disabled = i===0;
+  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+}
+function updatePrompts(){
+  document.querySelectorAll(".prompt[data-p]").forEach(el=>{ el.querySelector("pre").innerHTML=renderPrompt(el.dataset.p).html; });
+  const op=$("#offerPrev"); if(op) op.innerHTML=offerPrevHTML();
+}
+function updateDoneBtn(){
+  const i=S.cur, m=M[i], b=$("#btnDone");
+  const total=m.blocks.filter(x=>x.checks).reduce((s,x)=>s+x.checks.length,0);
+  const got=(S.checks[i]||[]).filter(Boolean).length;
+  b.classList.toggle("isdone",!!S.done[i]);
+  if(S.done[i]) b.innerHTML = i<M.length-1?"Сделано · дальше →":"Сделано · итоги";
+  else b.innerHTML = `Готово →${total?` <span class="cnt">${got}/${total}</span>`:""}`;
+}
+
+/* ================= NAV ================= */
+function show(screen){
+  $("#screen-start").classList.toggle("hidden",screen!=="start");
+  $("#screen-mission").classList.toggle("hidden",screen!=="mission");
+  $("#top").classList.toggle("hidden",screen!=="mission");
+  $("#actions").classList.toggle("hidden",screen!=="mission");
+  if(screen==="start") renderRoad();
+}
+function go(i,dir=1){ S.cur=Math.max(0,Math.min(M.length-1,i)); save(); renderMission(dir); }
+function complete(){
+  const i=S.cur, was=!!S.done[i], d=M[i].day;
+  S.done[i]=true; save(); renderTrack();
+  if(!was){ chime(784,.25,.06); setTimeout(()=>chime(1046,.4,.06),120); confetti(45,.85); }
+  if(!was && dayDone(d)) return celebrate(d);
+  if(i<M.length-1) go(i+1,1); else celebrate(4,true);
+}
+function celebrate(d,final){
+  const v=S.v, have=[];
+  if(d===1){ if(v.idea) have.push(`Идея: ${v.idea}`); if(v.pains) have.push("Боли аудитории её словами"); have.push("Заявка на приём оплаты в Tribute"); }
+  if(d===2){ if(v.name) have.push(`Продукт «${v.name}»${v.price?` за ${v.price}`:""}`); if(composedOffer()) have.push("Оффер одним предложением"); if(v.lead) have.push(`Подарок: ${v.lead}`); have.push("Бот с цепочкой и ссылкой на оплату"); }
+  if(d===3){ have.push("10 гипотез и 5 вариантов контента"); have.push("Анонс для тёплой аудитории"); have.push("Ответы на сомнения"); }
+  if(d===4){ have.push("Цифры по каждому варианту"); have.push("Рабочая связка, которую масштабируешь"); }
+  confetti(160,.6); chime(523,.3); setTimeout(()=>chime(659,.3),140); setTimeout(()=>chime(784,.6),280);
+  const ov=document.createElement("div"); ov.className="celebrate";
+  const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть «Мой продукт»";
+  ov.innerHTML=`<div class="cel"><div class="badge">${d<4?d:"7"}</div><h2>${d<4?`День ${d} закрыт`:"Практикум пройден"}</h2><p>${d<4?DAYS[d-1].got:"Ты прошёл путь от нуля до своего продукта и первых цифр."}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
+  document.body.appendChild(ov);
+  ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openPassport(); };
+}
+
+/* ================= SHEETS ================= */
+function sheet(html){ const ov=document.createElement("div"); ov.className="overlay"; ov.innerHTML=`<div class="sheet">${html}</div>`; ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-close]")) ov.remove(); }); document.body.appendChild(ov); return ov; }
+function openMap(){
+  const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:"Неделя 1 · Результаты"}</h3>${M.map((m,i)=>m.day!==d.n?"":`<button class="mapitem${S.done[i]?" done":""}${i===S.cur?" cur":""}" data-go="${i}"><span class="n">${S.done[i]?"✓":i+1}</span><span>${esc(m.title)}</span><span class="m">${m.min} мин</span></button>`).join("")}</div>`).join("");
+  const ov=sheet(html); ov.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ ov.remove(); go(+b.dataset.go, +b.dataset.go<S.cur?-1:1); } });
+}
+function passportItems(){ return [["Идея",S.v.idea],["Оффер",composedOffer()],["Название",S.v.name],["Цена",S.v.price],["Формат",S.v.format],["Боли аудитории",S.v.pains],["Мой опыт",S.v.experience],["Лид-магнит",S.v.lead],["Ссылка на оплату",S.v.payLink],["Каналы трафика",val("channels")]]; }
+function openPassport(){
+  const items=passportItems();
+  const ov=sheet(`<div class="sh"><h2>Мой продукт</h2><button class="iconbtn" data-close>Закрыть</button></div><p class="why" style="margin-bottom:14px">Всё, что ты записал в миссиях, собрано здесь. Готовый бриф продукта.</p><dl class="passport">${items.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?"":"empty"}">${v?esc(v):"ещё не заполнено"}</dd></div>`).join("")}</dl><button class="btn block" id="passCopy">Скопировать всё</button><p style="text-align:center;margin:14px 0 0"><button class="iconbtn" id="passReset" style="display:inline-flex">Сбросить прогресс</button></p>`);
+  ov.querySelector("#passCopy").onclick=e=>copyText(items.filter(x=>x[1]).map(([k,v])=>`${k}: ${v}`).join("\n"),e.target);
+  ov.querySelector("#passReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+}
+
+/* ================= COPY ================= */
+function copyText(t,btn){
+  const ok=()=>{ if(btn){ const o=btn.textContent; btn.textContent="✓ Скопировано"; btn.classList.add("ok"); setTimeout(()=>{btn.textContent=o;btn.classList.remove("ok");},1600);} toast("Скопировано. Вставь в нейросеть"); };
+  const fb=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length); let r=false; try{r=document.execCommand("copy");}catch(e){} ta.remove(); r?ok():toast("Выдели текст и скопируй вручную"); };
+  try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fb); else fb(); }catch(e){ fb(); }
+}
+
+/* ================= EVENTS ================= */
+let saveT=null;
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.dataset.f){ S.v[el.dataset.f]=el.value; clearTimeout(saveT); saveT=setTimeout(()=>{save(); const s=document.querySelector(`[data-saved="${el.dataset.f}"]`); if(s){s.classList.add("on"); setTimeout(()=>s.classList.remove("on"),1200);} },400); updatePrompts(); }
+  if(el.dataset.ws){ S.ws[el.dataset.ws]=el.value; save(); const v=document.querySelector(`[data-wsv="${el.dataset.ws}"]`); if(v) v.textContent=wsVerdict(+el.value); }
+  if(el.dataset.tr!==undefined){ const r=S.track[+el.dataset.tr]; const k=el.dataset.k; r[k]= el.type==="number"?+el.value:el.value; save(); updatePrompts();
+    if(el.type==="number"){ const pos=el.selectionStart, idx=el.dataset.tr; $("#trk").innerHTML=trackerHTML(); const n=document.querySelector(`[data-tr="${idx}"][data-k="${k}"]`); if(n){n.focus(); try{n.setSelectionRange(pos,pos);}catch(e){}} } }
+});
+document.addEventListener("change",e=>{ const el=e.target; if(el.dataset.tr!==undefined&&el.tagName==="SELECT"){ S.track[+el.dataset.tr].ch=el.value; save(); updatePrompts(); } });
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const ck=t.closest(".check"); if(ck){ const i=S.cur, ci=+ck.dataset.ck; S.checks[i]=S.checks[i]||[]; S.checks[i][ci]=!S.checks[i][ci]; ck.classList.toggle("on",S.checks[i][ci]); ck.setAttribute("aria-checked",S.checks[i][ci]); if(S.checks[i][ci]) chime(880,.12,.04); save(); updateDoneBtn(); return; }
+  const cp=t.closest("[data-copy]"); if(cp){ copyText(renderPrompt(cp.dataset.copy).plain,cp); return; }
+  const mo=t.closest("[data-more]"); if(mo){ const p=mo.closest(".prompt"); p.classList.toggle("open"); mo.textContent=p.classList.contains("open")?"Свернуть":"Развернуть целиком"; return; }
+  const ch=t.closest("[data-chip]"); if(ch){ const k=ch.dataset.chip, o=ch.dataset.o;
+    if(ch.dataset.multi){ const a=S.v[k]||[]; S.v[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; ch.classList.toggle("on"); }
+    else { S.v[k]=o; ch.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===ch)); if(k==="path"){ save(); renderMission(0); return; } }
+    save(); updatePrompts(); return; }
+  const ty=t.closest("[data-type]"); if(ty){ const a=S.v.types||[], n=ty.dataset.type; S.v.types=a.includes(n)?a.filter(x=>x!==n):[...a,n]; ty.classList.toggle("on"); $("#typesCount").textContent=S.v.types.length; save(); return; }
+  const sc=t.closest("[data-sc]"); if(sc){ const k=sc.dataset.sc; S.scores[k]=S.scores[k]||[]; S.scores[k][+sc.dataset.c]=+sc.dataset.n; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); return; }
+  const w=t.closest("[data-win]"); if(w){ S.v.idea=S.v[w.dataset.win]; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); confetti(40,.6); toast("Идея выбрана"); return; }
+  const rt=t.closest("[data-rate]"); if(rt){ S.rating=+rt.dataset.rate; save(); document.querySelectorAll("#rating button").forEach(b=>b.classList.toggle("on",b===rt)); $("#rateV").textContent=rateVerdict(S.rating); if(S.rating>=8) confetti(40,.6); return; }
+  if(t.closest("#tGo")) return timerToggle();
+  if(t.closest("#tAdd")) return timerAdd();
+});
+document.addEventListener("keydown",e=>{ if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("check")){ e.preventDefault(); e.target.click(); } });
+
+$("#btnStart").onclick=()=>{ S.started=true; save(); show("mission"); renderMission(1); };
+$("#btnReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+$("#btnPrev").onclick=()=>{ if(S.cur>0) go(S.cur-1,-1); };
+$("#btnDone").onclick=complete;
+$("#btnMap").onclick=openMap;
+$("#btnPass").onclick=openPassport;
+
+/* ================= INIT ================= */
+renderRoad();
+if(S.started && Object.keys(S.done).length){
+  $("#btnStart").textContent=`Продолжить: миссия ${S.cur+1} из ${M.length}`;
+  $("#btnReset").classList.remove("hidden");
+}
+show("start");
+</script>
+</body>
+</html>
