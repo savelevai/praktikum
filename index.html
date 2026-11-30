@@ -250,7 +250,9 @@ svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 .avabtn #hudAva{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden}
 .avabtn svg{width:100%;height:100%}
 .lvlbadge{position:absolute;right:-6px;bottom:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--marker);color:var(--marker-fg);font:700 9px/20px "Press Start 2P",monospace;font-style:normal;border:2px solid var(--bg)}
-.journey .xp{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--accent)!important;align-self:center}
+.journey .meta{gap:8px}
+.journey .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.journey .xp{flex:none;font-family:"Press Start 2P",monospace;font-size:9px;color:var(--accent)!important;align-self:center}
 .coinbtn{font-family:var(--f-mono);font-variant-numeric:tabular-nums;gap:6px;padding:0 10px}
 .coin{display:inline-block;width:14px;height:14px;background:#F5C518;box-shadow:inset -2px -2px 0 #C9971A,inset 2px 2px 0 #FFE58A;border-radius:3px;flex:none}
 .coinbtn.bump{animation:bump .5s}
@@ -259,7 +261,7 @@ svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 .evo div{text-align:center}
 .evo svg{width:100%;height:auto;max-height:96px;opacity:0;animation:rise .5s forwards}
 .evo div:nth-child(2) svg{animation-delay:.1s}.evo div:nth-child(3) svg{animation-delay:.2s}.evo div:nth-child(4) svg{animation-delay:.3s}.evo div:nth-child(5) svg{animation-delay:.4s}
-.evo span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.evo span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px;hyphens:manual;-webkit-hyphens:manual}
 .evo span b{display:block;color:var(--accent);font:400 8px/1.6 "Press Start 2P",monospace}
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
 .ab>div{border-radius:12px;padding:12px;border:1px solid var(--line);background:var(--surface)}
@@ -925,7 +927,8 @@ function renderRoad(){
   $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
   $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
   const sx=S.p.sex||"m";
-  $("#evo").innerHTML=[1,2,3,4,5].map(l=>`<div>${charSVG(sx,l)}<span><b>LV${l}</b>${esc(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`).join("");
+  const shy=n=>esc(n).replace("Исследо","Исследо&shy;").replace("Предпри","Предпри&shy;").replace("Созда","Созда&shy;").replace("Марке","Марке&shy;");
+  $("#evo").innerHTML=[1,2,3,4,5].map(l=>`<div>${charSVG(sx,l)}<span><b>LV${l}</b>${shy(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`).join("");
 }
 
 /* ================= TIMER ================= */
