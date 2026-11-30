@@ -40,7 +40,7 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;margin:0;l
 .hidden{display:none!important}
 
 /* ---------- Top bar: journey ---------- */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
 .journey{flex:1;min-width:0}
 .journey .meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
@@ -201,7 +201,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 
 /* bottom action bar */
-.actions{position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .actions .wrap{display:grid;grid-template-columns:auto 1fr;gap:10px;padding-block:12px}
 .actions .prev{width:52px;padding:0;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px}
 .actions .prev:disabled{opacity:.35;cursor:default}
@@ -380,6 +380,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
       <p class="greet hidden" id="greet"></p>
       <button class="btn block" id="btnStart">Начать</button>
       <p style="text-align:center;margin:12px 0 0"><button class="iconbtn hidden" id="btnReset" style="display:inline-flex">Начать заново</button></p>
+      <p class="smallnote" style="text-align:center;margin-top:16px;opacity:.7">Версия 1.5</p>
     </div>
   </section>
 
@@ -422,6 +423,14 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 <canvas id="confetti"></canvas>
 
 <script>
+/* If anything breaks on an unusual browser, say so on screen instead of silently freezing. */
+window.addEventListener("error", function(e){
+  if (document.getElementById("jsErr")) return;
+  var d = document.createElement("div"); d.id = "jsErr";
+  d.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#B4531A;color:#fff;padding:12px 14px;border-radius:12px;font:14px/1.4 system-ui,sans-serif";
+  d.textContent = "Страница не запустилась в этом браузере. Открой ссылку в Safari или Chrome и обнови. (" + (e.message || "ошибка") + ")";
+  document.body.appendChild(d);
+});
 /* ================= DATA ================= */
 const TRIBUTE = "https://t.me/tribute/app?startapp=r5ydnehcgwL9";
 
@@ -876,14 +885,16 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) 
    Only the user's own actions are listed here (not the buyer's in prompts). */
 const FEM_IRR = {"нашёл":"нашла","прошёл":"прошла","внёс":"внесла","засёк":"засекла","готов":"готова","сам":"сама","зарегистрировался":"зарегистрировалась"};
 const FEM_REG = ["открыл","проверил","создал","выбрал","сохранил","получил","опубликовал","отправил","наполнил","добавил","купил","собрал","вставил","поставил","сделал","запланировал","написал","протестировал","решил","оценил","определился","сформулировал","составил","посмотрел","отметил","оформил","подключил","запустил","заработал"];
-const FEM_RE = new RegExp("(?<![а-яёА-ЯЁ])(" + [...Object.keys(FEM_IRR), ...FEM_REG].join("|") + ")(?![а-яёА-ЯЁ])", "gi");
+/* No lookbehind here: older iPhones (iOS < 16.4) and some in-app browsers cannot parse it. */
+const FEM_RE = new RegExp("(^|[^а-яёА-ЯЁ])(" + [...Object.keys(FEM_IRR), ...FEM_REG].join("|") + ")(?![а-яёА-ЯЁ])", "gi");
 function G(t){
   if (S.p.sex !== "f" || !t) return t;
-  return String(t).replace(FEM_RE, w => {
-    const low = w.toLowerCase();
-    let f = FEM_IRR[low] || (low.endsWith("ся") ? low.slice(0,-2) + "ась" : low + "а");
-    return w[0] !== low[0] ? f[0].toUpperCase() + f.slice(1) : f;
-  });
+  return String(t).replace(FEM_RE, (m, pre, w) => pre + femWord(w));
+}
+function femWord(w){
+  const low = w.toLowerCase();
+  const f = FEM_IRR[low] || (low.endsWith("ся") ? low.slice(0,-2) + "ась" : low + "а");
+  return w[0] !== low[0] ? f[0].toUpperCase() + f.slice(1) : f;
 }
 function applyTheme(){ if (S.p.sex) document.documentElement.dataset.sex = S.p.sex; else delete document.documentElement.dataset.sex; }
 applyTheme();
