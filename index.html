@@ -7,7 +7,7 @@
 <meta name="description" content="Интерактивный практикум: одна задача на экране, таймер фокуса, готовые промпты с твоими данными и шкала прогресса от нуля до первых продаж.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap">
 <style>
 :root{
   --bg:#F3F5F1; --surface:#FFFFFF; --surface-2:#EAEFEA; --fg:#14201B; --muted:#58665F;
@@ -243,6 +243,63 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .cel li::before{content:"✓ ";color:var(--accent);font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;animation:fade .2s;white-space:nowrap}
+/* ---------- game ---------- */
+.pxl{font-family:"Press Start 2P",var(--f-display);font-size:10px;letter-spacing:.02em;text-transform:uppercase;line-height:1.6}
+svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
+.avabtn{position:relative;flex:none;width:44px;height:44px;border-radius:12px;border:2px solid var(--accent);background:var(--accent-soft);padding:0;overflow:visible}
+.avabtn #hudAva{display:block;width:100%;height:100%;border-radius:10px;overflow:hidden}
+.avabtn svg{width:100%;height:100%}
+.lvlbadge{position:absolute;right:-6px;bottom:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:6px;background:var(--marker);color:var(--marker-fg);font:700 9px/20px "Press Start 2P",monospace;font-style:normal;border:2px solid var(--bg)}
+.journey .xp{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--accent)!important;align-self:center}
+.coinbtn{font-family:var(--f-mono);font-variant-numeric:tabular-nums;gap:6px;padding:0 10px}
+.coin{display:inline-block;width:14px;height:14px;background:#F5C518;box-shadow:inset -2px -2px 0 #C9971A,inset 2px 2px 0 #FFE58A;border-radius:3px;flex:none}
+.coinbtn.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.15)}}
+.evo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 8px 10px;box-shadow:var(--shadow)}
+.evo div{text-align:center}
+.evo svg{width:100%;height:auto;max-height:96px;opacity:0;animation:rise .5s forwards}
+.evo div:nth-child(2) svg{animation-delay:.1s}.evo div:nth-child(3) svg{animation-delay:.2s}.evo div:nth-child(4) svg{animation-delay:.3s}.evo div:nth-child(5) svg{animation-delay:.4s}
+.evo span{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:4px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+.evo span b{display:block;color:var(--accent);font:400 8px/1.6 "Press Start 2P",monospace}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.ab>div{border-radius:12px;padding:12px;border:1px solid var(--line);background:var(--surface)}
+.ab .b{background:var(--accent-soft);border-color:transparent}
+.ab .pxl{color:var(--muted);font-size:8px}
+.ab .b .pxl{color:var(--accent)}
+.ab b{display:block;font-family:var(--f-display);font-size:15px;margin:4px 0}
+.ab p{margin:0;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.quest{border:2px dashed var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+.quest .pxl{color:var(--accent);font-size:9px}
+.quest p{margin:6px 0 0;font-size:15px}
+.spr{display:block;width:64px;height:84px}
+.spr svg{width:100%;height:100%}
+.xpchip{display:inline-block;font:400 8px/1 "Press Start 2P",monospace;background:var(--marker);color:var(--marker-fg);padding:5px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;letter-spacing:0;text-transform:none}
+.scene{border-radius:14px;overflow:hidden;border:2px solid var(--line);background:var(--surface-2)}
+.scene svg{width:100%;height:auto}
+.herohead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 0 6px}
+.herohead h3{font-size:18px}
+.herohead .pxl{color:var(--accent);font-size:9px;white-space:nowrap}
+.bar{height:12px;border-radius:4px;background:var(--surface-2);border:2px solid var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--accent) 0 8px,var(--accent-2) 8px 10px);transition:width .6s}
+.bar.gold i{background:repeating-linear-gradient(90deg,#F5C518 0 8px,#FFE58A 8px 10px)}
+.smallnote{font-size:13px;color:var(--muted);margin:0}
+.unlocks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.unlocks li{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.unlocks li.on{background:var(--accent-soft);border-color:transparent;font-weight:600}
+.unlocks li span:last-child{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.cashrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.cashbig{font-family:var(--f-display);font-size:30px;line-height:1.1;margin:4px 0}
+.saleslog{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:4px;max-height:140px;overflow:auto}
+.lvlup{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 12px}
+.lvlup .from,.lvlup .to{width:80px}
+.lvlup .from{opacity:.45;filter:grayscale(.6)}
+.lvlup .to{animation:glow 1.4s ease-in-out infinite alternate}
+.lvlup .arrow{font:400 14px "Press Start 2P",monospace;color:var(--accent)}
+@keyframes glow{from{filter:drop-shadow(0 0 0 transparent)}to{filter:drop-shadow(0 0 10px var(--accent-2))}}
+.cel .pxl.big{font-size:14px;color:var(--accent);display:block;margin-bottom:8px}
+.missionsales{border:2px dashed #F5C518;border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+@media (max-width:380px){.evo span{font-size:9.5px}.ab{grid-template-columns:1fr}}
+
 /* profile */
 #screen-profile{padding-top:28px;padding-bottom:40px}
 #screen-profile h1{font-size:clamp(24px,6.4vw,32px);margin:14px 0 8px}
@@ -250,10 +307,10 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
 .sexpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sexcard{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 10px;display:grid;justify-items:center;gap:8px;font-weight:700;font-size:16px;transition:.25s}
-.sexcard svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sexcard .spr{transition:transform .25s}
+.sexcard.on .spr{transform:scale(1.08) translateY(-2px)}
 .sexcard:hover{border-color:var(--accent)}
 .sexcard.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-2px)}
-.sexcard.on svg{opacity:1}
 .goalchips{margin-top:8px}
 .goalchips .chip{font-size:13.5px;padding:6px 12px}
 .greet{font-size:15px;color:var(--accent);font-weight:600;margin:12px 0 0}
@@ -265,11 +322,12 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 
 <header class="top hidden" id="top">
   <div class="wrap">
+    <button class="avabtn" id="btnHero" title="Мой персонаж" aria-label="Мой персонаж"><span id="hudAva"></span><i class="lvlbadge" id="hudLvl">1</i></button>
     <div class="journey" aria-label="Прогресс">
-      <div class="meta"><span id="jLabel"><b>День 1</b> · Идея и оплата</span><span id="jPct">0%</span></div>
+      <div class="meta"><span id="jLabel"><b>День 1</b> · Идея и оплата</span><span id="jPct" class="xp">0 XP</span></div>
       <div class="track" id="track"><i class="fill" id="fill"></i></div>
     </div>
-    <button class="iconbtn" id="btnPass" title="Мой продукт" aria-label="Мой продукт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></button>
+    <button class="iconbtn coinbtn" id="btnCash" title="Касса: мои продажи" aria-label="Касса"><i class="coin"></i><span id="hudCash">0 ₽</span></button>
     <button class="iconbtn" id="btnMap" title="Карта практикума" aria-label="Карта практикума"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   </div>
 </header>
@@ -278,9 +336,21 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
   <!-- Start -->
   <section id="screen-start" class="wrap">
     <div class="hero">
-      <span class="kicker">Практикум · SAVELEV</span>
-      <h1>Свой цифровой продукт <mark>за 3 дня</mark></h1>
-      <p class="lead">Не инструкция, которую читают, а тренажёр, который проходят. Одна задача на экране, таймер фокуса и готовые промпты, в которые сами подставляются твои данные.</p>
+      <span class="kicker">Игра-практикум · SAVELEV</span>
+      <h1>Запусти свой цифровой продукт <mark>за 3 дня</mark></h1>
+      <p class="lead">Ты выполняешь задания в реальной жизни, а твой персонаж растёт вместе с тобой: от новичка, который ничего не понимает, до предпринимателя со своим продуктом и первыми деньгами.</p>
+
+      <div class="evo" id="evo"></div>
+
+      <div class="ab">
+        <div class="a"><span class="pxl">Точка А</span><b>Сейчас</b><p>Не знаю, что продавать. Нет продукта, нет системы, нет денег с онлайна.</p></div>
+        <div class="b"><span class="pxl">Точка Б</span><b>Через 3 дня</b><p>Свой продукт, проверенный спросом. Оплата, воронка, контент и понятный план, что делать дальше.</p></div>
+      </div>
+
+      <div class="quest">
+        <span class="pxl">Главная миссия</span>
+        <p>Создать цифровой продукт, запустить его и заработать на нём реальные деньги. Каждая выполненная задача даёт опыт, каждая продажа меняет жизнь твоего персонажа.</p>
+      </div>
 
       <div class="road">
         <h3>Твой путь</h3>
@@ -290,10 +360,11 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
       <div class="stats">
         <div><b id="sMissions">24</b><span>миссии</span></div>
         <div><b id="sPrompts">19</b><span>готовых промптов</span></div>
-        <div><b>1–2 ч</b><span>в день</span></div>
+        <div><b>1–2 ч</b><span>в день, не больше</span></div>
       </div>
 
       <ul class="rules">
+        <li><b>Это игра.</b> За каждую миссию +100 XP, за каждый пункт +10. Закрываешь день — персонаж получает новый уровень. Записываешь продажи в «Кассу» — у него появляются офис, машина, дом.</li>
         <li><b>Одна задача за раз.</b> Видишь только текущую миссию. Сделал, нажал «Готово», получил следующую.</li>
         <li><b>Таймер фокуса.</b> На каждую миссию отведено время. Запускай и не отвлекайся.</li>
         <li><b>Промпты заполняются сами.</b> Твои ответы из прошлых миссий подставляются в следующие промпты. Копируешь, вставляешь в ChatGPT или Claude, получаешь результат.</li>
@@ -309,14 +380,14 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
   <!-- Profile -->
   <section id="screen-profile" class="wrap hidden">
     <span class="kicker">Шаг 0 · Знакомство</span>
-    <h1>Расскажи о себе</h1>
-    <p class="lead">Минута, чтобы практикум подстроился под тебя: обращение, цвета и промпты для нейросети.</p>
+    <h1>Выбери персонажа</h1>
+    <p class="lead">Это ты в игре. Он начинает с нуля и растёт вместе с твоими реальными действиями и продажами.</p>
     <div class="pcard">
       <label class="field" style="margin:0"><span>Как тебя зовут?</span><input type="text" id="pName" autocomplete="given-name" placeholder="Имя"></label>
       <div><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px">Пол</span>
         <div class="sexpick">
-          <button class="sexcard" data-sex="m" type="button"><svg viewBox="0 0 40 40"><circle cx="17" cy="23" r="10"/><path d="M24 16l9-9M25 7h8v8"/></svg>Мужчина</button>
-          <button class="sexcard" data-sex="f" type="button"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="10"/><path d="M20 25v12M14 31h12"/></svg>Женщина</button>
+          <button class="sexcard" data-sex="m" type="button"><span class="spr" data-spr="m"></span>Мужчина</button>
+          <button class="sexcard" data-sex="f" type="button"><span class="spr" data-spr="f"></span>Женщина</button>
         </div>
       </div>
       <label class="field" style="margin:0"><span>Возраст</span><input type="number" id="pAge" inputmode="numeric" min="14" max="99" placeholder="Например, 32"></label>
@@ -519,7 +590,8 @@ const M = [
  blocks:[
   {field:"story", label:"Почему ты это сделал (пара предложений)", ph:"Два года назад сама не понимала, что готовить…", area:true},
   {prompt:"p17"},{prompt:"p18"},
-  {checks:["Опубликовал пост-анонс","Написал 10 людям лично"]}
+  {checks:["Опубликовал пост-анонс","Написал 10 людям лично"]},
+  {sales:true}
  ]},
 {day:3, title:"Ответы на сомнения", min:5,
  why:"«Это есть бесплатно», «дорого», «кто ты такой». Подготовь спокойные честные ответы заранее и добавь их в бота и описание.",
@@ -531,6 +603,7 @@ const M = [
  why:"Через 2–3 дня после публикаций внеси цифры. Вариант с лучшей конверсией подсветится: это твоя связка. Её повторяешь и масштабируешь, остальное меняешь.",
  result:"Найден лучший вариант контента и план на следующую неделю.",
  blocks:[
+  {sales:true},
   {tracker:true},
   {prompt:"p20"},
   {tip:"Ориентиры: показы → переходы около 1%, переходы → бот 60%, бот → покупка 3%. Улучшай самое слабое звено: хук, подарок или цепочку."},
@@ -796,7 +869,7 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) 
 /* Gendered wording: texts are written in masculine past tense; for women they are switched to feminine.
    Only the user's own actions are listed here (not the buyer's in prompts). */
 const FEM_IRR = {"нашёл":"нашла","прошёл":"прошла","внёс":"внесла","засёк":"засекла","готов":"готова","сам":"сама","зарегистрировался":"зарегистрировалась"};
-const FEM_REG = ["открыл","проверил","создал","выбрал","сохранил","получил","опубликовал","отправил","наполнил","добавил","купил","собрал","вставил","поставил","сделал","запланировал","написал","протестировал","решил","оценил","определился","сформулировал","составил","посмотрел","отметил","оформил","подключил"];
+const FEM_REG = ["открыл","проверил","создал","выбрал","сохранил","получил","опубликовал","отправил","наполнил","добавил","купил","собрал","вставил","поставил","сделал","запланировал","написал","протестировал","решил","оценил","определился","сформулировал","составил","посмотрел","отметил","оформил","подключил","запустил","заработал"];
 const FEM_RE = new RegExp("(?<![а-яёА-ЯЁ])(" + [...Object.keys(FEM_IRR), ...FEM_REG].join("|") + ")(?![а-яёА-ЯЁ])", "gi");
 function G(t){
   if (S.p.sex !== "f" || !t) return t;
@@ -846,12 +919,13 @@ function renderTrack(){
   const tr=$("#track"); tr.querySelectorAll(".node").forEach(n=>n.remove());
   MILESTONES.forEach((ms,i)=>{ const n=document.createElement("i"); n.className="node"+((i===0||dayDone(i))?" on":""); n.style.left=(i/(MILESTONES.length-1)*100)+"%"; n.title=ms.t+": "+ms.d; tr.appendChild(n); });
   $("#fill").style.width=pct()+"%";
-  $("#jPct").textContent=pct()+"%";
-  const d=DAYS[dayOf(S.cur)-1]; $("#jLabel").innerHTML=`<b>${d.n<4?"День "+d.n:"Неделя 1"}</b> · ${esc(d.n<4?d.title:"Результаты")}`;
+  renderHUD();
 }
 function renderRoad(){
   $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
   $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
+  const sx=S.p.sex||"m";
+  $("#evo").innerHTML=[1,2,3,4,5].map(l=>`<div>${charSVG(sx,l)}<span><b>LV${l}</b>${esc(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`).join("");
 }
 
 /* ================= TIMER ================= */
@@ -895,6 +969,144 @@ function loop(){
 }
 function toast(t){ const el=document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),1800); }
 
+/* ================= GAME: character, levels, money ================= */
+const LEVELS = [
+  {m:"Новичок", f:"Новичок", d:"Пока ничего не понимаю, но хочу свой продукт"},
+  {m:"Исследователь", f:"Исследовательница", d:"Нашёл идею, на которую есть спрос, и подключил оплату"},
+  {m:"Создатель", f:"Создательница", d:"Собрал свой продукт и воронку в боте"},
+  {m:"Маркетолог", f:"Маркетолог", d:"Запустил контент, люди идут в воронку"},
+  {m:"Предприниматель", f:"Предпринимательница", d:"Продаёт, считает цифры и масштабирует связку"}
+];
+const TIERS = [
+  {sum:0, t:"Пока пусто"}, {sum:1, t:"Первые монеты"}, {sum:10000, t:"Домашний офис"},
+  {sum:50000, t:"Своя машина"}, {sum:150000, t:"Свой дом"}, {sum:500000, t:"Жизнь мечты"}
+];
+S.sales = S.sales || []; S.copied = S.copied || {};
+const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+function level(){ return 1 + [1,2,3,4].filter(dayDone).length; }
+function lvlName(l){ return LEVELS[l-1][S.p.sex==="f"?"f":"m"]; }
+function xp(){ return Object.values(S.done).filter(Boolean).length*100 + Object.values(S.checks).reduce((s,a)=>s+(a||[]).filter(Boolean).length,0)*10 + Object.keys(S.copied).length*5; }
+function cash(){ return S.sales.reduce((s,x)=>s+x.sum,0); }
+function tierOf(c){ let t=0; TIERS.forEach((x,i)=>{ if(x.sum>0 && c>=x.sum) t=i; }); return t; }
+function tier(){ return tierOf(cash()); }
+
+/* Pixel sprites are drawn from rectangles on a 24×32 grid. */
+const SKIN="#F2C29B", SKIN2="#E0A57E", INK="#22191A", MOUTH="#B5554C";
+function charRects(sex,l){
+  const R=[], r=(x,y,w,h,c)=>R.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
+  const f = sex==="f", hair = f?"#7B3F22":"#3B2A20", acc = f?"#E0569B":"#1F9D72";
+  const O = [
+    {top:"#9AA0A6", pants:"#4A5568", shoes:"#2D2D2D"},
+    {top:acc, pants:"#3B4A6B", shoes:"#F4F4F4"},
+    {top:"#F4F6F8", pants:"#2F3B52", shoes:"#3A2A20", skirt:f?"#6D5BD0":null},
+    {top:f?"#9D2C6B":"#2C5F8A", pants:"#1F2937", shoes:"#111827", skirt:f?"#1F2937":null},
+    {top:f?"#B0124F":"#1E2433", pants:"#1E2433", shoes:"#0B0B0B", skirt:f?"#B0124F":null}
+  ][l-1];
+  r(5,31,14,1,"rgba(0,0,0,.18)");
+  if(O.skirt){ const long=l===5; r(7,22,10,long?7:4,O.skirt); if(long){ r(9,29,2,1,SKIN); r(13,29,2,1,SKIN); } else { r(9,26,2,4,SKIN); r(13,26,2,4,SKIN); } }
+  else { r(8,22,3,8,O.pants); r(13,22,3,8,O.pants); }
+  r(7,30,4,1,O.shoes); r(13,30,4,1,O.shoes);
+  r(7,13,10,9,O.top); r(6,13,1,2,O.top); r(17,13,1,2,O.top);
+  r(5,14,2,7,O.top); r(17,14,2,7,O.top); r(5,21,2,1,SKIN); r(17,21,2,1,SKIN);
+  r(11,12,2,1,SKIN2);
+  r(8,4,8,8,SKIN); r(8,11,8,1,SKIN2); r(7,7,1,2,SKIN); r(16,7,1,2,SKIN);
+  if(f){ r(7,2,10,3,hair); r(6,4,2,10,hair); r(16,4,2,10,hair); r(8,5,2,1,hair); if(l===1){ r(17,1,1,2,hair); r(6,2,1,1,hair); } }
+  else { r(8,2,8,2,hair); r(7,3,2,3,hair); r(15,3,2,2,hair); r(9,4,4,1,hair); if(l===1){ r(10,1,1,1,hair); r(13,1,2,1,hair); } }
+  r(10,7,1,2,INK); r(13,7,1,2,INK);
+  if(l===1){ r(9,6,2,1,hair); r(13,6,2,1,hair); r(11,10,2,1,MOUTH); }
+  else { r(10,9,1,1,MOUTH); r(11,10,2,1,MOUTH); r(13,9,1,1,MOUTH); }
+  if(f){ r(9,9,1,1,"#F29CA3"); r(14,9,1,1,"#F29CA3"); }
+  if(l===1){ // hoodie strings + question mark
+    r(7,13,10,1,"#7E848A"); r(10,14,1,3,"#E5E7EB"); r(13,14,1,3,"#E5E7EB");
+    r(19,0,3,1,"#8B9197"); r(21,1,1,2,"#8B9197"); r(20,2,1,1,"#8B9197"); r(20,4,1,1,"#8B9197"); }
+  if(l===2){ // glasses + idea bulb
+    r(9,7,3,2,"#1F2937"); r(12,7,1,1,"#1F2937"); r(13,7,3,2,"#1F2937"); r(10,7,1,1,"#9FD8FF"); r(14,7,1,1,"#9FD8FF");
+    r(19,0,3,3,"#FFD43B"); r(20,3,1,1,"#9CA3AF"); r(18,1,1,1,"#FFE58A"); r(22,1,1,1,"#FFE58A"); }
+  if(l===3){ // shirt + laptop
+    r(9,13,2,1,"#D1D5DB"); r(13,13,2,1,"#D1D5DB"); r(12,14,1,1,"#9CA3AF");
+    r(9,16,6,4,"#374151"); r(10,17,4,2,"#7DD3FC"); r(7,20,10,1,"#9CA3AF"); }
+  if(l===4){ // jacket + phone + growth chart
+    r(11,13,2,9,"#F4F6F8"); r(10,13,1,2,"#F4F6F8"); r(13,13,1,2,"#F4F6F8");
+    r(18,18,2,3,"#111827"); r(18,19,2,1,"#7DD3FC");
+    r(19,4,1,2,acc); r(21,2,1,4,acc); r(23,0,1,6,acc); }
+  if(l===5){ // suit / dress, shades, gold
+    if(f){ r(10,13,4,1,"#FACC15"); } else { r(11,13,2,9,"#F4F6F8"); r(11,14,2,6,"#C9A227"); }
+    r(9,7,7,2,"#0B0B0B"); r(10,7,1,1,"#4B5563"); r(14,7,1,1,"#4B5563");
+    r(17,20,2,1,"#FACC15");
+    r(19,1,3,3,"#F5C518"); r(20,2,1,1,"#FFE58A"); r(23,0,1,1,"#FFE58A"); r(18,4,1,1,"#FFE58A"); }
+  return R.join("");
+}
+function charSVG(sex,l){ return `<svg class="px" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">${charRects(sex,l)}</svg>`; }
+function headSVG(sex,l){ return `<svg class="px" viewBox="5 0 14 14" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="0" width="14" height="14" fill="var(--accent-soft)"/>${charRects(sex,l)}</svg>`; }
+function sceneSVG(sex,l,t){
+  const R=[], r=(x,y,w,h,c)=>R.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`);
+  r(0,0,64,34,t>=5?"#FDE7C8":"#DCEFF7");
+  r(6,5,6,2,"#fff"); r(8,4,3,1,"#fff"); r(40,7,8,2,"#fff"); r(42,6,4,1,"#fff");
+  if(t>=5){ r(54,3,6,6,"#FACC15"); r(53,5,1,2,"#FDE68A"); r(60,5,1,2,"#FDE68A"); }
+  r(0,34,64,6,"#8BC34A"); r(0,34,64,1,"#7CB342");
+  if(t>=4){ r(36,16,22,18,"#FDE68A"); r(34,15,26,2,"#B45309"); r(36,13,22,2,"#B45309"); r(39,11,16,2,"#B45309"); r(42,9,10,2,"#B45309");
+    r(45,26,4,8,"#7C2D12"); r(38,20,5,4,"#7DD3FC"); r(51,20,5,4,"#7DD3FC"); r(40,20,1,4,"#fff"); r(53,20,1,4,"#fff"); }
+  if(t>=5){ r(29,22,2,12,"#92400E"); r(25,20,10,2,"#16A34A"); r(27,19,6,1,"#22C55E"); r(24,22,2,1,"#16A34A"); r(34,22,2,1,"#16A34A"); r(2,36,12,3,"#38BDF8"); r(3,36,10,1,"#7DD3FC"); }
+  if(t===2){ r(36,26,16,2,"#8B5E3C"); r(37,28,2,6,"#6B4226"); r(49,28,2,6,"#6B4226");
+    r(40,18,9,7,"#1F2937"); r(41,19,7,5,"#7DD3FC"); r(44,25,2,1,"#374151"); r(54,24,2,10,"#374151"); r(52,28,6,2,"#4B5563"); }
+  if(t>=3){ r(31,28,22,5,"#EF4444"); r(35,24,13,4,"#EF4444"); r(36,25,5,2,"#BAE6FD"); r(42,25,5,2,"#BAE6FD");
+    r(33,32,5,3,"#111827"); r(46,32,5,3,"#111827"); r(34,33,3,1,"#9CA3AF"); r(47,33,3,1,"#9CA3AF"); r(52,29,1,1,"#FDE047"); r(31,29,1,1,"#FCA5A5"); }
+  if(t>=1){ r(22,31,4,3,"#F5C518"); r(23,30,2,1,"#FFE58A"); r(26,32,4,2,"#F5C518"); r(22,33,8,1,"#C9971A"); }
+  return `<svg class="px" viewBox="0 0 64 40" xmlns="http://www.w3.org/2000/svg">${R.join("")}<g transform="translate(2 3)">${charRects(sex,l)}</g></svg>`;
+}
+function renderHUD(){
+  const l=level(), sex=S.p.sex||"m";
+  $("#hudAva").innerHTML=headSVG(sex,l); $("#hudLvl").textContent=l;
+  $("#jPct").textContent=xp()+" XP"; $("#hudCash").textContent=rub(cash());
+  $("#jLabel").innerHTML=`<b>Ур. ${l}</b> · ${esc(lvlName(l))}`;
+}
+function tierBar(){
+  const c=cash(), t=tier();
+  if(t>=TIERS.length-1) return `<div class="bar gold"><i style="width:100%"></i></div><p class="smallnote">Все уровни дохода открыты.</p>`;
+  const a=TIERS[t].sum, b=TIERS[t+1].sum, p=Math.min(100,Math.round((c-a)/(b-a)*100));
+  return `<div class="bar gold"><i style="width:${p}%"></i></div><p class="smallnote">До «${TIERS[t+1].t}» осталось ${rub(b-c)}</p>`;
+}
+function openHero(){
+  const l=level(), t=tier(), sex=S.p.sex||"m";
+  const inLvl=M.filter(m=>m.day===l), doneIn=M.filter((m,i)=>m.day===l&&S.done[i]).length;
+  const p = l<5 ? Math.round(doneIn/inLvl.length*100) : 100;
+  const next = l<5 ? `До уровня «${lvlName(l+1)}»: закрой ${l<4?"день "+l:"неделю 1"} (${doneIn} из ${inLvl.length} миссий).` : "Максимальный уровень. Дальше растёт доход.";
+  const ov=sheet(`<div class="sh"><h2>Мой персонаж</h2><button class="iconbtn" data-close>Закрыть</button></div>
+    <div class="scene">${sceneSVG(sex,l,t)}</div>
+    <div class="herohead"><h3>${esc(S.p.name||"Игрок")} · ${esc(lvlName(l))}</h3><span class="pxl">LV${l} · ${xp()} XP</span></div>
+    <p class="smallnote">${esc(G(LEVELS[l-1].d))}</p>
+    <div class="bar"><i style="width:${p}%"></i></div><p class="smallnote">${esc(next)}</p>
+    <div class="herohead"><h3>Доход</h3><span class="pxl">${rub(cash())}</span></div>
+    ${tierBar()}
+    <ul class="unlocks">${TIERS.slice(1).map((x,i)=>`<li class="${t>=i+1?"on":""}"><span>${t>=i+1?"✓":"🔒"} ${x.t}</span><span>${x.sum>1?"от "+rub(x.sum):"1-я продажа"}</span></li>`).join("")}</ul>
+    <div style="display:grid;gap:8px;margin-top:14px"><button class="btn block" id="hCash">Записать продажу</button><button class="btn ghost block" id="hPass">Мой продукт: бриф</button><button class="btn ghost block" id="hProf">Изменить персонажа</button></div>`);
+  ov.querySelector("#hCash").onclick=()=>{ ov.remove(); openCash(); };
+  ov.querySelector("#hPass").onclick=()=>{ ov.remove(); openPassport(); };
+  ov.querySelector("#hProf").onclick=()=>{ ov.remove(); openProfile(); };
+}
+function openCash(){
+  const ov=sheet(`<div class="sh"><h2>Касса</h2><button class="iconbtn" data-close>Закрыть</button></div>
+    <p class="smallnote">Записывай каждую реальную оплату за свой продукт. Деньги в игре равны деньгам в жизни: персонаж растёт, только когда растёт твой доход.</p>
+    <div class="cashbig">${rub(cash())}</div>${tierBar()}
+    <div class="cashrow"><input type="number" inputmode="numeric" min="1" id="saleSum" placeholder="Сумма оплаты, ₽"><button class="btn small" id="saleAdd">Добавить</button></div>
+    <div class="chips" style="margin-top:8px">${[290,490,690,990].map(v=>`<button class="chip" data-quick="${v}">+${v} ₽</button>`).join("")}</div>
+    <ul class="saleslog">${S.sales.slice().reverse().slice(0,12).map(x=>`<li>${new Date(x.at).toLocaleDateString("ru-RU")} · +${rub(x.sum)}</li>`).join("") || "<li>Пока продаж нет. Первая уже близко.</li>"}</ul>
+    ${S.sales.length?`<p style="margin:10px 0 0"><button class="iconbtn" id="saleUndo">Отменить последнюю запись</button></p>`:""}`);
+  const add=v=>{ v=Math.round(+v); if(!(v>0)) return toast("Введи сумму"); const before=tier(); S.sales.push({sum:v,at:Date.now()}); save(); renderHUD();
+    const cb=$("#btnCash"); cb.classList.remove("bump"); void cb.offsetWidth; cb.classList.add("bump");
+    chime(988,.15,.06); setTimeout(()=>chime(1318,.3,.06),90); confetti(60,.4); ov.remove();
+    const after=tier(); if(after>before) unlockScreen(after); else { toast("+"+rub(v)); openCash(); } };
+  ov.querySelector("#saleAdd").onclick=()=>add(ov.querySelector("#saleSum").value);
+  ov.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>add(b.dataset.quick));
+  const u=ov.querySelector("#saleUndo"); if(u) u.onclick=()=>{ S.sales.pop(); save(); renderHUD(); ov.remove(); openCash(); };
+}
+function unlockScreen(t){
+  confetti(180,.5); chime(523,.3); setTimeout(()=>chime(784,.3),140); setTimeout(()=>chime(1046,.6),280);
+  const ov=document.createElement("div"); ov.className="celebrate";
+  ov.innerHTML=`<div class="cel"><span class="pxl big">Новое в жизни!</span><div class="scene" style="margin-bottom:14px">${sceneSVG(S.p.sex||"m",level(),t)}</div><h2>${TIERS[t].t}</h2><p>${esc(G(`${S.p.name?S.p.name+", ты":"Ты"} заработал ${rub(cash())} на своём продукте. Так держать!`))}</p><button class="btn block" id="celGo">Дальше</button></div>`;
+  document.body.appendChild(ov); ov.querySelector("#celGo").onclick=()=>ov.remove();
+}
+
 /* ================= MISSION RENDER ================= */
 const CHECK_SVG='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
 function blockHTML(b,bi){
@@ -922,6 +1134,7 @@ function blockHTML(b,bi){
     ${[["audience","Кому помогаешь","мамам в декрете"],["result","Какой конкретный результат","худеть без голода и готовить 30 минут в день"],["term","За какой срок","7 дней"],["fear","Без чего (страх или препятствие)","подсчёта калорий и срывов"]].map(([k,l,ph])=>`<label class="field"><span>${l}</span><input type="text" data-f="${k}" placeholder="${ph}" value="${esc(S.v[k]||"")}"></label>`).join("")}</div>`; }
   if(b.rating){ const r=S.rating||0; return `<div class="block"><h3>Какую оценку поставил строгий покупатель?</h3><div class="dots" id="rating" style="flex-wrap:wrap">${Array.from({length:10},(_,k)=>`<button class="${r===k+1?"on":""}" data-rate="${k+1}">${k+1}</button>`).join("")}</div><p class="pnote" id="rateV">${rateVerdict(r)}</p></div>`; }
   if(b.funnel) return `<div class="block"><h3>Как это работает</h3><div class="funnel"><div>Ролик или пост</div><div>Ссылка в шапке</div><div>Подарок в боте</div><div>5 сообщений за 4 дня</div><div>Оплата в Tribute</div></div></div>`;
+  if(b.sales) return `<div class="block missionsales"><h3><span class="coin"></span> Касса</h3><p class="smallnote">${esc(G("Каждую реальную оплату записывай в кассу. Первая продажа — первые монеты у персонажа, дальше офис, машина и дом."))}</p><div><button class="btn small" data-opencash>Открыть кассу · ${rub(cash())}</button></div></div>`;
   if(b.tracker) return `<div class="block"><h3>Трекер вариантов</h3><div class="trk" id="trk">${trackerHTML()}</div></div>`;
   return "";
 }
@@ -946,7 +1159,7 @@ function renderMission(dir){
   const i=S.cur, m=M[i];
   if(T.idx!==i) timerReset(i);
   $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:"Неделя 1 · Результаты";
-  $("#mCount").textContent = `Миссия ${i+1} из ${M.length}`;
+  $("#mCount").innerHTML = `Миссия ${i+1} из ${M.length}${S.done[i]?"":`<span class="xpchip">+100 XP</span>`}`;
   const C=(2*Math.PI*32).toFixed(1);
   const card=$("#card");
   card.className="card"+(dir<0?" back":"");
@@ -986,7 +1199,7 @@ function go(i,dir=1){ S.cur=Math.max(0,Math.min(M.length-1,i)); save(); renderMi
 function complete(){
   const i=S.cur, was=!!S.done[i], d=M[i].day;
   S.done[i]=true; save(); renderTrack();
-  if(!was){ chime(784,.25,.06); setTimeout(()=>chime(1046,.4,.06),120); confetti(45,.85); }
+  if(!was){ chime(784,.25,.06); setTimeout(()=>chime(1046,.4,.06),120); confetti(45,.85); toast("+100 XP"); }
   if(!was && dayDone(d)) return celebrate(d);
   if(i<M.length-1) go(i+1,1); else celebrate(4,true);
 }
@@ -1001,10 +1214,11 @@ function celebrate(d,final){
   const title = nm ? nm + head : head[0].toUpperCase() + head.slice(1);
   confetti(160,.6); chime(523,.3); setTimeout(()=>chime(659,.3),140); setTimeout(()=>chime(784,.6),280);
   const ov=document.createElement("div"); ov.className="celebrate";
-  const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть «Мой продукт»";
-  ov.innerHTML=`<div class="cel"><div class="badge">${d<4?d:"7"}</div><h2>${esc(title)}</h2><p>${d<4?DAYS[d-1].got:G("Ты прошёл путь от нуля до своего продукта и первых цифр.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
+  const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть персонажа";
+  const sx=S.p.sex||"m";
+  ov.innerHTML=`<div class="cel"><span class="pxl big">Level up!</span><div class="lvlup"><div class="from">${charSVG(sx,d)}</div><span class="arrow">›</span><div class="to">${charSVG(sx,d+1)}</div></div><h2>${esc(title)}</h2><p style="color:var(--accent);font-weight:700;margin-bottom:4px">Новый уровень: ${esc(lvlName(d+1))}</p><p>${d<4?DAYS[d-1].got:G("Ты прошёл путь от нуля до своего продукта и первых цифр.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
   document.body.appendChild(ov);
-  ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openPassport(); };
+  ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openHero(); };
 }
 
 /* ================= SHEETS ================= */
@@ -1041,8 +1255,9 @@ document.addEventListener("input",e=>{
 document.addEventListener("change",e=>{ const el=e.target; if(el.dataset.tr!==undefined&&el.tagName==="SELECT"){ S.track[+el.dataset.tr].ch=el.value; save(); updatePrompts(); } });
 document.addEventListener("click",e=>{
   const t=e.target;
-  const ck=t.closest(".check"); if(ck){ const i=S.cur, ci=+ck.dataset.ck; S.checks[i]=S.checks[i]||[]; S.checks[i][ci]=!S.checks[i][ci]; ck.classList.toggle("on",S.checks[i][ci]); ck.setAttribute("aria-checked",S.checks[i][ci]); if(S.checks[i][ci]) chime(880,.12,.04); save(); updateDoneBtn(); return; }
-  const cp=t.closest("[data-copy]"); if(cp){ copyText(renderPrompt(cp.dataset.copy).plain,cp); return; }
+  const ck=t.closest(".check"); if(ck){ const i=S.cur, ci=+ck.dataset.ck; S.checks[i]=S.checks[i]||[]; S.checks[i][ci]=!S.checks[i][ci]; ck.classList.toggle("on",S.checks[i][ci]); ck.setAttribute("aria-checked",S.checks[i][ci]); if(S.checks[i][ci]) chime(880,.12,.04); save(); updateDoneBtn(); renderHUD(); return; }
+  const cp=t.closest("[data-copy]"); if(cp){ copyText(renderPrompt(cp.dataset.copy).plain,cp); if(!S.copied[cp.dataset.copy]){ S.copied[cp.dataset.copy]=1; save(); renderHUD(); } return; }
+  if(t.closest("[data-opencash]")) return openCash();
   const mo=t.closest("[data-more]"); if(mo){ const p=mo.closest(".prompt"); p.classList.toggle("open"); mo.textContent=p.classList.contains("open")?"Свернуть":"Развернуть целиком"; return; }
   const ch=t.closest("[data-chip]"); if(ch){ const k=ch.dataset.chip, o=ch.dataset.o;
     if(ch.dataset.multi){ const a=S.v[k]||[]; S.v[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; ch.classList.toggle("on"); }
@@ -1064,6 +1279,7 @@ function openProfile(){
   editingProfile = S.started;
   $("#pName").value = S.p.name||""; $("#pAge").value = S.p.age||""; $("#pGoal").value = S.p.goal||"";
   document.querySelectorAll(".sexcard").forEach(c=>c.classList.toggle("on",c.dataset.sex===S.p.sex));
+  document.querySelectorAll("[data-spr]").forEach(s=>s.innerHTML=charSVG(s.dataset.spr,1));
   $("#goalChips").innerHTML = GOALS.map(g=>`<button type="button" class="chip" data-goal="${esc(g)}">${esc(g)}</button>`).join("");
   $("#btnGo").textContent = editingProfile ? "Сохранить и вернуться" : "Поехали: день 1 →";
   checkProfile(); show("profile"); window.scrollTo(0,0);
@@ -1085,7 +1301,8 @@ $("#btnReset").onclick=()=>{ if(confirm("Удалить весь прогрес�
 $("#btnPrev").onclick=()=>{ if(S.cur>0) go(S.cur-1,-1); };
 $("#btnDone").onclick=complete;
 $("#btnMap").onclick=openMap;
-$("#btnPass").onclick=openPassport;
+$("#btnHero").onclick=openHero;
+$("#btnCash").onclick=openCash;
 
 /* ================= INIT ================= */
 renderRoad();
