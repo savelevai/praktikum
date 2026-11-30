@@ -22,6 +22,14 @@
   --bg:#0E1412; --surface:#151D1A; --surface-2:#1B2622; --fg:#E6EDE9; --muted:#97A59E;
   --line:#26332E; --accent:#3CCB99; --accent-2:#5FE0B2; --accent-soft:#16352B; --marker:#E9C23C; --marker-fg:#14201B;
   --warn:#F0955C; --warn-soft:#3A2418; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark }}
+/* Women: pink theme */
+:root[data-sex="f"]{
+  --bg:#FBF2F6; --surface-2:#F7E6EE; --line:#EFD5E1; --muted:#76586A; --fg:#2A1420;
+  --accent:#C2185B; --accent-2:#EC4899; --accent-soft:#FCE1EC; --marker:#FFC6DD; --marker-fg:#2A1420 }
+@media (prefers-color-scheme:dark){:root[data-sex="f"]{
+  --bg:#170D12; --surface:#21141A; --surface-2:#2B1A22; --line:#3C2631; --fg:#F5E6ED; --muted:#B798A8;
+  --accent:#F472B6; --accent-2:#F9A8D4; --accent-soft:#40182C; --marker:#F9A8D4; --marker-fg:#2A1420 }}
+body,.top,.card,.actions{transition:background-color .5s ease,border-color .5s ease,color .5s ease}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.55;min-height:100vh;min-height:100dvh}
@@ -235,6 +243,20 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .cel li::before{content:"✓ ";color:var(--accent);font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;animation:fade .2s;white-space:nowrap}
+/* profile */
+#screen-profile{padding:28px 0 40px}
+#screen-profile h1{font-size:clamp(24px,6.4vw,32px);margin:14px 0 8px}
+#screen-profile .lead{color:var(--muted);margin:0 0 22px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;display:grid;gap:16px}
+.sexpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sexcard{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 10px;display:grid;justify-items:center;gap:8px;font-weight:700;font-size:16px;transition:.25s}
+.sexcard svg{width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.sexcard:hover{border-color:var(--accent)}
+.sexcard.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-2px)}
+.sexcard.on svg{opacity:1}
+.goalchips{margin-top:8px}
+.goalchips .chip{font-size:13.5px;padding:6px 12px}
+.greet{font-size:15px;color:var(--accent);font-weight:600;margin:12px 0 0}
 footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -278,8 +300,31 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
         <li><b>Прогресс сохраняется.</b> Можно закрыть страницу и вернуться завтра.</li>
       </ul>
 
-      <button class="btn block" id="btnStart">Начать день 1</button>
+      <p class="greet hidden" id="greet"></p>
+      <button class="btn block" id="btnStart">Начать</button>
       <p style="text-align:center;margin:12px 0 0"><button class="iconbtn hidden" id="btnReset" style="display:inline-flex">Начать заново</button></p>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="screen-profile" class="wrap hidden">
+    <span class="kicker">Шаг 0 · Знакомство</span>
+    <h1>Расскажи о себе</h1>
+    <p class="lead">Минута, чтобы практикум подстроился под тебя: обращение, цвета и промпты для нейросети.</p>
+    <div class="pcard">
+      <label class="field" style="margin:0"><span>Как тебя зовут?</span><input type="text" id="pName" autocomplete="given-name" placeholder="Имя"></label>
+      <div><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px">Пол</span>
+        <div class="sexpick">
+          <button class="sexcard" data-sex="m" type="button"><svg viewBox="0 0 40 40"><circle cx="17" cy="23" r="10"/><path d="M24 16l9-9M25 7h8v8"/></svg>Мужчина</button>
+          <button class="sexcard" data-sex="f" type="button"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="10"/><path d="M20 25v12M14 31h12"/></svg>Женщина</button>
+        </div>
+      </div>
+      <label class="field" style="margin:0"><span>Возраст</span><input type="number" id="pAge" inputmode="numeric" min="14" max="99" placeholder="Например, 32"></label>
+      <label class="field" style="margin:0"><span>Твоя цель на эти 3 дня и первую неделю</span><textarea id="pGoal" placeholder="Запустить первый продукт и получить первые продажи"></textarea>
+        <div class="chips goalchips" id="goalChips"></div>
+      </label>
+      <button class="btn block" id="btnGo" disabled>Поехали: день 1 →</button>
+      <p class="pnote" id="pHint" style="text-align:center;margin:0">Заполни имя, пол и цель</p>
     </div>
   </section>
 
@@ -382,7 +427,7 @@ const M = [
  result:"Выбрана одна идея, она подставится во все следующие промпты.",
  blocks:[{score:true}]},
 {day:1, title:"Подключи приём оплаты", min:15,
- why:"Tribute принимает оплату за цифровые продукты даже у физлица без ИП и самозанятости. Покупатель платит прямо в Telegram, бот сам выдаёт продукт. Подключаем сегодня: проверка личности занимает время.",
+ why:"Tribute принимает оплату за цифровые продукты даже у физлица без ИП и самозанятости. Покупатель платит прямо в Telegram, бот автоматически выдаёт продукт. Подключаем сегодня: проверка личности занимает время.",
  result:"Заявка в Tribute подана. В день запуска оплата уже будет работать.",
  blocks:[
   {links:[["Подключить Tribute",TRIBUTE]]},
@@ -508,9 +553,12 @@ p1:{t:"Распаковка личности", x:`Ты — опытный про
 2. 10 идей цифровых продуктов в форматах: {{types}}. Для каждой: формат, для кого, какую боль решает, цена 290–990 ₽, сколько дней на создание.
 3. Отметь 3 идеи, которые проще всего сделать за 3 дня, и объясни почему.
 
+Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}.
+
 Начни с первого вопроса.`},
 p2:{t:"Путь Сборщика", x:`У меня нет профессиональных навыков, но я хочу сделать первый цифровой продукт по пути «Сборщика»: собрать, проверить и упростить полезную информацию, которая разбросана по интернету.
 
+Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}.
 Мои интересы: {{interests}}
 Сколько времени готов тратить в день: [например, 1 час]
 
@@ -705,7 +753,7 @@ p18:{t:"Личные сообщения без спама", x:`Мне нужно
 Напиши 3 шаблона:
 1. Для близких знакомых: попросить поддержки и честного мнения.
 2. Для людей, которым продукт реально может помочь: с упоминанием их ситуации.
-3. Для тех, кто поставил «+» под тест-постом: «ты просил — готово».
+3. Для тех, кто оставил «+» под тест-постом: «ты просил — готово».
 
 Правила: коротко (до 300 символов), по-человечески, с местом для имени и личной детали, без давления. Не начинать со ссылки. Первое сообщение — вопрос или повод, ссылка только если человеку интересно.`},
 p19:{t:"Ответы на сомнения", x:`Мой продукт: «{{name}}», цена {{price}}, оффер: {{offer}}. Покупатели иногда сомневаются.
@@ -740,9 +788,26 @@ const CRIT = ["Боль острая, людям срочно нужно реш�
 
 /* ================= STATE ================= */
 const KEY = "savelev-praktikum-v1";
-let S = {cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false};
+let S = {cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false, p:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+S.p = S.p || {};
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+
+/* Gendered wording: texts are written in masculine past tense; for women they are switched to feminine.
+   Only the user's own actions are listed here (not the buyer's in prompts). */
+const FEM_IRR = {"нашёл":"нашла","прошёл":"прошла","внёс":"внесла","засёк":"засекла","готов":"готова","сам":"сама","зарегистрировался":"зарегистрировалась"};
+const FEM_REG = ["открыл","проверил","создал","выбрал","сохранил","получил","опубликовал","отправил","наполнил","добавил","купил","собрал","вставил","поставил","сделал","запланировал","написал","протестировал","решил","оценил","определился","сформулировал","составил","посмотрел","отметил","оформил","подключил"];
+const FEM_RE = new RegExp("(?<![а-яёА-ЯЁ])(" + [...Object.keys(FEM_IRR), ...FEM_REG].join("|") + ")(?![а-яёА-ЯЁ])", "gi");
+function G(t){
+  if (S.p.sex !== "f" || !t) return t;
+  return String(t).replace(FEM_RE, w => {
+    const low = w.toLowerCase();
+    let f = FEM_IRR[low] || (low.endsWith("ся") ? low.slice(0,-2) + "ась" : low + "а");
+    return w[0] !== low[0] ? f[0].toUpperCase() + f.slice(1) : f;
+  });
+}
+function applyTheme(){ if (S.p.sex) document.documentElement.dataset.sex = S.p.sex; else delete document.documentElement.dataset.sex; }
+applyTheme();
 
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -755,15 +820,18 @@ function val(k){
   if (k==="offer") return composedOffer();
   if (k==="types") return (S.v.types||[]).join(", ");
   if (k==="channels") return (S.v.channels||[]).join(", ");
+  if (k==="myName") return S.p.name||"";
+  if (k==="age") return S.p.age||"";
+  if (k==="goal") return S.p.goal||"";
   if (k==="testIdea") return S.v.testIdea || S.v.idea || S.v.f1 || "";
   if (k==="trackerData") return (S.track||[]).filter(r=>r&&r.hook).map((r,i)=>`Вариант ${i+1}: канал ${r.ch||"—"}, хук «${r.hook}», показы ${r.views||0}, переходы ${r.clicks||0}, заявки ${r.leads||0}`).join("\n");
   const x = S.v[k]; return Array.isArray(x) ? x.join(", ") : (x||"");
 }
-function labelFor(k){ return k==="types"?"форматы, которые тебе подходят": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
+function labelFor(k){ return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="types"?"форматы, которые тебе подходят": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
 
 /* prompt rendering: html with highlights + plain text for copying */
 function renderPrompt(id){
-  const src = P[id].x; const marks=[]; let missing=0;
+  const src = G(P[id].x); const marks=[]; let missing=0;
   let plain = src.replace(/\{\{(\w+)\}\}/g,(_,k)=>{ const v=val(k); if(!v) missing++; return v || `[${labelFor(k)}]`; });
   let html = esc(src).replace(/\{\{(\w+)\}\}/g,(_,k)=>{ const v=val(k); marks.push(v?`<span class="fv">${esc(v)}</span>`:`<span class="ph">[${esc(labelFor(k))}]</span>`); return "\u0001"+(marks.length-1)+"\u0002"; });
   html = html.replace(/\[([^\]\n]{1,80})\]/g,'<span class="ph">[$1]</span>').replace(/\u0001(\d+)\u0002/g,(_,i)=>marks[i]);
@@ -797,7 +865,7 @@ function drawTimer(){
   box.querySelector(".t").textContent=fmt(T.left);
   box.classList.toggle("running",T.running); box.classList.toggle("over",T.left<=0);
   box.querySelector("#tGo").textContent = T.running?"Пауза": (T.left<T.total&&T.left>0?"Продолжить":"Старт");
-  box.querySelector(".tlabel").textContent = T.left<=0 ? "Время вышло. Сделал? Жми «Готово»." : T.running ? "Фокус. Только эта задача." : `На миссию ${M[T.idx].min} мин`;
+  box.querySelector(".tlabel").textContent = T.left<=0 ? G("Время вышло. Сделал? Жми «Готово».") : T.running ? "Фокус. Только эта задача." : `На миссию ${M[T.idx].min} мин`;
 }
 function timerToggle(){
   if(T.running){ clearInterval(T.id); T.running=false; drawTimer(); return; }
@@ -832,18 +900,18 @@ const CHECK_SVG='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
 function blockHTML(b,bi){
   const i=S.cur;
   if(b.showIf && !b.showIf(S)) return "";
-  if(b.tip) return `<p class="tip">${esc(b.tip)}</p>`;
+  if(b.tip) return `<p class="tip">${esc(G(b.tip))}</p>`;
   if(b.links) return `<div class="block links">${b.links.map(([t,u])=>`<a class="btn small" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`;
   if(b.prompt){ const r=renderPrompt(b.prompt), n=Object.keys(P).indexOf(b.prompt)+1;
     return `<div class="block"><h3><span class="num">Промпт</span>${esc(P[b.prompt].t)}</h3><div class="prompt" data-p="${b.prompt}"><div class="pbar"><span>Скопируй и вставь в нейросеть</span><button class="copy" data-copy="${b.prompt}">Копировать</button></div><pre>${r.html}</pre><button class="more" data-more>Развернуть целиком</button></div>${r.missing?`<p class="pnote">Пустые поля <span class="ph">[в скобках]</span> заполни в предыдущих миссиях или впиши руками.</p>`:`<p class="pnote">Зелёным подставлены твои ответы из прошлых миссий.</p>`}</div>`; }
-  if(b.field) return `<label class="field block"><span>${esc(b.label)}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="text" data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
+  if(b.field) return `<label class="field block"><span>${esc(G(b.label))}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="text" data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
   if(b.chips){ const cur=S.v[b.chips]; const on=o=>b.multi?(cur||[]).includes(o):cur===o;
-    return `<div class="block"><h3>${esc(b.label)}</h3><div class="chips">${b.options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(b.hint)}</p>`:""}</div>`; }
+    return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${b.options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(G(b.hint))}</p>`:""}</div>`; }
   if(b.pick){ const opts=b.from.map(k=>S.v[k]).filter(Boolean); if(!opts.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     if(!S.v[b.pick]) S.v[b.pick]=opts[0];
-    return `<div class="block"><h3>${esc(b.label)}</h3><div class="chips">${opts.map(o=>`<button class="chip${S.v[b.pick]===o?" on":""}" data-chip="${b.pick}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="pnote">Повтори этот шаг для каждой идеи, если есть время.</p></div>`; }
+    return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${opts.map(o=>`<button class="chip${S.v[b.pick]===o?" on":""}" data-chip="${b.pick}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="pnote">Повтори этот шаг для каждой идеи, если есть время.</p></div>`; }
   if(b.checks){ const st=S.checks[i]||[];
-    return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(c)}</span></li>`).join("")}</ul></div>`; }
+    return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(G(c))}</span></li>`).join("")}</ul></div>`; }
   if(b.types){ const sel=S.v.types||[];
     return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе по силам</h3><div class="types">${TYPES.map(([n,ex,pr,lv])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="ex">${esc(ex)}</span><span class="lv">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
   if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
@@ -882,11 +950,11 @@ function renderMission(dir){
   const C=(2*Math.PI*32).toFixed(1);
   const card=$("#card");
   card.className="card"+(dir<0?" back":"");
-  card.innerHTML = `<h2>${esc(m.title)}</h2><p class="why">${m.why}</p>
+  card.innerHTML = `<h2>${esc(G(m.title))}</h2><p class="why">${G(m.why)}</p>
     <div class="timer" id="timer"><div class="ring"><svg viewBox="0 0 76 76"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fgc" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span class="t">${fmt(T.left)}</span></div>
     <div class="tctl"><span class="tlabel"></span><div class="tbtns"><button class="btn small" id="tGo">Старт</button><button class="btn small ghost" id="tAdd">+5 мин</button></div></div></div>
     ${m.blocks.map(blockHTML).join("")}
-    <p class="result"><b>Результат миссии:</b> ${esc(m.result)}</p>`;
+    <p class="result"><b>Результат миссии:</b> ${esc(G(m.result))}</p>`;
   void card.offsetWidth;
   drawTimer(); updateDoneBtn(); renderTrack();
   $("#btnPrev").disabled = i===0;
@@ -908,6 +976,7 @@ function updateDoneBtn(){
 /* ================= NAV ================= */
 function show(screen){
   $("#screen-start").classList.toggle("hidden",screen!=="start");
+  $("#screen-profile").classList.toggle("hidden",screen!=="profile");
   $("#screen-mission").classList.toggle("hidden",screen!=="mission");
   $("#top").classList.toggle("hidden",screen!=="mission");
   $("#actions").classList.toggle("hidden",screen!=="mission");
@@ -926,11 +995,14 @@ function celebrate(d,final){
   if(d===1){ if(v.idea) have.push(`Идея: ${v.idea}`); if(v.pains) have.push("Боли аудитории её словами"); have.push("Заявка на приём оплаты в Tribute"); }
   if(d===2){ if(v.name) have.push(`Продукт «${v.name}»${v.price?` за ${v.price}`:""}`); if(composedOffer()) have.push("Оффер одним предложением"); if(v.lead) have.push(`Подарок: ${v.lead}`); have.push("Бот с цепочкой и ссылкой на оплату"); }
   if(d===3){ have.push("10 гипотез и 5 вариантов контента"); have.push("Анонс для тёплой аудитории"); have.push("Ответы на сомнения"); }
-  if(d===4){ have.push("Цифры по каждому варианту"); have.push("Рабочая связка, которую масштабируешь"); }
+  if(d===4){ have.push("Цифры по каждому варианту"); have.push("Рабочая связка, которую масштабируешь"); if(S.p.goal) have.push(`Твоя цель: ${S.p.goal}`); }
+  const nm = S.p.name ? S.p.name + ", " : "";
+  const head = d<4 ? `день ${d} закрыт` : "практикум пройден";
+  const title = nm ? nm + head : head[0].toUpperCase() + head.slice(1);
   confetti(160,.6); chime(523,.3); setTimeout(()=>chime(659,.3),140); setTimeout(()=>chime(784,.6),280);
   const ov=document.createElement("div"); ov.className="celebrate";
   const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть «Мой продукт»";
-  ov.innerHTML=`<div class="cel"><div class="badge">${d<4?d:"7"}</div><h2>${d<4?`День ${d} закрыт`:"Практикум пройден"}</h2><p>${d<4?DAYS[d-1].got:"Ты прошёл путь от нуля до своего продукта и первых цифр."}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
+  ov.innerHTML=`<div class="cel"><div class="badge">${d<4?d:"7"}</div><h2>${esc(title)}</h2><p>${d<4?DAYS[d-1].got:G("Ты прошёл путь от нуля до своего продукта и первых цифр.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
   document.body.appendChild(ov);
   ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openPassport(); };
 }
@@ -941,10 +1013,11 @@ function openMap(){
   const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:"Неделя 1 · Результаты"}</h3>${M.map((m,i)=>m.day!==d.n?"":`<button class="mapitem${S.done[i]?" done":""}${i===S.cur?" cur":""}" data-go="${i}"><span class="n">${S.done[i]?"✓":i+1}</span><span>${esc(m.title)}</span><span class="m">${m.min} мин</span></button>`).join("")}</div>`).join("");
   const ov=sheet(html); ov.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ ov.remove(); go(+b.dataset.go, +b.dataset.go<S.cur?-1:1); } });
 }
-function passportItems(){ return [["Идея",S.v.idea],["Оффер",composedOffer()],["Название",S.v.name],["Цена",S.v.price],["Формат",S.v.format],["Боли аудитории",S.v.pains],["Мой опыт",S.v.experience],["Лид-магнит",S.v.lead],["Ссылка на оплату",S.v.payLink],["Каналы трафика",val("channels")]]; }
+function passportItems(){ return [["Имя",S.p.name],["Возраст",S.p.age],["Цель",S.p.goal],["Идея",S.v.idea],["Оффер",composedOffer()],["Название",S.v.name],["Цена",S.v.price],["Формат",S.v.format],["Боли аудитории",S.v.pains],["Мой опыт",S.v.experience],["Лид-магнит",S.v.lead],["Ссылка на оплату",S.v.payLink],["Каналы трафика",val("channels")]]; }
 function openPassport(){
   const items=passportItems();
-  const ov=sheet(`<div class="sh"><h2>Мой продукт</h2><button class="iconbtn" data-close>Закрыть</button></div><p class="why" style="margin-bottom:14px">Всё, что ты записал в миссиях, собрано здесь. Готовый бриф продукта.</p><dl class="passport">${items.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?"":"empty"}">${v?esc(v):"ещё не заполнено"}</dd></div>`).join("")}</dl><button class="btn block" id="passCopy">Скопировать всё</button><p style="text-align:center;margin:14px 0 0"><button class="iconbtn" id="passReset" style="display:inline-flex">Сбросить прогресс</button></p>`);
+  const ov=sheet(`<div class="sh"><h2>Мой продукт</h2><button class="iconbtn" data-close>Закрыть</button></div><p class="why" style="margin-bottom:14px">Всё, что ты записал в миссиях, собрано здесь. Готовый бриф продукта.</p><dl class="passport">${items.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?"":"empty"}">${v?esc(v):"ещё не заполнено"}</dd></div>`).join("")}</dl><button class="btn block" id="passCopy">Скопировать всё</button><p style="text-align:center;margin:14px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="iconbtn" id="passEdit">Изменить профиль</button><button class="iconbtn" id="passReset">Сбросить прогресс</button></p>`);
+  ov.querySelector("#passEdit").onclick=()=>{ ov.remove(); openProfile(); };
   ov.querySelector("#passCopy").onclick=e=>copyText(items.filter(x=>x[1]).map(([k,v])=>`${k}: ${v}`).join("\n"),e.target);
   ov.querySelector("#passReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
 }
@@ -984,7 +1057,30 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{ if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("check")){ e.preventDefault(); e.target.click(); } });
 
-$("#btnStart").onclick=()=>{ S.started=true; save(); show("mission"); renderMission(1); };
+/* ================= PROFILE ================= */
+const GOALS = ["Первые продажи за неделю","Доп. доход 30 000 ₽ в месяц","Перейти из найма в онлайн","Запустить продукт по своему хобби"];
+let editingProfile = false;
+function openProfile(){
+  editingProfile = S.started;
+  $("#pName").value = S.p.name||""; $("#pAge").value = S.p.age||""; $("#pGoal").value = S.p.goal||"";
+  document.querySelectorAll(".sexcard").forEach(c=>c.classList.toggle("on",c.dataset.sex===S.p.sex));
+  $("#goalChips").innerHTML = GOALS.map(g=>`<button type="button" class="chip" data-goal="${esc(g)}">${esc(g)}</button>`).join("");
+  $("#btnGo").textContent = editingProfile ? "Сохранить и вернуться" : "Поехали: день 1 →";
+  checkProfile(); show("profile"); window.scrollTo(0,0);
+}
+function checkProfile(){
+  const ok = S.p.name && S.p.sex && S.p.goal;
+  $("#btnGo").disabled = !ok;
+  $("#pHint").textContent = ok ? (S.p.sex==="f" ? `Отлично, ${S.p.name}! Готова начать?` : `Отлично, ${S.p.name}! Готов начать?`) : "Заполни имя, пол и цель";
+}
+["pName","pAge","pGoal"].forEach(id=>$("#"+id).addEventListener("input",e=>{ const k={pName:"name",pAge:"age",pGoal:"goal"}[id]; S.p[k]=e.target.value.trim(); save(); checkProfile(); }));
+$("#screen-profile").addEventListener("click",e=>{
+  const sc=e.target.closest(".sexcard"); if(sc){ S.p.sex=sc.dataset.sex; document.querySelectorAll(".sexcard").forEach(c=>c.classList.toggle("on",c===sc)); applyTheme(); save(); checkProfile(); chime(sc.dataset.sex==="f"?784:523,.25,.05); return; }
+  const gc=e.target.closest("[data-goal]"); if(gc){ $("#pGoal").value=gc.dataset.goal; S.p.goal=gc.dataset.goal; save(); checkProfile(); }
+});
+$("#btnGo").onclick=()=>{ if($("#btnGo").disabled) return; const first=!S.started; S.started=true; save(); show("mission"); renderMission(1); if(first){ confetti(70,.5); toast(`${S.p.name}, поехали!`); } };
+
+$("#btnStart").onclick=()=>{ if(!(S.p.name&&S.p.sex&&S.p.goal)) return openProfile(); S.started=true; save(); show("mission"); renderMission(1); };
 $("#btnReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
 $("#btnPrev").onclick=()=>{ if(S.cur>0) go(S.cur-1,-1); };
 $("#btnDone").onclick=complete;
@@ -997,6 +1093,7 @@ if(S.started && Object.keys(S.done).length){
   $("#btnStart").textContent=`Продолжить: миссия ${S.cur+1} из ${M.length}`;
   $("#btnReset").classList.remove("hidden");
 }
+if(S.p.name){ const g=$("#greet"); g.textContent=`С возвращением, ${S.p.name}! Твоя цель: ${S.p.goal||"не указана"}`; g.classList.remove("hidden"); }
 show("start");
 </script>
 </body>
