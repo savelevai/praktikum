@@ -166,6 +166,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .format-body p{margin:0 0 7px}
 .format-body ul,.format-body ol{margin:0 0 10px;padding-left:20px}
 .traffic-video-kit{margin-top:8px}
+.scale-step,.scale-community{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.scale-step+.scale-step{margin-top:8px}
+.scale-step h4{margin:0 0 3px;color:var(--accent);font-size:16px}
+.scale-step h4 span{color:var(--muted);font:500 13px/1.35 var(--f-body)}
+.scale-step p,.scale-community p{margin:0 0 5px;font-size:14px}
+.scale-step p:last-child{margin-bottom:0}
+.scale-community .btn{display:inline-flex;margin-top:8px;text-align:center;text-decoration:none}
+.cel .scale-community{text-align:left;margin-bottom:12px}
+.celebrate{overflow-y:auto}
+.cel{margin:auto}
 .format-pick{font-weight:700;min-height:44px}
 
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -524,7 +534,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
         <p class="dash-muted">Время указано для компактной первой версии. Проверка платёжного аккаунта и ожидание обратной связи в группе идут отдельно.</p>
         <div class="dash-bonus">
           <svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg>
-          <div><h3>Бонусная миссия · Первая неделя</h3><p>Цифровой продукт, который продаётся 24/7, первые заявки и продажи. Разбор результатов — <span id="dashWeekMinutes"></span> мин после запуска.</p></div>
+          <div><h3>Бонусная миссия · Первая неделя</h3><p>План масштабирования продукта и следующий шаг после запуска. <span id="dashWeekMinutes"></span> мин.</p></div>
           <span class="dash-muted" id="dashWeek"></span>
         </div>
       </section>
@@ -599,14 +609,14 @@ const DAYS = [
   {n:1, title:"Идея и оплата", got:"Идея, проверенная спросом, и заявка на приём оплаты"},
   {n:2, title:"Продукт и воронка", got:"Готовый продукт, ссылка на оплату и бот с подарком"},
   {n:3, title:"Трафик", got:"Первые ролики и посты, которые ведут людей в бота"},
-  {n:4, title:"Неделя 1 · Результаты", got:"Цифры по каждому варианту контента и рабочая связка"}
+  {n:4, title:"Неделя 1 · Масштабирование", got:"Выбран ориентир выручки и подготовлен план роста"}
 ];
 const MILESTONES = [
   {t:"Точка А", d:"Нет идеи и понимания, с чего начать"},
   {t:"День 1", d:"Идея, проверенная спросом"},
   {t:"День 2", d:"Готовый продукт и воронка в чат-боте"},
   {t:"День 3", d:"Контент запущен и ведёт людей в бота"},
-  {t:"Неделя 1", d:"Первые заявки и оплаты"}
+  {t:"Неделя 1", d:"План масштабирования продукта"}
 ];
 
 /* Labels for values that get substituted into prompts */
@@ -628,6 +638,13 @@ const TRAFFIC_CHANNELS = [
   {"name":"VK Клипы","mechanism":"Короткие клипы показывают пользу через один пример, а публикации сообщества могут дать зрителю следующий шаг.","action":"Запиши экран или собери кадры с текстом. Подготовь понятный путь к подарку через профиль или сообщество.","formats":["Мини-инструкция","Разбор типичной ошибки","Сравнение двух вариантов"],"example":"Покажи до и после упрощения расписания и направь за планером в сообщество.","guide":"","lesson":"","examplesUrl":""}
 ];
 const PRIMARY_TRAFFIC = {chips:"primaryChannel", label:"Основной канал для первого теста", options:TRAFFIC_CHANNELS.map(channel=>channel.name)};
+
+const SCALE_TARGETS = [
+  {revenue:100000, title:"Найди связку, которую можно повторить", action:"Выбери один канал и одну аудиторию. Выпусти ещё три материала по проверенной гипотезе. Если люди смотрят, но не открывают бота, начни с призыва и проверки ссылки."},
+  {revenue:200000, title:"Увеличь объём в рабочем канале", action:"Собери контент на неделю из лучших материалов. Если люди берут подарок, но редко покупают, проверь, насколько предложение продолжает подарок и ясно ли, что внутри продукта."},
+  {revenue:300000, title:"Добавь второй источник трафика", action:"Когда первый канал регулярно даёт переходы и покупки, перенеси один работающий формат на вторую площадку. Сравни, сколько времени, переходов и покупок даёт каждый канал."}
+];
+const PINOK_CONTACT_URL = "https://t.me/savelevai";
 
 const M = [
 /* ---------------- DAY 1 ---------------- */
@@ -838,16 +855,16 @@ const M = [
  blocks:[{prompt:"p19"},{field:"objections", label:"Ответы, которые возьмёшь в бота и описание", ph:"«Дорого» → …", area:true}]},
 
 /* ---------------- WEEK 1 ---------------- */
-{day:4, title:"Цифры и рабочая связка", min:20,
- plan:"10 мин — собрать доступные цифры и внести их в трекер · 5 мин — сравнить варианты · 5 мин — наметить следующий тест",
- why:"Через 2–3 дня после первых публикаций внеси доступные цифры. Если данных пока мало, зафиксируй исходный результат и назначь следующий тест, чтобы сравнить варианты позже.",
- result:"В трекере записаны доступные цифры и выбран следующий тест. Если данных достаточно, отмечен лучший вариант.",
+{day:4, title:"Масштабируй цифровой продукт", min:20,
+ plan:"5 мин — изучить три этапа роста и выбрать ориентир · 8 мин — составить план на неделю · 7 мин — записать первое действие и критерий проверки",
+ why:"У тебя уже есть продукт и первый путь покупателя. Теперь выбери, что усилить: публикации, переходы в бота или продажи после подарка. Цель по выручке помогает посчитать объём работы, а план на неделю превращает её в конкретное действие.",
+ result:"Выбран ориентир выручки и записан план: первый шаг, срок и показатель, по которому оценишь результат.",
  blocks:[
-  {sales:true},
-  {tracker:true},
+  {scaling:true},
+  {chips:"scaleTarget", label:"Какой ориентир по выручке берёшь?", options:SCALE_TARGETS.map(target=>target.revenue.toLocaleString("ru-RU")+" ₽")},
   {prompt:"p20"},
-  {tip:"Ориентиры: показы → переходы около 1%, переходы → бот 60%, бот → покупка 3%. Улучшай самое слабое звено: хук, подарок или цепочку."},
-  {checks:["Внёс цифры по опубликованным вариантам","Выбрал лучший вариант или запланировал следующий тест","Собираю отзывы и добавляю в описание"]}
+  {field:"scalePlan", label:"Твой план на семь дней: что сделаешь, к какому сроку и что проверишь", ph:"До воскресенья выпущу ещё три пина по одной гипотезе. В понедельник сравню переходы в бота и покупки.", area:true},
+  {community:true}
  ]}
 ];
 
@@ -1035,14 +1052,20 @@ p19:{t:"Ответы на сомнения", x:`Мой продукт: «{{name}
 - «Нет времени»
 
 Для каждого — 2 варианта ответа до 250 символов. Без манипуляций и давления, с уважением к выбору человека.`},
-p20:{t:"Разбор результатов теста", x:`Я протестировал контент для продукта «{{name}}». Вот результаты:
-{{trackerData}}
+p20:{t:"План масштабирования на семь дней", x:`Продукт: «{{name}}»
+Для кого: {{audience}}
+Результат для покупателя: {{offer}}
+Цена: {{price}}
+Первый канал: {{primaryChannel}}
+Гипотеза первого теста: {{hypo}}
+Лид-магнит: {{lead}}
+Целевой ориентир выручки: {{scaleTarget}}
 
-Проанализируй:
-1. Какие варианты сработали лучше и почему.
-2. Что общего у лучших: тема, хук, формат, канал.
-3. Какие 5 новых вариантов сделать на основе лучших.
-4. Что перестать делать.`}
+Составь короткий план роста. Уточни, за какой период я хочу выйти на этот ориентир и есть ли у меня данные о просмотрах, переходах в бота и покупках. Если данных пока нет, предложи первый тест и способ собрать исходные показатели. Не угадывай конверсию.
+1. Посчитай, сколько продаж по моей цене нужно для выбранной выручки до расходов.
+2. Выбери одно главное ограничение: мало просмотров, мало переходов в бота или мало покупок после подарка. Если данных недостаточно, скажи, что проверить первым.
+3. Дай одну задачу на ближайшие 24 часа и план на семь дней: действие, срок и показатель, по которому я пойму, сработало ли оно.
+4. Объясни, когда стоит повторять удачный формат, а когда подключать второй канал. Не обещай конкретную выручку.`}
 };
 
 const TYPES = [
@@ -1114,7 +1137,7 @@ function val(k){
   if (k==="trackerData") return (S.track||[]).filter(r=>r&&r.hook).map((r,i)=>`Вариант ${i+1}: канал ${r.ch||"—"}, хук «${r.hook}», показы ${r.views||0}, переходы ${r.clicks||0}, заявки ${r.leads||0}`).join("\n");
   const x = S.v[k]; return Array.isArray(x) ? x.join(", ") : (x||"");
 }
-function labelFor(k){ if(k==="primaryChannel") return "основной канал"; if(k==="trafficFormat") return "выбранный формат контента"; return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
+function labelFor(k){ if(k==="scaleTarget") return "ориентир выручки"; if(k==="primaryChannel") return "основной канал"; if(k==="trafficFormat") return "выбранный формат контента"; return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
 
 /* prompt rendering: html with highlights + plain text for copying */
 function renderPrompt(id){
@@ -1452,10 +1475,28 @@ function trafficResources(b){
       </ol></div>
     </details>`:""}</div>`;
 }
+function pinokCard(){
+  return `<section class="block scale-community">
+    <h3>Продолжи в закрытом сообществе «Пинок»</h3>
+    <p>Приходи со своим продуктом. В сообществе разбираем каналы органического трафика, готовим контент и работаем над следующим этапом роста.</p>
+    <p>Ориентиры выручки — 100, 200, 300, 500 тыс. ₽ или 1 млн ₽. Выбирай цель по текущему этапу продукта и возможностям команды.</p>
+    <a class="btn small" href="${PINOK_CONTACT_URL}" target="_blank" rel="noopener noreferrer">Узнать условия платного доступа в Telegram</a>
+  </section>`;
+}
 function blockHTML(b,bi){
   const i=S.cur;
   if(b.showIf && !b.showIf(S)) return "";
   if(b.trafficGuide || b.trafficKit) return trafficResources(b);
+  if(b.community) return pinokCard();
+  if(b.scaling){
+    const price=Number(String(S.v.price||"").replace(/[\s₽]/g,""));
+    return `<div class="block scale-road"><h3>Три ориентира роста</h3>
+      <p class="pnote">${price>0?`Расчёт по цене продукта ${rub(price)}. Продажи округлены вверх. Это выручка до комиссий, возвратов и других расходов.`:"Укажи цену продукта в миссии «Собери оффер», чтобы увидеть расчёт. Число продаж равно целевой выручке, делённой на цену и округлённой вверх."}</p>
+      ${SCALE_TARGETS.map(({revenue,title,action})=>`<article class="scale-step">
+        <h4>${rub(revenue)}${price>0?` <span>· ${Math.ceil(revenue/price).toLocaleString("ru-RU")} продаж</span>`:""}</h4>
+        <p><b>${esc(title)}</b></p><p>${esc(action)}</p>
+      </article>`).join("")}</div>`;
+  }
   if(b.tip) return `<p class="tip">${esc(G(b.tip))}</p>`;
   if(b.video){ const id=ytId(b.video.url);
     if(!id) return `<div class="video soon"><div class="frame"><div class="play" aria-hidden="true"><i></i><span>${esc(b.video.title)}</span></div><span class="soonbadge">СКОРО</span></div><div class="vbar"><span><b>Видеоурок</b> · ${b.video.min||3} мин</span><span>появится здесь</span></div></div>`;
@@ -1530,7 +1571,7 @@ function trackerHTML(){
 function renderMission(dir){
   const i=S.cur, m=M[i];
   if(T.idx!==i) timerReset(i);
-  $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:"Неделя 1 · Результаты";
+  $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:DAYS[3].title;
   $("#mCount").innerHTML = `Миссия ${i+1} из ${M.length}${S.done[i]?"":`<span class="xpchip">+100 XP</span>`}`;
   const C=(2*Math.PI*32).toFixed(1);
   const card=$("#card");
@@ -1621,7 +1662,7 @@ function celebrate(d,final){
   if(d===1){ if(v.idea) have.push(`Идея: ${v.idea}`); if(v.pains) have.push("Боли аудитории её словами"); have.push("Заявка на приём оплаты в Tribute"); }
   if(d===2){ if(v.name) have.push(`Продукт «${v.name}»${v.price?` за ${v.price}`:""}`); if(composedOffer()) have.push("Оффер одним предложением"); if(v.lead) have.push(`Подарок: ${v.lead}`); have.push("Бот с цепочкой и ссылкой на оплату"); }
   if(d===3){ have.push("10 гипотез, одна публикация и четыре черновика"); have.push("Проверенный путь от публикации до бота"); have.push("Ответы на сомнения"); }
-  if(d===4){ have.push("Цифры по каждому варианту"); have.push("Рабочая связка, которую масштабируешь"); if(S.p.goal) have.push(`Твоя цель: ${S.p.goal}`); }
+  if(d===4){ if(v.scaleTarget) have.push(`Ориентир выручки: ${v.scaleTarget}`); if(v.scalePlan) have.push("План роста на семь дней"); if(S.p.goal) have.push(`Твоя цель: ${S.p.goal}`); }
   const nm = S.p.name ? S.p.name + ", " : "";
   const head = d<4 ? `день ${d} закрыт` : "практикум пройден";
   const title = nm ? nm + head : head[0].toUpperCase() + head.slice(1);
@@ -1629,15 +1670,16 @@ function celebrate(d,final){
   const ov=document.createElement("div"); ov.className="celebrate";
   const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть персонажа";
   const sx=S.p.sex||"m";
-  ov.innerHTML=`<div class="cel"><span class="pxl big">Level up!</span><div class="lvlup"><div class="from">${charSVG(sx,d)}</div><span class="arrow">›</span><div class="to">${charSVG(sx,d+1)}</div></div><h2>${esc(title)}</h2><p style="color:var(--accent);font-weight:700;margin-bottom:4px">Новый уровень: ${esc(lvlName(d+1))}</p><p>${d<4?DAYS[d-1].got:G("Ты прошёл путь от нуля до своего продукта и первых цифр.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: ты сможешь вернуться к продукту со свежей головой.</p>`:""}</div>`;
+  ov.innerHTML=`<div class="cel"><span class="pxl big">Level up!</span><div class="lvlup"><div class="from">${charSVG(sx,d)}</div><span class="arrow">›</span><div class="to">${charSVG(sx,d+1)}</div></div><h2>${esc(title)}</h2><p style="color:var(--accent);font-weight:700;margin-bottom:4px">Новый уровень: ${esc(lvlName(d+1))}</p><p>${d<4?DAYS[d-1].got:G("Ты собрал цифровой продукт и подготовил путь покупателя. Следующий шаг — развивать трафик и продажи.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: ты сможешь вернуться к продукту со свежей головой.</p>`:""}${d===4?`${pinokCard()}<button type="button" class="btn ghost block" id="celPlan">Открыть миссию о масштабировании</button>`:""}</div>`;
   document.body.appendChild(ov);
+  if(d===4) ov.querySelector("#celPlan").onclick=()=>{ ov.remove(); show("mission"); go(M.length-1,1); };
   ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openHero(); };
 }
 
 /* ================= SHEETS ================= */
 function sheet(html){ const ov=document.createElement("div"); ov.className="overlay"; ov.innerHTML=`<div class="sheet">${html}</div>`; ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-close]")) ov.remove(); }); document.body.appendChild(ov); return ov; }
 function openMap(){
-  const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:"Неделя 1 · Результаты"}</h3>${M.map((m,i)=>{ if(m.day!==d.n) return ""; const lock=!S.done[i] && i>firstOpen();
+  const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:DAYS[3].title}</h3>${M.map((m,i)=>{ if(m.day!==d.n) return ""; const lock=!S.done[i] && i>firstOpen();
     return lock ? `<div class="mapitem locked"><span class="n">🔒</span><span>${esc(m.title)}</span><span class="m">${m.min} мин</span></div>`
                 : `<button class="mapitem${S.done[i]?" done":""}${i===S.cur?" cur":""}" data-go="${i}"><span class="n">${S.done[i]?"✓":i+1}</span><span>${esc(m.title)}</span><span class="m">${m.min} мин</span></button>`; }).join("")}</div>`).join("")
     +`<p class="smallnote" style="text-align:center">Следующие миссии открываются, когда сдашь текущую.</p>`;
