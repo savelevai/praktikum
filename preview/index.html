@@ -149,14 +149,21 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 @media (prefers-color-scheme:dark){.chip.on{color:#0E1412}}
 .chip small{opacity:.75;font-size:12px;margin-left:4px}
 
-.types{display:grid;gap:8px}
-.type{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;transition:.15s}
-.type:hover{border-color:var(--accent)}
-.type b{font-size:15px}
-.type .pr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.type .ex{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
-.type .lv{font-size:12px;color:var(--accent);letter-spacing:2px}
-.type.on{border-color:var(--accent);background:var(--accent-soft)}
+.types{display:grid;gap:8px;margin-top:12px}
+.format-card{border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.format-card:has(summary:hover),.format-card.on{border-color:var(--accent)}
+.format-card summary{display:flex;align-items:center;gap:8px;list-style:none;padding:12px 14px;cursor:pointer;font-size:16px}
+.format-card summary::-webkit-details-marker{display:none}
+.format-card summary::after{content:"＋";margin-left:auto;color:var(--accent);font-weight:700}
+.format-card[open] summary::after{content:"−"}
+.format-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.format-card[open] summary,.format-card.on summary{background:var(--accent-soft);border-radius:10px}
+.format-selected{display:none;color:var(--accent);font-size:12px}
+.format-card.on .format-selected{display:inline}
+.format-body{padding:10px 14px 14px;font-size:14px}
+.format-body p{margin:0 0 7px}
+.format-body ul{margin:0 0 10px;padding-left:20px}
+.format-pick{font-weight:700;min-height:44px}
 
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;transition:.15s;font-size:15.5px;line-height:1.4;user-select:none}
@@ -450,7 +457,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
       <section class="launch-details">
         <h2>Маршрут на три дня</h2>
         <div class="launch-grid">
-          <article><b>День 1 · Проверь идею</b><p>Выбери формат и узнай, есть ли спрос.</p></article>
+          <article><b>День 1 · Проверь идею</b><p>Пройди интервью, выбери формат и проверь спрос.</p></article>
           <article><b>День 2 · Собери продукт</b><p>Подготовь первую версию и настрой путь покупателя.</p></article>
           <article><b>День 3 · Запусти продажи</b><p>Опубликуй контент и начни отслеживать отклик.</p></article>
         </div>
@@ -541,10 +548,6 @@ const M = [
   {checks:["Открыл нейросеть и проверил, что она отвечает","Создал документ «Мой продукт» для ответов нейросети","Выбрал 3 дня подряд и поставил напоминания"]},
   {tip:"Три правила: делай, а не читай. Готово лучше, чем идеально. Одна идея до конца, новые идеи записывай в список «на потом»."}
  ]},
-{day:1, title:"Выбери, что тебе по силам", min:10,
- why:"Цифровой продукт создаётся один раз и продаётся много раз без твоего участия. Покупатель платит не за информацию, а за <b>сэкономленное время и готовое решение</b>. Лучший первый продукт решает одну маленькую проблему полностью.",
- result:"Отмечены 3–4 формата, которые кажутся посильными.",
- blocks:[{types:true},{tip:"Нет опыта или боишься камеры? Бери первые пять форматов: чек-лист, промпт-пак, таблицу, подборку или шаблоны. Их можно собрать с нейросетью без съёмки и без личного бренда. Курс, марафон и клуб оставь на потом, когда появятся аудитория и доверие."}]},
 {day:1, title:"Распакуй себя с нейросетью", min:30,
  why:"Фраза «у меня нет знаний» почти всегда неправда. То, что ты делаешь легко, кто-то другой гуглит неделями. Пусть нейросеть возьмёт у тебя интервью и найдёт идеи.",
  result:"Три идеи-финалиста записаны ниже.",
@@ -563,6 +566,10 @@ const M = [
   {field:"f3", label:"Идея-финалист 3", ph:""},
   {tip:"Отвечай нейросети подробно, даже если ответ кажется мелочью. Чем больше деталей, тем точнее идеи."}
  ]},
+{day:1, title:"Выбери формат цифрового продукта", min:10,
+ why:"После интервью у тебя есть идеи. Теперь посмотри, в каком виде покупатель сможет получить и использовать продукт. Начни с формата, в котором проще дать нужный результат.",
+ result:"Выбран хотя бы один формат для идей из распаковки.",
+ blocks:[{types:true}]},
 {day:1, title:"Проверь спрос в Wordstat", min:10,
  why:"Главная ошибка новичка: месяц делать продукт, который никому не нужен. Хороший знак не «нет конкурентов», а «люди уже ищут и покупают похожее».",
  result:"По каждой идее видно, ищут ли её люди.",
@@ -611,12 +618,12 @@ const M = [
   {offer:true},
   {prompt:"p7"},
   {field:"name", label:"Название продукта", ph:"Меню на 7 дней: худеешь без голода"},
-  {chips:"price", label:"Цена первого продукта", options:["490 ₽","690 ₽","990 ₽","1 490 ₽","1 990 ₽","2 490 ₽","2 990 ₽"], hint:"Выбери цену первого продукта в диапазоне 490–2 990 ₽. Сверь её с ориентиром для своего формата из миссии 2."}
+  {chips:"price", label:"Цена первого продукта", options:["490 ₽","690 ₽","990 ₽","1 490 ₽","1 990 ₽","2 490 ₽","2 990 ₽"], hint:"Выбери цену первого продукта в диапазоне 490–2 990 ₽. Сверь её с ориентиром для своего формата из миссии 3."}
  ]},
 {day:2, title:"Структура продукта", min:15,
  why:"Ты не пишешь продукт с нуля, ты руководишь нейросетью. Первый проход: скелет из 5–10 разделов, где каждый заканчивается действием.",
  result:"Есть структура с точкой А, точкой Б и «быстрой победой».",
- blocks:[{chips:"format", label:"Формат продукта", options:["Чек-лист","Таблица / трекер","Промпт-пак","Шаблоны","Подборка / база","Мини-гайд","Планер / программа","Готовый скилл"]},{prompt:"p8"},{field:"structure", label:"Структура продукта: вставь разделы из ответа нейросети", ph:"1. С чего начать…", area:true}]},
+ blocks:[{chips:"format", label:"Формат продукта", fromTypes:true},{prompt:"p8"},{field:"structure", label:"Структура продукта: вставь разделы из ответа нейросети", ph:"1. С чего начать…", area:true}]},
 {day:2, title:"Наполни разделы", min:30,
  why:"Второй проход: нейросеть пишет каждый раздел, а ты добавляешь свой опыт. Именно он отличает твой продукт от ответа бесплатного чата.",
  result:"Все разделы написаны и собраны в документе.",
@@ -721,7 +728,7 @@ p1:{t:"Распаковка эксперта", x:`Ты — продюсер ци
 Если я отвечаю коротко — уточни и приведи пример.
 После вопросов выдай:
 Топ-5 проблем моих клиентов, которые можно решить без моего личного участия.
-10 идей продуктов в форматах: {{types}}. Таблицей: название | для кого | какую проблему решает | формат | цена 490–1990 ₽ | сколько дней на создание.
+10 идей цифровых продуктов на основе моих ответов. Для каждой предложи подходящий формат, который можно собрать за 3 дня. Таблицей: название | для кого | какую проблему решает | формат | цена 490–1990 ₽ | сколько дней на создание.
 3 идеи, которые я сделаю быстрее всего за 3 дня, и почему именно они.
 Для лучшей идеи — какие из моих готовых материалов уже можно использовать.
 Начни с первого вопроса.`},
@@ -737,7 +744,7 @@ p3:{t:"Распаковка личного опыта", x:`Ты — опытны
 Говори просто, без терминов.
 После вопросов выдай:
 Мои 3 «золотые жилы»: темы, где я понимаю больше, чем человек в начале этого пути.
-10 идей продуктов в форматах: {{types}}. Таблицей: название | для кого | какую боль решает | формат | цена 490–990 ₽ | сколько дней на создание.
+10 идей цифровых продуктов на основе моих ответов. Для каждой предложи подходящий формат, который можно собрать за 3 дня. Таблицей: название | для кого | какую боль решает | формат | цена 490–990 ₽ | сколько дней на создание.
 3 идеи, которые проще всего сделать за 3 дня, и почему.
 Начни с первого вопроса.`},
 p4:{t:"Анализ болей из комментариев", x:`Я проверяю спрос на идею цифрового продукта: {{testIdea}}.
@@ -946,17 +953,17 @@ p20:{t:"Разбор результатов теста", x:`Я протести�
 };
 
 const TYPES = [
-  ["Чек-лист","25 пунктов перед переездом","490 ₽",1,"Список шагов или проверок на 1–3 страницы: PDF или заметка. Покупатель идёт по пунктам и ставит галочки.","Камера: Не нужна. Кому подходит: Новичку без опыта: пункты можно собрать из открытых источников и проверить с нейросетью."],
-  ["Промпт-пак","50 промптов для мастера маникюра","990–1490 ₽",1,"Набор готовых запросов к ChatGPT или Claude под одну задачу, в PDF или Google Документе. Покупатель копирует запрос, вставляет в нейросеть и сразу получает результат.","Камера: Не нужна. Кому подходит: Новичку без опыта: промпты пишет и проверяет сама нейросеть, ты собираешь и тестируешь."],
-  ["Таблица / трекер","Трекер бюджета семьи","990 ₽",1,"Google-таблица с готовыми колонками и формулами. Покупатель делает копию, вписывает свои данные, и всё считается само.","Камера: Не нужна. Кому подходит: Новичку без опыта: формулы пишет нейросеть, достаточно уметь открыть Google Таблицы."],
-  ["Подборка / база","120 поставщиков упаковки","990–1990 ₽",2,"Таблица или документ с проверенной информацией: ссылки, контакты, цены, адреса. Экономит покупателю часы поиска.","Камера: Не нужна. Кому подходит: Новичку без опыта: это путь «Сборщика», нужны аккуратность и время на поиск."],
-  ["Шаблоны","30 шаблонов сторис для кондитера","490–1490 ₽",2,"Готовые заготовки постов, сторис, сообщений или документов в Canva или Google Документах. Покупатель копирует и меняет под себя.","Камера: Не нужна. Кому подходит: Новичку, если понимаешь нишу покупателя; дизайн делается в Canva по готовым макетам."],
-  ["Мини-гайд","Как сдать на права с первого раза","490–1990 ₽",2,"Пошаговая инструкция на 10–20 страниц: PDF или веб-страница. Что делать и в каком порядке, с примерами.","Камера: Не нужна. Кому подходит: Тому, кто сам недавно прошёл этот путь («на 2 шага впереди»)."],
-  ["Планер / программа","Тренировки дома на 4 недели","490–1490 ₽",2,"Расписание действий по дням или неделям: таблица или PDF с заданием на каждый день.","Камера: Не нужна, хватит картинок или схем. Кому подходит: Человеку с опытом в теме; в здоровье, спорте и питании нужны знания или квалификация."],
-  ["Готовый скилл","Скилл, который пишет 30 постов в твоём стиле","990–2990 ₽",2,"Файл-инструкция для нейросети (Claude, GPT). Покупатель загружает его один раз, и нейросеть выполняет задачу в нужном стиле.","Камера: Не нужна. Кому подходит: Тому, кто уверенно работает с нейросетями и может проверить результат."],
-  ["Мини-курс","Монтаж рилс на телефоне за 3 урока","990–2990 ₽",3,"3–7 коротких видеоуроков в Telegram-канале или на платформе.","Камера: Обычно да; можно запись экрана с голосом. Кому подходит: Эксперту или человеку с опытом: нужно уметь объяснять и записывать уроки."],
-  ["Марафон / челлендж","21 день без сахара","490–2990 ₽",3,"Задания на 5–21 день в чате: каждый день новое задание, участники отчитываются, автор отвечает и поддерживает.","Камера: Часто да: эфиры, кружки; можно вести текстом. Кому подходит: Эксперту: нужно вести группу каждый день и отвечать людям."],
-  ["Закрытый клуб","Новое меню каждую неделю + чат","490–2990 ₽/мес",3,"Платный Telegram-канал или чат по подписке: каждую неделю новые материалы и общение.","Камера: Чаще да. Кому подходит: Только с личным брендом и своей аудиторией: людям нужно доверять автору, чтобы платить каждый месяц. Новичку для первого продукта не подходит."]
+  ["Чек-лист","490 ₽","Список шагов или проверок на 1–3 страницы: PDF или заметка. Покупатель идёт по пунктам и ставит галочки.",["25 пунктов перед переездом","Проверка квартиры перед приёмкой","Подготовка кошки к визиту к ветеринару"]],
+  ["Промпт-пак","990–1490 ₽","Набор готовых запросов к ChatGPT или Claude под одну задачу, в PDF или Google Документе. Покупатель копирует запрос, вставляет в нейросеть и сразу получает результат.",["50 промптов для мастера маникюра","Запросы для подготовки к собеседованию","Запросы для планирования семейного меню"]],
+  ["Таблица / трекер","990 ₽","Google-таблица с готовыми колонками и формулами. Покупатель делает копию, вписывает свои данные, и всё считается само.",["Трекер бюджета семьи","Учёт заказов для маленькой мастерской","Трекер тренировок с графиком нагрузки"]],
+  ["Подборка / база","990–1990 ₽","Таблица или документ с проверенной информацией: ссылки, контакты, цены, адреса. Экономит покупателю часы поиска.",["120 поставщиков упаковки","Карта бесплатных музеев и выставок","База стипендий и грантов для студентов"]],
+  ["Шаблоны","490–1490 ₽","Готовые заготовки постов, сторис, сообщений или документов в Canva или Google Документах. Покупатель копирует и меняет под себя.",["30 шаблонов сторис для кондитера","Шаблон коммерческого предложения для фотографа","Шаблоны писем для поиска работы"]],
+  ["Мини-гайд","490–1990 ₽","Пошаговая инструкция на 10–20 страниц: PDF или веб-страница. Что делать и в каком порядке, с примерами.",["Как сдать на права с первого раза","Как выставить первый счёт на фрилансе","Как собрать капсульный гардероб на осень"]],
+  ["Планер / программа","490–1490 ₽","Расписание действий по дням или неделям: таблица или PDF с заданием на каждый день.",["Тренировки дома на 4 недели","План подготовки к собеседованию на 14 дней","Календарь подготовки грядок и рассады"]],
+  ["Готовый скилл","990–2990 ₽","Файл-инструкция для нейросети (Claude, GPT). Покупатель загружает его один раз, и нейросеть выполняет задачу в нужном стиле.",["Скилл, который пишет 30 постов в твоём стиле","Скилл, который превращает бриф в смету для дизайнера","Скилл, который собирает FAQ из обращений клиентов"]],
+  ["Мини-курс","990–2990 ₽","3–7 коротких видеоуроков в Telegram-канале или на платформе.",["Монтаж рилс на телефоне за 3 урока","Основы домашнего кофе за 5 уроков","Первый дашборд в Google Таблицах"]],
+  ["Марафон / челлендж","490–2990 ₽","Задания на 5–21 день в чате: каждый день новое задание, участники отчитываются, автор отвечает и поддерживает.",["21 день без сахара","Неделя ежедневной практики английского","10 дней разбора вещей по одной зоне дома"]],
+  ["Закрытый клуб","490–2990 ₽/мес","Платный Telegram-канал или чат по подписке: каждую неделю новые материалы и общение.",["Новое меню каждую неделю + чат","Книжный клуб с ежемесячными разборами","Клуб фрилансеров с разборами заявок"]]
 ];
 const CRIT = ["Боль острая, людям срочно нужно решение","Люди уже платят за похожее","Сделаю первую версию за 3 дня","Результат объясняется одним предложением","Знаю, где сидят эти люди"];
 
@@ -964,6 +971,15 @@ const CRIT = ["Боль острая, людям срочно нужно реш�
 const KEY = "savelev-praktikum-preview";
 let S = {cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false, p:{}};
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+if(!S.missionOrder){
+  const swapIndex=i=>i===1?2:i===2?1:i;
+  const reorder=items=>Object.fromEntries(Object.entries(items).map(([i,value])=>[swapIndex(Number(i)),value]));
+  S.done=reorder(S.done);
+  S.checks=reorder(S.checks);
+  S.cur=swapIndex(S.cur);
+  if(S.cur===2&&!S.done[1]) S.cur=1;
+  S.missionOrder=2;
+}
 S.p = S.p || {};
 if(S.v.path==="На 2 шага впереди") S.v.path="Новичок";
 if(Array.isArray(S.v.types)) S.v.types=S.v.types.map(type=>type==="Марафон"?"Марафон / челлендж":type);
@@ -996,7 +1012,6 @@ function composedOffer(){
 }
 function val(k){
   if (k==="offer") return composedOffer();
-  if (k==="types") return (S.v.types||[]).join(", ");
   if (k==="channels") return (S.v.channels||[]).join(", ");
   if (k==="myName") return S.p.name||"";
   if (k==="age") return S.p.age||"";
@@ -1005,7 +1020,7 @@ function val(k){
   if (k==="trackerData") return (S.track||[]).filter(r=>r&&r.hook).map((r,i)=>`Вариант ${i+1}: канал ${r.ch||"—"}, хук «${r.hook}», показы ${r.views||0}, переходы ${r.clicks||0}, заявки ${r.leads||0}`).join("\n");
   const x = S.v[k]; return Array.isArray(x) ? x.join(", ") : (x||"");
 }
-function labelFor(k){ return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="types"?"форматы, которые тебе подходят": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
+function labelFor(k){ return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
 
 /* prompt rendering: html with highlights + plain text for copying */
 function renderPrompt(id){
@@ -1296,14 +1311,31 @@ function blockHTML(b,bi){
     return `<div class="block"><h3><span class="num">Промпт</span>${esc(P[b.prompt].t)}</h3><div class="prompt" data-p="${b.prompt}"><div class="pbar"><span>Скопируй и вставь в нейросеть</span><button class="copy" data-copy="${b.prompt}">Копировать</button></div><pre>${r.html}</pre><button class="more" data-more>Развернуть целиком</button></div>${r.missing?`<p class="pnote">Пустые поля <span class="ph">[в скобках]</span> заполни в предыдущих миссиях или впиши руками.</p>`:`<p class="pnote">Зелёным подставлены твои ответы из прошлых миссий.</p>`}</div>`; }
   if(b.field) return `<label class="field block"><span>${esc(G(b.label))}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="${b.type||"text"}"${b.type==="url"?' inputmode="url" autocapitalize="off" autocorrect="off"':""} data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
   if(b.chips){ const cur=S.v[b.chips]; const on=o=>b.multi?(cur||[]).includes(o):cur===o;
-    return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${b.options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(G(b.hint))}</p>`:""}</div>`; }
+    const chosen=b.fromTypes?S.v.types||[]:[];
+    const options=b.fromTypes?[...new Set([...chosen,...TYPES.map(([name])=>name)])]:b.options;
+    return `<div class="block"><h3>${esc(G(b.label))}</h3>${chosen.length?`<p class="pnote">Из миссии 3: ${esc(chosen.join(", "))}</p>`:""}<div class="chips">${options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(G(b.hint))}</p>`:""}</div>`; }
   if(b.pick){ const opts=b.from.map(k=>S.v[k]).filter(Boolean); if(!opts.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     if(!S.v[b.pick]) S.v[b.pick]=opts[0];
     return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${opts.map(o=>`<button class="chip${S.v[b.pick]===o?" on":""}" data-chip="${b.pick}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="pnote">Повтори этот шаг для каждой идеи, если есть время.</p></div>`; }
   if(b.checks){ const st=S.checks[i]||[];
     return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(G(c))}</span></li>`).join("")}</ul></div>`; }
-  if(b.types){ const sel=S.v.types||[];
-    return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе откликаются</h3><div class="types">${TYPES.map(([n,ex,pr,lv,description,fit])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}" aria-pressed="${sel.includes(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="type-desc">${esc(description)}</span><span class="ex">Пример · ${esc(ex)}</span><span class="type-fit">${esc(fit)}</span><span class="lv" aria-label="Сложность ${lv} из 3">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
+  if(b.types){
+    const sel=S.v.types||[];
+    const ideas=["f1","f2","f3"].map(key=>S.v[key]).filter(Boolean);
+    return `<div class="block"><h3>Как покупатель получит твой продукт?</h3>
+      ${ideas.length?`<p class="pnote"><b>Твои идеи после интервью:</b> ${ideas.map(esc).join(" · ")}</p>`:""}
+      <p class="pnote">Раскрой карточку, сравни примеры и отметь хотя бы один подходящий формат.</p>
+      <div class="types">${TYPES.map(([name,price,description,examples])=>`<details class="format-card${sel.includes(name)?" on":""}">
+        <summary><b>${esc(name)}</b><span class="format-selected">Выбрано</span></summary>
+        <div class="format-body">
+          <p><b>Ориентир по цене</b> ${esc(price)}</p>
+          <p><b>Как выглядит</b> ${esc(description)}</p>
+          <p><b>Примеры в разных нишах</b></p>
+          <ul>${examples.map(example=>`<li>${esc(example)}</li>`).join("")}</ul>
+          <button type="button" class="chip format-pick${sel.includes(name)?" on":""}" data-type="${esc(name)}" aria-pressed="${sel.includes(name)}">${sel.includes(name)?"Убрать из выбора":"Выбрать формат"}</button>
+        </div>
+      </details>`).join("")}</div><p class="pnote" aria-live="polite">Выбрано: <b id="typesCount">${sel.length}</b>. В миссии «Структура продукта» эти форматы появятся первыми.</p></div>`;
+  }
   if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     return `<div class="block"><h3>Сколько запросов в месяц?</h3>${ids.map(k=>{const n=+(S.ws[k]||0);return `<label class="field"><span>${esc(S.v[k])}</span><input type="number" inputmode="numeric" min="0" data-ws="${k}" value="${S.ws[k]||""}" placeholder="число из Wordstat"><small data-wsv="${k}">${wsVerdict(n)}</small></label>`}).join("")}</div>`; }
   if(b.score){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
@@ -1380,7 +1412,7 @@ function missing(i){
     if(b.checks){ const st=S.checks[i]||[], n=b.checks.filter((_,ci)=>st[ci]).length; if(n<b.checks.length) out.push({bi, t:G(`Отметь все пункты чек-листа (сделано ${n} из ${b.checks.length})`)}); }
     if(b.types && !(S.v.types||[]).length) out.push({bi, t:"Выбери хотя бы один формат продукта"});
     if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length || ids.some(k=>!(+S.ws[k]>0))) out.push({bi, t:"Впиши число запросов из Wordstat для каждой идеи"}); }
-    if(b.pick && !["f1","f2","f3"].some(k=>S.v[k])) out.push({bi, t:"Сначала запиши идеи-финалисты в миссии 3"});
+    if(b.pick && !["f1","f2","f3"].some(k=>S.v[k])) out.push({bi, t:"Сначала запиши идеи-финалисты в миссии 2"});
     if(b.score && !S.v.idea) out.push({bi, t:"Оцени идеи и нажми «Выбрать эту идею»"});
     if(b.offer && ["audience","result","term","fear"].some(k=>!String(S.v[k]||"").trim())) out.push({bi, t:"Заполни все 4 поля формулы оффера"});
     if(b.rating && (S.rating||0)<8) out.push({bi, t:"Доведи оценку строгого покупателя до 8 из 10"});
@@ -1493,7 +1525,16 @@ document.addEventListener("click",e=>{
     if(ch.dataset.multi){ const a=S.v[k]||[]; S.v[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; ch.classList.toggle("on"); }
     else { S.v[k]=o; ch.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===ch)); if(k==="path"){ save(); renderMission(0); return; } }
     save(); updatePrompts(); return; }
-  const ty=t.closest("[data-type]"); if(ty){ const a=S.v.types||[], n=ty.dataset.type; S.v.types=a.includes(n)?a.filter(x=>x!==n):[...a,n]; ty.classList.toggle("on",S.v.types.includes(n)); ty.setAttribute("aria-pressed",String(S.v.types.includes(n))); $("#typesCount").textContent=S.v.types.length; save(); return; }
+  const ty=t.closest("[data-type]"); if(ty){
+    const a=S.v.types||[], n=ty.dataset.type, selected=!a.includes(n);
+    S.v.types=selected?[...a,n]:a.filter(x=>x!==n);
+    ty.classList.toggle("on",selected);
+    ty.closest(".format-card").classList.toggle("on",selected);
+    ty.setAttribute("aria-pressed",String(selected));
+    ty.textContent=selected?"Убрать из выбора":"Выбрать формат";
+    $("#typesCount").textContent=S.v.types.length;
+    save(); return;
+  }
   const sc=t.closest("[data-sc]"); if(sc){ const k=sc.dataset.sc; S.scores[k]=S.scores[k]||[]; S.scores[k][+sc.dataset.c]=+sc.dataset.n; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); return; }
   const w=t.closest("[data-win]"); if(w){ S.v.idea=S.v[w.dataset.win]; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); confetti(40,.6); toast("Идея выбрана"); return; }
   const rt=t.closest("[data-rate]"); if(rt){ S.rating=+rt.dataset.rate; save(); document.querySelectorAll("#rating button").forEach(b=>b.classList.toggle("on",b===rt)); $("#rateV").textContent=rateVerdict(S.rating); if(S.rating>=8) confetti(40,.6); return; }
