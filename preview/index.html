@@ -446,8 +446,8 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
  .dash-card h1{max-width:21ch}
  .dash-chapters{grid-template-columns:1fr;gap:6px}
  .dash-outcomes ul{grid-template-columns:repeat(2,minmax(0,1fr))}
- .dash-bonus{flex-wrap:wrap}
- .dash-bonus .dash-muted{margin-left:30px;text-align:left}
+ .dash-bonus{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start}
+ .dash-bonus .dash-muted{grid-column:2;margin-left:0;text-align:left}
  .dash-stage svg{width:92px;height:126px}
  .dash-stage{min-height:123px}
 }
