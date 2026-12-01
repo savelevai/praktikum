@@ -216,10 +216,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .final-offer-topics li{padding:8px 0 0;border-top:1px solid #FFFFFF52;font-size:14px}
 .final-offer-topics span{display:block;color:#E7F5ED}
 .final-page .final-offer-note{margin-bottom:10px}
-.final-join-row{display:flex;justify-content:center;margin-top:18px}
-.final-join{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:9px;background:#FFE066;color:#2C2B16;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
-.final-join:hover{background:#FFEB95}
-.final-join:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.final-join-row{display:flex;justify-content:center;margin:24px 0 6px}
+.final-join{display:inline-flex;align-items:center;justify-content:center;width:min(100%,360px);min-height:64px;padding:12px 24px;border:1px solid #FFEBA1;border-radius:12px;background:#FFD953;color:#25200A;box-shadow:0 5px 0 #A06D17,0 10px 24px #063B2B4D;font-size:clamp(17px,3vw,20px);font-weight:800;text-align:center;text-decoration:none}
+.final-join:hover{background:#FFE785}
+.final-join:active{box-shadow:0 2px 0 #A06D17;transform:translateY(3px)}
+.final-join:focus-visible{outline:2px solid #fff;outline-offset:5px}
 @media(max-width:580px){.final-hero,.final-offer-topics{grid-template-columns:1fr}.final-page{gap:10px}.final-join{width:100%}}
 .format-pick{font-weight:700;min-height:44px}
 
@@ -1683,7 +1684,7 @@ function renderFinale(i){
         <li><b>Автоматизация</b><span>Как масштабировать продажи, сокращая объём ручной работы.</span></li>
       </ul>
       <p class="final-offer-note">Ты уже сделал первый шаг. Теперь пора выстроить систему, которая позволит развивать твой цифровой бизнес.</p>
-      <div class="final-join-row"><a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в сообщество</a></div>
+      <div class="final-join-row"><a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в PINOK</a></div>
     </section>`;
   const calculator=$("#finalCalculator");
   calculator.addEventListener("input", updateFinalCalculator);
