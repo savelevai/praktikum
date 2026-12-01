@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Практикум: цифровой продукт за 3 дня</title>
+<link rel="canonical" href="https://savelevai.github.io/praktikum/">
 <meta name="description" content="Интерактивный практикум: одна задача на экране, таймер фокуса, готовые промпты с твоими данными и шкала прогресса от нуля до первых продаж.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,6 +111,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.2;margin:0;l
 .ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
 .timer .tctl{display:flex;flex-direction:column;gap:6px;min-width:0}
 .timer .tlabel{font-size:14px;color:var(--muted)}
+.mission-plan{margin:8px 0 0;color:var(--muted);font-size:13px}
+.dash-chapter .dash-day-time{margin-top:7px;color:var(--dash-green);font-weight:600}
 .timer .tbtns{display:flex;gap:6px;flex-wrap:wrap}
 .timer.running{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
 .timer.running .ring .fgc{filter:drop-shadow(0 0 4px var(--accent))}
@@ -149,14 +152,78 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 @media (prefers-color-scheme:dark){.chip.on{color:#0E1412}}
 .chip small{opacity:.75;font-size:12px;margin-left:4px}
 
-.types{display:grid;gap:8px}
-.type{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;transition:.15s}
-.type:hover{border-color:var(--accent)}
-.type b{font-size:15px}
-.type .pr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.type .ex{grid-column:1/-1;font-size:13.5px;color:var(--muted)}
-.type .lv{font-size:12px;color:var(--accent);letter-spacing:2px}
-.type.on{border-color:var(--accent);background:var(--accent-soft)}
+.types{display:grid;gap:8px;margin-top:12px}
+.format-card{border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.format-card:has(summary:hover),.format-card.on{border-color:var(--accent)}
+.format-card summary{display:flex;align-items:center;gap:8px;list-style:none;padding:12px 14px;cursor:pointer;font-size:16px}
+.format-card summary::-webkit-details-marker{display:none}
+.format-card summary::after{content:"＋";margin-left:auto;color:var(--accent);font-weight:700}
+.format-card[open] summary::after{content:"−"}
+.format-card summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.format-card[open] summary,.format-card.on summary{background:var(--accent-soft);border-radius:10px}
+.format-selected{display:none;color:var(--accent);font-size:12px}
+.format-card.on .format-selected{display:inline}
+.format-body{padding:10px 14px 14px;font-size:14px}
+.format-body p{margin:0 0 7px}
+.format-body ul,.format-body ol{margin:0 0 10px;padding-left:20px}
+.traffic-video-kit{margin-top:8px}
+#screen-mission.finale{max-width:1000px;padding-bottom:48px}
+.final-page{display:grid;gap:14px;color:#17251F;color-scheme:light}
+.final-page h2{font-size:clamp(22px,4vw,36px);letter-spacing:-.04em}
+.final-page p{margin:10px 0 0;font-size:15px;line-height:1.55}
+.final-hero,.final-road,.final-offer{padding:clamp(16px,4vw,34px);border:1px solid #DDE5DD;border-radius:16px;background:#fff}
+.final-hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:18px}
+.final-label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;color:#13775B}
+.final-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.final-stats span{padding:4px 8px;border-radius:6px;background:#EEF3ED;color:#385D4D;font-size:12px;font-weight:600}
+.final-avatar{margin:0;padding:16px 10px 10px;text-align:center;border-radius:12px;background:#E7EFE8}
+.final-sprites{display:flex;justify-content:center;align-items:center;gap:8px}
+.final-sprites svg{width:clamp(54px,9vw,100px);height:auto;shape-rendering:crispEdges}
+.final-sprites svg:first-child{width:clamp(40px,7vw,72px);opacity:.66}
+.final-sprites span{color:#54665C}
+.final-avatar figcaption{font-size:13px;font-weight:700;color:#245241}
+.final-calculator{margin-top:14px;padding:clamp(12px,3vw,20px);border:1px solid #D4E5D9;border-radius:12px;background:#F2F7F1}
+.final-calculator h3{font-size:clamp(16px,2.4vw,20px)}
+.final-calculator p{color:#40584D;font-size:14px}
+.final-calc-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:12px 0}
+.final-calc-inputs label{display:grid;align-content:space-between;gap:4px;min-width:0;font-size:13px;font-weight:600;color:#25483A}
+.final-calc-inputs input{width:100%;min-width:0;padding:9px 10px;border:1px solid #B9CEC0;border-radius:7px;color:#17251F;background:#fff;font:inherit;font-size:16px}
+.final-calc-inputs input:focus-visible{outline:2px solid #13775B;outline-offset:2px}
+.final-calculator .final-calc-hint{margin:0;color:#52675D;font-size:12px}
+.final-calc-result{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px;padding:11px 12px;border:1px solid #D4E5D9;border-radius:8px;background:#fff}
+.final-calc-result div{min-width:100px}
+.final-calc-result span{display:block;color:#40584D;font-size:12px}
+.final-calc-result strong{color:#13775B;font:700 clamp(20px,4vw,29px)/1.2 var(--f-display);overflow-wrap:anywhere}
+.final-calc-result p{flex:1 1 190px;margin:0;font-size:13px}
+.growth-stages{display:grid;gap:7px;margin-top:16px}
+.growth-stage{border:1px solid #DDE5DD;border-radius:11px;background:#F7F9F6}
+.growth-stage[open]{border-color:#9BBDAF;background:#fff}
+.growth-stage summary{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:10px;list-style:none;cursor:pointer;font-size:15px;line-height:1.35}
+.growth-stage summary::-webkit-details-marker{display:none}
+.growth-stage summary::after{content:"＋";color:#13775B;text-align:center}
+.growth-stage[open] summary::after{content:"−"}
+.growth-stage summary:hover,.growth-stage[open] summary{background:#EAF3EC}
+.growth-stage summary:focus-visible{outline:2px solid #13775B;outline-offset:3px}
+.growth-index{display:grid;place-items:center;min-height:28px;border-radius:6px;color:#176044;background:#E0EEE4;font:600 11px/1 var(--f-mono)}
+.growth-copy{padding:0 14px 14px;color:#40584D}
+.growth-copy p,.growth-copy ul{font-size:14px;line-height:1.55}
+.growth-copy ul{margin:8px 0 0;padding-left:20px}
+.growth-copy .growth-note{padding:8px 10px;border-left:2px solid #13775B;background:#EEF5EF;color:#294D3D}
+.final-offer{background:#13775B;border-color:#13775B;color:#fff}
+.final-offer h2{max-width:28ch}
+.final-offer h2 em{color:#FFE066;font-style:normal}
+.final-offer h3{margin-top:18px;font-size:16px}
+.final-offer-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 12px;padding:0;list-style:none}
+.final-offer-topics li{padding:8px 0 0;border-top:1px solid #FFFFFF52;font-size:14px}
+.final-offer-topics span{display:block;color:#E7F5ED}
+.final-page .final-offer-note{margin-bottom:10px}
+.final-join-row{display:flex;justify-content:center;margin:24px 0 6px}
+.final-join{display:inline-flex;align-items:center;justify-content:center;width:min(100%,360px);min-height:64px;padding:12px 24px;border:1px solid #FFEBA1;border-radius:12px;background:#FFD953;color:#25200A;box-shadow:0 5px 0 #A06D17,0 10px 24px #063B2B4D;font-size:clamp(17px,3vw,20px);font-weight:800;text-align:center;text-decoration:none}
+.final-join:hover{background:#FFE785}
+.final-join:active{box-shadow:0 2px 0 #A06D17;transform:translateY(3px)}
+.final-join:focus-visible{outline:2px solid #fff;outline-offset:5px}
+@media(max-width:580px){.final-hero,.final-offer-topics{grid-template-columns:1fr}.final-page{gap:10px}.final-join{width:100%}}
+.format-pick{font-weight:700;min-height:44px}
 
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .check{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;transition:.15s;font-size:15.5px;line-height:1.4;user-select:none}
@@ -186,6 +253,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;font-size:12.5px;text-align:center}
 .funnel div{background:var(--surface-2);border-radius:10px;padding:10px 4px;position:relative;font-weight:600;line-height:1.3}
 .funnel div:last-child{background:var(--accent);color:#fff}
+.funnel-followup{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.funnel-followup li{padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
 @media (prefers-color-scheme:dark){.funnel div:last-child{color:#0E1412}}
 @media (max-width:480px){.funnel{grid-template-columns:1fr}.funnel div{padding:8px}}
 
@@ -243,6 +312,37 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .cel li::before{content:"✓ ";color:var(--accent);font-weight:700}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--fg);color:var(--surface);padding:10px 16px;border-radius:99px;font-size:14px;font-weight:600;animation:fade .2s;white-space:nowrap}
+/* ---------- hand-in rules ---------- */
+.done-btn.locked{background:var(--surface-2);color:var(--muted);border:1.5px dashed var(--line)}
+.done-btn.ready{animation:readyPulse 1.8s ease-in-out infinite}
+@keyframes readyPulse{50%{box-shadow:0 0 0 6px var(--accent-soft)}}
+.bw.miss{outline:2px solid var(--warn);outline-offset:6px;border-radius:12px;animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.todo li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--warn-soft);font-size:15px;line-height:1.4}
+.todo li::before{content:"!";width:22px;height:22px;border-radius:50%;background:var(--warn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.mapitem.locked{opacity:.45;cursor:not-allowed}
+.mapitem.locked .n{border-style:dashed;font-size:11px}
+
+/* ---------- video lesson ---------- */
+.video.soon .frame{background:linear-gradient(135deg,var(--accent),#0b1f19)}
+.video.soon .play{cursor:default}
+.video.soon .play i{background:rgba(255,255,255,.18);box-shadow:none}
+.video.soon .play i::after{border-color:transparent transparent transparent rgba(255,255,255,.75)}
+.video.soon .soonbadge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.45);color:#fff;font:400 9px/1 "Press Start 2P",monospace;padding:6px 8px;border-radius:6px}
+.video{margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video .frame{position:relative;aspect-ratio:16/9;width:100%}
+.video .frame iframe,.video .frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.video .play{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.video .play::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.video .play i{position:relative;width:64px;height:64px;border-radius:50%;background:var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .2s}
+.video .play i::after{content:"";margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent #fff}
+.video .play:hover i{transform:scale(1.08)}
+.video .play span{position:absolute;left:12px;bottom:10px;right:12px;color:#fff;text-align:left;font-weight:700;font-size:15px;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.video .vbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-2);font-size:13px;color:var(--muted)}
+.video .vbar b{color:var(--accent);font-weight:700}
+.video .vbar a{color:var(--muted);white-space:nowrap}
+
 /* ---------- game ---------- */
 .pxl{font-family:"Press Start 2P",var(--f-display);font-size:10px;letter-spacing:.02em;text-transform:uppercase;line-height:1.6}
 svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
@@ -322,12 +422,105 @@ svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 .greet{font-size:15px;color:var(--accent);font-weight:600;margin:12px 0 0}
 footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* SAVELEV dashboard */
+#screen-start.dashboard{min-height:100dvh;background:#F5F6F2;color:#17251F;color-scheme:light;--dash-green:#13775B;--dash-muted:#54665C;--dash-line:#DDE5DD}
+.dash-wrap{max-width:1184px;margin:auto;padding:0 clamp(16px,4vw,48px) 48px}
+.dash-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;border-bottom:1px solid var(--dash-line)}
+.dash-brand,.dash-tools{display:flex;align-items:center;gap:10px;min-width:0}
+.dash-brand strong{font:700 14px/1 var(--f-display);letter-spacing:.08em}
+.dash-brand span,.dash-muted{color:var(--dash-muted);font-size:13px}
+.dash-tools button,.dash-tools summary,.dash-link{border:1px solid var(--dash-line);background:#fff;border-radius:8px;padding:8px 11px;color:#23483B;font-size:13px;font-weight:600;cursor:pointer}
+.dash-tools button:hover,.dash-tools summary:hover,.dash-link:hover{border-color:var(--dash-green)}
+.dashboard :is(button,summary):focus-visible{outline:2px solid var(--dash-green);outline-offset:3px}
+.dash-tools details{position:relative}
+.dash-tools summary{display:block;list-style:none}
+.dash-tools summary::-webkit-details-marker{display:none}
+.dash-settings{position:absolute;z-index:3;right:0;top:calc(100% + 6px);width:min(250px,calc(100vw - 32px));background:white;border:1px solid var(--dash-line);border-radius:10px;padding:12px;color:var(--dash-muted);font-size:13px}
+.dash-settings p{margin:0 0 8px}
+.dash-profile{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-main{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:24px 0}
+.dash-card{min-width:0;padding:clamp(17px,3vw,34px);border:1px solid var(--dash-line);border-radius:16px;background:#fff}
+.dash-kicker{display:block;margin-bottom:9px;color:var(--dash-green);font-size:13px;font-weight:700}
+.dash-card h1{max-width:18ch;font-size:clamp(28px,3.8vw,48px);line-height:1.1;letter-spacing:-.055em;overflow-wrap:break-word}
+.dash-card h1 em{display:block;width:fit-content;margin-top:4px;padding:0 .14em .04em;border-radius:4px;color:#3E330A;background:#FFE066;font-style:normal}
+.dash-intro{max-width:54ch;margin:12px 0;color:var(--dash-muted);font-size:15px}
+.dash-facts{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 20px;padding:0;list-style:none}
+.dash-facts li{padding:4px 8px;border-radius:6px;background:#EEF3ED;color:#385D4D;font-size:12px;font-weight:600}
+.dash-cta{min-height:50px;padding:11px 20px;border:1px solid #13775B;border-radius:9px;color:#fff;background:#13775B;font-size:15px;font-weight:700}
+.dash-cta:hover{background:#0D634B}
+#profileBack{margin-bottom:12px}
+.dash-action{display:grid;justify-items:start;gap:9px}
+.dash-next{margin:0;color:#52675D;font-size:13px}
+.dash-next strong{color:#17251F}
+.dash-hero{display:flex;flex-direction:column;gap:13px}
+.dash-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap}
+.dash-row h2,.dash-section h2{font-size:clamp(17px,2.4vw,21px);letter-spacing:-.04em}
+.dash-xp{color:var(--dash-green);font:600 12px/1.3 var(--f-mono)}
+.dash-stage{display:grid;place-items:center;flex:1;min-height:156px;border:1px solid #D6E4D9;border-radius:12px;background:#E7EFE8}
+.dash-stage svg{width:128px;height:176px;max-width:70%;shape-rendering:crispEdges}
+.dash-level{margin:0;color:#23483B;font-size:14px;font-weight:700}
+.dash-goal{margin:0;overflow-wrap:anywhere;color:var(--dash-muted);font-size:13px}
+.dash-goal strong{color:#17251F}
+.dash-overall{margin-top:5px;border-top:1px solid var(--dash-line);padding-top:12px}
+.dash-overall progress{display:block;width:100%;height:8px;margin:7px 0;appearance:none;border:0;border-radius:99px;background:#E7EFE8;overflow:hidden}
+.dash-overall progress::-webkit-progress-bar{background:#E7EFE8}
+.dash-overall progress::-webkit-progress-value{background:var(--dash-green)}
+.dash-overall progress::-moz-progress-bar{background:var(--dash-green)}
+.dash-section{margin:0 0 20px}
+.dash-section>.dash-row{margin-bottom:10px}
+.dash-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dash-chapter{display:flex;flex-direction:column;min-width:0;padding:13px;border:1px solid var(--dash-line);border-radius:11px;background:white}
+.dash-chapter.current{border-color:#75AA94}
+.dash-chapter.finished{border-color:#C5A66B}
+.dash-chapter .dash-row{color:var(--dash-muted);font-size:12px}
+.dash-icon{display:block;flex:none;width:20px;height:20px;color:var(--dash-green)}
+.dash-chapter-label{display:flex;align-items:center;gap:7px}
+.dash-chapter-track{margin-top:auto;padding-top:10px}
+.dash-chapter progress{display:block;width:100%;height:4px;border:0;border-radius:99px;background:#E7EFE8;appearance:none;overflow:hidden}
+.dash-chapter progress::-webkit-progress-bar{background:#E7EFE8}
+.dash-chapter progress::-webkit-progress-value{background:var(--dash-green)}
+.dash-chapter progress::-moz-progress-bar{background:var(--dash-green)}
+.dash-chapter.finished progress::-webkit-progress-value{background:#C5A66B}
+.dash-chapter.finished progress::-moz-progress-bar{background:#C5A66B}
+.dash-bonus{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 13px;border:1px solid var(--dash-line);border-radius:11px;background:#fff}
+.dash-bonus h3{font:700 14px/1.35 var(--f-body)}
+.dash-bonus p{margin:2px 0 0;color:var(--dash-muted);font-size:13px}
+.dash-bonus .dash-icon{color:#54665C}
+.dash-bonus .dash-muted{margin-left:auto;text-align:right}
+.dash-bonus .dash-muted:empty{display:none}
+.dash-chapter strong{display:block;margin-top:5px;font-size:14px}
+.dash-chapter p{margin:2px 0 0;color:var(--dash-muted);font-size:13px}
+.dash-outcomes{padding:16px 18px;border:1px solid var(--dash-line);border-radius:12px;background:#EEF3ED}
+.dash-outcomes h2{margin-bottom:8px}
+.dash-outcomes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;padding:0;margin:0;list-style:none;color:#40584D;font-size:14px}
+.dash-outcomes li{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.dash-outcomes li strong{font-weight:600}
+.dash-outcomes li span,.dash-outcome-note{display:block;color:var(--dash-muted);font-size:13px}
+.dash-outcome-note{margin:12px 0 0}
+#btnHome{flex-shrink:0}
+@media(max-width:740px){
+ .dash-nav{min-height:60px}
+ .dash-brand{display:grid;gap:3px}
+ .dash-brand span{font-size:11px}
+ .dash-profile{max-width:94px}
+ .dash-main{grid-template-columns:1fr;margin:14px 0;gap:10px}
+ .dash-card h1{max-width:21ch}
+ .dash-chapters{grid-template-columns:1fr;gap:6px}
+ .dash-outcomes ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash-bonus{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start}
+ .dash-bonus .dash-muted{grid-column:2;margin-left:0;text-align:left}
+ .dash-stage svg{width:92px;height:126px}
+ .dash-stage{min-height:123px}
+}
+@media(max-width:420px){.dash-outcomes ul{grid-template-columns:1fr}.dash-tools{gap:4px}.dash-tools button,.dash-tools summary{padding-inline:7px}}
 </style>
 </head>
 <body>
 
 <header class="top hidden" id="top">
   <div class="wrap">
+    <button class="iconbtn" id="btnHome" type="button" title="Кабинет" aria-label="Кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></svg></button>
     <button class="avabtn" id="btnHero" title="Мой персонаж" aria-label="Мой персонаж"><span id="hudAva"></span><i class="lvlbadge" id="hudLvl">1</i></button>
     <div class="journey" aria-label="Прогресс">
       <div class="meta"><span id="jLabel"><b>День 1</b> · Идея и оплата</span><span id="jPct" class="xp">0 XP</span></div>
@@ -340,52 +533,77 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 
 <main>
   <!-- Start -->
-  <section id="screen-start" class="wrap">
-    <div class="hero">
-      <span class="kicker">Игра-практикум · SAVELEV</span>
-      <h1>Запусти свой цифровой продукт <mark>за 3 дня</mark></h1>
-      <p class="lead">Ты выполняешь задания в реальной жизни, а твой персонаж растёт вместе с тобой: от новичка, который ничего не понимает, до предпринимателя со своим продуктом и первыми деньгами.</p>
 
-      <div class="evo" id="evo"></div>
 
-      <div class="ab">
-        <div class="a"><span class="pxl">Точка А</span><b>Сейчас</b><p>Хочу начать зарабатывать в интернете, но не знаю, что продавать. Нет продукта, нет системы, нет денег в онлайне.</p></div>
-        <div class="b"><span class="pxl">Точка Б</span><b>Через 3 дня</b><p>Есть свой цифровой продукт, воронка продаж, контент и первые результаты. Понятный план, что делать дальше, и понимание, как расти.</p></div>
+  <section id="screen-start" class="dashboard">
+    <div class="dash-wrap">
+      <header class="dash-nav">
+        <div class="dash-brand"><strong>SAVELEV</strong><span>Игра-практикум</span></div>
+        <nav class="dash-tools" aria-label="Личный кабинет">
+          <button type="button" class="dash-profile" id="dashProfile">Профиль</button>
+          <details id="dashSettings">
+            <summary>Настройки</summary>
+            <div class="dash-settings"><p>Прогресс сохраняется в этом браузере.</p><button id="btnReset" type="button">Сбросить прогресс</button></div>
+          </details>
+        </nav>
+      </header>
+
+      <div class="dash-main">
+        <section class="dash-card">
+          <span class="dash-kicker">Твоё приключение</span>
+          <h1>Запусти свой цифровой продукт <em>за 3 дня</em></h1>
+          <p class="dash-intro">И начни зарабатывать реальные деньги онлайн. Выполняй миссии в реальной жизни, развивай своего персонажа и создай собственный источник дохода в интернете.</p>
+          <ul class="dash-facts" aria-label="Объём практикума">
+            <li id="dashMissions">24 миссии</li><li title="Активная работа. Внешние проверки и ожидание отклика идут отдельно">Не более двух часов в день</li><li>3 главы</li>
+          </ul>
+          <div class="dash-action">
+            <button type="button" class="dash-cta" id="btnStart">Начать приключение</button>
+            <p class="dash-next" id="dashNext"></p>
+          </div>
+        </section>
+
+        <section class="dash-card dash-hero">
+          <div class="dash-row"><h2>Твой персонаж</h2><span class="dash-xp" id="dashXp">0 XP</span></div>
+          <div class="dash-stage" id="dashCharacter" aria-hidden="true"></div>
+          <div><p class="dash-level" id="dashLevel"></p><span class="dash-muted" id="dashUnlock"></span></div>
+          <p class="dash-goal" id="dashGoal"></p>
+          <div class="dash-overall">
+            <div class="dash-row"><strong>Прогресс</strong><span class="dash-muted" id="dashRemaining"></span></div>
+            <progress id="dashProgress" max="24" value="0" aria-label="Выполненные миссии"></progress>
+            <span class="dash-muted" id="dashDone"></span>
+          </div>
+        </section>
       </div>
 
-      <div class="quest">
-        <span class="pxl">Главная миссия</span>
-        <p>Создать цифровой продукт, запустить его и заработать на нём реальные деньги. Каждая выполненная задача даёт опыт, а каждая продажа меняет жизнь твоего персонажа и твою жизнь в реальном времени.</p>
-      </div>
+      <section class="dash-section">
+        <div class="dash-row"><h2>Твой маршрут</h2><button class="dash-link" type="button" id="dashMap">Открыть карту</button></div>
+        <div class="dash-chapters" id="dashChapters"></div>
+        <p class="dash-muted">Время указано для компактной первой версии. Проверка платёжного аккаунта и ожидание обратной связи в группе идут отдельно.</p>
+        <div class="dash-bonus">
+          <svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg>
+          <div><h3>Финал практикума</h3><p>Твой персонаж, рекомендации по масштабированию и следующий шаг после запуска.</p></div>
+          <span class="dash-muted" id="dashWeek"></span>
+        </div>
+      </section>
 
-      <div class="road">
-        <h3>Твой путь</h3>
-        <ol id="roadList"></ol>
-      </div>
-
-      <div class="stats">
-        <div><b id="sMissions">24</b><span>миссии</span></div>
-        <div><b id="sPrompts">19</b><span>готовых промптов</span></div>
-        <div><b>1–2 ч</b><span>в день, не больше</span></div>
-      </div>
-
-      <ul class="rules">
-        <li><b>Это игра.</b> За каждую миссию +100 XP, за каждый пункт +10. Закрываешь день — персонаж получает новый уровень. Записываешь продажи в «Кассу» — у него появляются офис, машина, дом.</li>
-        <li><b>Одна задача за раз.</b> Видишь только текущую миссию. Сделал, нажал «Готово», получил следующую.</li>
-        <li><b>Таймер фокуса.</b> На каждую миссию отведено время. Запускай и не отвлекайся.</li>
-        <li><b>Промпты заполняются сами.</b> Твои ответы из прошлых миссий подставляются в следующие промпты. Копируешь, вставляешь в ChatGPT или Claude, получаешь результат.</li>
-        <li><b>Прогресс сохраняется.</b> Можно закрыть страницу и вернуться завтра.</li>
-      </ul>
-
-      <p class="greet hidden" id="greet"></p>
-      <button class="btn block" id="btnStart">Начать</button>
-      <p style="text-align:center;margin:12px 0 0"><button class="iconbtn hidden" id="btnReset" style="display:inline-flex">Начать заново</button></p>
-      <p class="smallnote" style="text-align:center;margin-top:16px;opacity:.7">Версия 1.5</p>
+      <section class="dash-section dash-outcomes">
+        <h2>Что будет у тебя в итоге</h2>
+        <ul>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10"/></svg><div><strong>Готовый цифровой продукт</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"/></svg><div><strong>Автоворонка продаж</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m5 8v-2a4 4 0 0 0-3-3.9"/></svg><div><strong>Система привлечения клиентов</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8m-8 3h8m-8 3h5"/></svg><div><strong>Автоматизация контента</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h.01M17 12h.01"/></svg><div><strong>Регулярные продажи</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-3m6 3V9m6 7V5"/></svg><div><strong>Стратегия масштабирования</strong><span>Пошаговый план роста до 1 000 000 ₽ выручки.</span></div></li>
+        </ul>
+        <p class="dash-outcome-note">Продажи и выручка зависят от выполнения задач, спроса и продвижения.</p>
+      </section>
     </div>
   </section>
 
   <!-- Profile -->
   <section id="screen-profile" class="wrap hidden">
+    <button class="btn small ghost hidden" id="profileBack" type="button">← В кабинет</button>
     <span class="kicker">Шаг 0 · Знакомство</span>
     <h1>Выбери персонажа</h1>
     <p class="lead">Это ты в игре. Он начинает с нуля и растёт вместе с твоими реальными действиями и продажами.</p>
@@ -398,7 +616,7 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
         </div>
       </div>
       <label class="field" style="margin:0"><span>Возраст</span><input type="number" id="pAge" inputmode="numeric" min="14" max="99" placeholder="Например, 32"></label>
-      <label class="field" style="margin:0"><span>Твоя цель на эти 3 дня и первую неделю</span><textarea id="pGoal" placeholder="Запустить первый продукт и получить первые продажи"></textarea>
+      <label class="field" style="margin:0"><span>Твоя цель на эти 3 дня и первую неделю</span><textarea id="pGoal" placeholder="Запустить первый цифровой продукт и получить первые продажи"></textarea>
         <div class="chips goalchips" id="goalChips"></div>
       </label>
       <button class="btn block" id="btnGo" disabled>Поехали: день 1 →</button>
@@ -438,14 +656,14 @@ const DAYS = [
   {n:1, title:"Идея и оплата", got:"Идея, проверенная спросом, и заявка на приём оплаты"},
   {n:2, title:"Продукт и воронка", got:"Готовый продукт, ссылка на оплату и бот с подарком"},
   {n:3, title:"Трафик", got:"Первые ролики и посты, которые ведут людей в бота"},
-  {n:4, title:"Неделя 1 · Результаты", got:"Цифры по каждому варианту контента и рабочая связка"}
+  {n:4, title:"Финал · Масштабирование"}
 ];
 const MILESTONES = [
   {t:"Точка А", d:"Нет идеи и понимания, с чего начать"},
-  {t:"День 1", d:"Идея, проверенная спросом, и приём оплаты"},
+  {t:"День 1", d:"Идея, проверенная спросом"},
   {t:"День 2", d:"Готовый продукт и воронка в чат-боте"},
   {t:"День 3", d:"Контент запущен и ведёт людей в бота"},
-  {t:"Неделя 1", d:"Первые цифры, заявки и рабочая связка"}
+  {t:"Финал", d:"Рекомендации по масштабированию"}
 ];
 
 /* Labels for values that get substituted into prompts */
@@ -453,12 +671,27 @@ const LABELS = {
   f1:"идея 1", f2:"идея 2", f3:"идея 3", interests:"твои интересы", testIdea:"идея для проверки",
   pains:"боли аудитории их словами", idea:"твоя идея", format:"формат", audience:"для кого",
   result:"конкретный результат", term:"срок", fear:"без чего", offer:"оффер", name:"название", price:"цена",
-  experience:"твой опыт и примеры", lead:"лид-магнит", channels:"каналы трафика", story:"твоя история", payLink:"ссылка на оплату"
+  experience:"твой опыт и примеры", structure:"структура продукта", hypo:"лучшая гипотеза", lead:"лид-магнит", channels:"каналы трафика", story:"твоя история", payLink:"ссылка на оплату"
 };
+
+/* Fill in lessons and example URLs as materials are published. */
+const TRAFFIC_COMMUNITY_URL = "";
+const TRAFFIC_CHANNELS = [
+  {"name":"Pinterest","mechanism":"Люди находят пины через поиск и рекомендации, сохраняют идеи и переходят по ссылке из пина.","action":"Сделай вертикальную карточку с понятным обещанием, добавь заголовок, описание и ссылку на подарок или страницу с кнопкой в бота.","formats":["Пин-чек-лист","Пин-инструкция","Пин с примером шаблона"],"example":"Пин «7 быстрых завтраков для школы» ведёт к бесплатному списку покупок.","guide":"https://help.pinterest.com/en/article/create-a-pin-from-an-image-or-video","lesson":"","examplesUrl":""},
+  {"name":"SEO-статьи","mechanism":"Читатель приходит из поиска с вопросом. Статья отвечает на него и предлагает следующий шаг. Появление в поиске может занять время.","action":"Возьми один запрос из Wordstat. Опубликуй короткий ответ с примером на доступной странице и добавь ссылку на подарок по теме.","formats":["Пошаговая статья","Статья-сравнение","Ответ на частый вопрос"],"example":"По запросу «как вести бюджет семьи» читатель получает инструкцию и переходит к готовому шаблону в боте.","guide":"https://developers.google.com/search/docs/fundamentals/seo-starter-guide","lesson":"","examplesUrl":""},
+  {"name":"Reels","mechanism":"Короткие видео помогают показать проблему или результат в ленте.","action":"Покажи один приём или результат, добавь субтитры и укажи, где в профиле найти подарок.","formats":["Ролик «ошибка → решение»","Демонстрация до и после","Ролик с закадровым голосом"],"example":"На экране три ошибки в карточке товара. За кадром объясни одну правку, в конце предложи чек-лист в профиле.","guide":"","lesson":"","examplesUrl":""},
+  {"name":"YouTube Shorts","mechanism":"Зритель может встретить короткий ролик в ленте Shorts. Покажи один приём за несколько кадров.","action":"Сделай короткий разбор на экране и укажи, как найти подарок в профиле канала. Ссылки в описаниях и комментариях Shorts не кликабельны.","formats":["Демонстрация экрана","Короткий ответ на вопрос","Обучающий ролик с титрами"],"example":"Покажи, как одной формулой посчитать расход за неделю, и направь за шаблоном по ссылке в профиле.","guide":"https://support.google.com/youtube/answer/13748639","lesson":"","examplesUrl":""},
+  {"name":"TikTok","mechanism":"Короткий ролик позволяет проверить, цепляет ли конкретная проблема или наглядный результат.","action":"Начни сразу с примера, добавь титры. Укажи только тот путь к боту, который действительно работает в твоём профиле.","formats":["Разбор примера","Миф и его проверка","Ролик из кадров и озвучки"],"example":"Покажи неудачную первую строку резюме и её замену. В конце подскажи, где взять шаблон.","guide":"","lesson":"","examplesUrl":""},
+  {"name":"VK Клипы","mechanism":"Короткие клипы показывают пользу через один пример, а публикации сообщества могут дать зрителю следующий шаг.","action":"Запиши экран или собери кадры с текстом. Подготовь понятный путь к подарку через профиль или сообщество.","formats":["Мини-инструкция","Разбор типичной ошибки","Сравнение двух вариантов"],"example":"Покажи до и после упрощения расписания и направь за планером в сообщество.","guide":"","lesson":"","examplesUrl":""}
+];
+const PRIMARY_TRAFFIC = {chips:"primaryChannel", label:"Основной канал для первого теста", options:TRAFFIC_CHANNELS.map(channel=>channel.name)};
+
+const PINOK_ACCESS_URL = "https://t.me/tribute/app?startapp=s11yG";
 
 const M = [
 /* ---------------- DAY 1 ---------------- */
-{day:1, title:"Подготовь рабочее место", min:10,
+{day:1, title:"Подготовь рабочее место", min:5,
+ plan:"2 мин — открыть ИИ и отправить пробный запрос · 2 мин — создать документ · 1 мин — выбрать дни и поставить напоминания",
  why:"Здесь не нужно ничего учить заранее. Нужны три вещи: нейросеть, документ для ответов и три свободных вечера подряд.",
  result:"Нейросеть открыта, документ «Мой продукт» создан, даты стоят в календаре.",
  blocks:[
@@ -466,33 +699,43 @@ const M = [
   {checks:["Открыл нейросеть и проверил, что она отвечает","Создал документ «Мой продукт» для ответов нейросети","Выбрал 3 дня подряд и поставил напоминания"]},
   {tip:"Три правила: делай, а не читай. Готово лучше, чем идеально. Одна идея до конца, новые идеи записывай в список «на потом»."}
  ]},
-{day:1, title:"Выбери, что тебе по силам", min:10,
- why:"Цифровой продукт создаётся один раз и продаётся много раз без твоего участия. Покупатель платит не за информацию, а за <b>сэкономленное время и готовое решение</b>. Лучший первый продукт решает одну маленькую проблему полностью.",
- result:"Отмечены 3–4 формата, которые кажутся посильными.",
- blocks:[{types:true},{tip:"Для первого продукта бери форматы с одной-двумя точками сложности: чек-лист, таблицу, промпт-пак, шаблоны."}]},
-{day:1, title:"Распакуй себя с нейросетью", min:30,
+{day:1, title:"Распакуй себя с нейросетью", min:25,
+ plan:"4 мин — выбрать путь и отправить промпт · 16 мин — пройти интервью или разобрать ответ ИИ · 5 мин — выбрать и записать три идеи",
  why:"Фраза «у меня нет знаний» почти всегда неправда. То, что ты делаешь легко, кто-то другой гуглит неделями. Пусть нейросеть возьмёт у тебя интервью и найдёт идеи.",
  result:"Три идеи-финалиста записаны ниже.",
  blocks:[
-  {chips:"path", label:"Какой путь ближе?", options:["Эксперт","На 2 шага впереди","Сборщик"], hint:"Эксперт: за твой навык уже платят. На 2 шага впереди: недавно сам прошёл путь. Сборщик: собираешь разбросанное и упрощаешь, опыт не нужен."},
-  {prompt:"p1", showIf:s=>s.v.path!=="Сборщик"},
+  {video:{url:"", min:5, title:"Как пройти интервью с нейросетью"}},
+  {chips:"path", label:"Кто ты сейчас?", options:["Эксперт","Новичок","Сборщик"]},
+  {tip:"У тебя есть навык, за который тебе уже платят. Упакуй то, что часто объясняешь клиентам, в гайд, шаблон или чек-лист.", showIf:s=>s.v.path==="Эксперт"},
+  {prompt:"p1", showIf:s=>s.v.path==="Эксперт"},
+  {tip:"Ты недавно сам решил сложную для других задачу. Преврати этот опыт в понятную инструкцию с конкретными шагами.", showIf:s=>s.v.path==="Новичок"},
+  {prompt:"p3", showIf:s=>s.v.path==="Новичок"},
+  {tip:"Собери и проверь информацию, которую покупателю пришлось бы искать самому. Для этого нужны интерес к теме, время и аккуратность.", showIf:s=>s.v.path==="Сборщик"},
   {field:"interests", label:"Твои интересы (3–5 тем)", ph:"например: путешествия, кулинария, монтаж", showIf:s=>s.v.path==="Сборщик"},
   {prompt:"p2", showIf:s=>s.v.path==="Сборщик"},
   {field:"f1", label:"Идея-финалист 1", ph:"Меню на 7 дней для мам в декрете"},
   {field:"f2", label:"Идея-финалист 2", ph:""},
   {field:"f3", label:"Идея-финалист 3", ph:""},
-  {tip:"Отвечай нейросети подробно, даже если ответ кажется мелочью. Чем больше деталей, тем точнее идеи."}
+  {tip:"Отвечай конкретным примером в 1–3 предложениях. На интервью отведи до 16 минут, затем попроси ИИ подвести итог и выбери три идеи."}
  ]},
+{day:1, title:"Выбери формат цифрового продукта", min:8,
+ plan:"2 мин — свериться с идеями · 4 мин — сравнить форматы · 2 мин — отметить подходящий",
+ why:"После интервью у тебя есть идеи. Теперь посмотри, в каком виде покупатель сможет получить и использовать продукт. Начни с формата, в котором проще дать нужный результат.",
+ result:"Выбран хотя бы один формат для идей из распаковки.",
+ blocks:[{types:true}]},
 {day:1, title:"Проверь спрос в Wordstat", min:10,
+ plan:"2 мин — сформулировать три запроса · 6 мин — проверить цифры в Wordstat · 2 мин — внести показания",
  why:"Главная ошибка новичка: месяц делать продукт, который никому не нужен. Хороший знак не «нет конкурентов», а «люди уже ищут и покупают похожее».",
  result:"По каждой идее видно, ищут ли её люди.",
  blocks:[
+  {video:{url:"", min:3, title:"Как проверить спрос в Wordstat"}},
   {links:[["Открыть Wordstat","https://wordstat.yandex.ru"]]},
   {wordstat:true},
   {tip:"Вбивай проблему простыми словами, как её ищет человек: «меню для похудения», а не «нутрициологический план»."}
  ]},
 {day:1, title:"Услышь боль аудитории", min:15,
- why:"Полистай YouTube, Instagram и TikTok по теме. Собери 20–50 живых комментариев и вопросов. Повторяющийся вопрос — готовая идея продукта, а слова людей потом станут твоими текстами.",
+ plan:"8 мин — найти 8–12 комментариев · 4 мин — отправить их ИИ и просмотреть разбор · 3 мин — записать три боли",
+ why:"Возьми одну площадку и 1–2 свежих обсуждения. Собери 8–12 живых комментариев и вопросов по теме. Повторяющийся вопрос — готовая идея продукта, а слова людей потом станут твоими текстами.",
  result:"Записаны 3 главные боли словами самих людей.",
  blocks:[
   {pick:"testIdea", label:"Какую идею проверяем сейчас?", from:["f1","f2","f3"]},
@@ -500,55 +743,65 @@ const M = [
   {field:"pains", label:"Топ-3 боли, которые нашла нейросеть (цитатами)", ph:"«Не знаю, что готовить, чтобы худеть»", area:true},
   {tip:"Копируй комментарии как есть, с ошибками и эмоциями. Это золото для рекламы."}
  ]},
-{day:1, title:"Разбери конкурентов", min:10,
- why:"Найди 3–5 похожих платных продуктов: поиск «[тема] гайд купить», «[тема] чек-лист». Конкуренты доказывают, что спрос есть, а их слабые места покажут, чем ты можешь быть лучше.",
+{day:1, title:"Разбери конкурентов", min:12,
+ plan:"7 мин — найти три похожих предложения · 3 мин — отправить промпт и прочитать вывод · 2 мин — сохранить примеры и вывод",
+ why:"Найди три похожих платных продукта: поиск «[тема] гайд купить», «[тема] чек-лист». Конкуренты доказывают, что спрос есть, а их слабые места покажут, чем ты можешь быть лучше.",
  result:"Понятно, что обязательно должно быть в продукте и чем отличаться.",
- blocks:[{prompt:"p5"},{checks:["Нашёл 3 конкурентов","Получил разбор от нейросети и сохранил в документ"]}]},
-{day:1, title:"Запусти тест-пост", min:10,
- why:"Самая честная проверка: спросить людей. Опубликуй короткий пост с болью и вопросом «взяли бы?». Ответы придут, пока ты делаешь следующие шаги.",
- result:"Пост опубликован, плюсы собираются.",
- blocks:[{prompt:"p6"},{checks:["Опубликовал пост в соцсетях, сторис или тематическом чате"]},{tip:"5–10 плюсов от незнакомых людей уже хороший сигнал."}]},
+ blocks:[{prompt:"p5"},{field:"competitors", label:"Кого нашёл: названия или ссылки на трёх конкурентов", ph:"Гайд «Меню на неделю» — 490 ₽, t.me/…", area:true},{checks:["Нашёл 3 конкурентов","Получил разбор от нейросети и сохранил в документ"]}]},
+{day:1, title:"Сформулируй, кому нужна идея", min:5,
+ plan:"2 мин — перечитать комментарии и выводы о конкурентах · 3 мин — записать покупателя, его задачу и один сигнал интереса",
+ why:"Возьми идею, которую проверял в предыдущих миссиях. По комментариям, поисковым запросам или предложениям конкурентов опиши, кому она может пригодиться и в какой ситуации. Если убедительного сигнала пока нет, так и запиши.",
+ result:"Есть короткая гипотеза о покупателе и один сигнал из исследования или вопрос, который ещё нужно проверить.",
+ blocks:[{field:"ideaSignal", label:"Кому поможет идея, в какой ситуации и что ты увидел в исследовании?", ph:"Родители школьников ищут варианты быстрых завтраков. В комментариях под рецептами спрашивают, что можно приготовить вечером.", area:true}]},
 {day:1, title:"Выбери одну идею", min:5,
+ plan:"4 мин — оценить три идеи · 1 мин — сохранить победителя",
  why:"Оцени финалистов по пяти вопросам от 1 до 5. Побеждает идея с наибольшим баллом. Дальше работаем только с ней.",
  result:"Выбрана одна идея, она подставится во все следующие промпты.",
  blocks:[{score:true}]},
 {day:1, title:"Подключи приём оплаты", min:15,
+ plan:"4 мин — открыть инструкцию и найти нужный раздел · 9 мин — заполнить и отправить заявку · 2 мин — проверить статус и отметить пункты",
  why:"Tribute принимает оплату за цифровые продукты даже у физлица без ИП и самозанятости. Покупатель платит прямо в Telegram, бот автоматически выдаёт продукт. Подключаем сегодня: проверка личности занимает время.",
- result:"Заявка в Tribute подана. В день запуска оплата уже будет работать.",
+ result:"Заявка в Tribute подана. Проверка личности проходит отдельно и может занять больше времени.",
  blocks:[
+  {video:{url:"", min:4, title:"Регистрация в Tribute и проверка личности"}},
   {links:[["Подключить Tribute",TRIBUTE]]},
   {checks:["Зарегистрировался в Tribute по кнопке выше","Отправил данные на проверку по инструкции «Приём оплаты через Tribute»"]},
   {tip:"Подключение бесплатное, комиссия 10% с продаж. Без сайта, кассы и договоров."}
  ]},
 
 /* ---------------- DAY 2 ---------------- */
-{day:2, title:"Собери оффер", min:15,
+{day:2, title:"Собери оффер", min:10,
+ plan:"5 мин — заполнить формулу оффера · 3 мин — выбрать название · 2 мин — поставить цену",
  why:"Оффер — одно предложение, после которого человек думает: «это для меня». Люди покупают не продукт, а результат и спокойствие.",
  result:"Оффер, название и цена готовы.",
  blocks:[
   {offer:true},
   {prompt:"p7"},
   {field:"name", label:"Название продукта", ph:"Меню на 7 дней: худеешь без голода"},
-  {chips:"price", label:"Цена первого продукта", options:["290 ₽","390 ₽","490 ₽","690 ₽","990 ₽"], hint:"Для первого продукта держись 290–690 ₽: ниже порог, больше первых покупателей и отзывов."}
+  {chips:"price", label:"Цена первого продукта", options:["490 ₽","690 ₽","990 ₽","1 490 ₽","1 990 ₽","2 490 ₽","2 990 ₽"], hint:"Выбери цену первого продукта в диапазоне 490–2 990 ₽. Сверь её с ориентиром для своего формата из миссии 3."}
  ]},
-{day:2, title:"Структура продукта", min:15,
- why:"Ты не пишешь продукт с нуля, ты руководишь нейросетью. Первый проход: скелет из 5–10 разделов, где каждый заканчивается действием.",
+{day:2, title:"Структура продукта", min:8,
+ plan:"2 мин — выбрать формат и отправить промпт · 4 мин — сократить ответ до рабочей структуры · 2 мин — сохранить разделы",
+ why:"Собери небольшую первую версию: один результат и три коротких раздела или блока. Каждый заканчивается действием. Большой курс, клуб или марафон начни с пилота по одной задаче.",
  result:"Есть структура с точкой А, точкой Б и «быстрой победой».",
- blocks:[{chips:"format", label:"Формат продукта", options:["Чек-лист","Таблица / трекер","Промпт-пак","Шаблоны","Подборка / база","Мини-гайд","Планер / программа","Готовый скилл"]},{prompt:"p8"}]},
-{day:2, title:"Наполни разделы", min:30,
- why:"Второй проход: нейросеть пишет каждый раздел, а ты добавляешь свой опыт. Именно он отличает твой продукт от ответа бесплатного чата.",
+ blocks:[{chips:"format", label:"Формат продукта", fromTypes:true},{prompt:"p8"},{field:"structure", label:"Структура продукта: вставь разделы из ответа нейросети", ph:"1. С чего начать…", area:true}]},
+{day:2, title:"Наполни разделы", min:25,
+ plan:"5 мин — собрать материалы и отправить один запрос · 13 мин — вычитать черновик и добавить свои примеры · 7 мин — проверить ключевые факты и сохранить файл",
+ why:"Получишь черновик всех трёх блоков одним запросом. Добавь свои примеры и проверь ключевые факты до сохранения файла. Если какой-то факт за отведённое время подтвердить не получилось, убери его из первой версии.",
  result:"Все разделы написаны и собраны в документе.",
  blocks:[
   {field:"experience", label:"Твой опыт, примеры и детали (3–5 пунктов)", ph:"Сама похудела на 8 кг в декрете, готовила за 30 минут, пока ребёнок спит…", area:true},
   {prompt:"p9"},
-  {tip:"Повтори промпт для каждого раздела по очереди. Нейросеть ошибается в фактах и цифрах: всё про здоровье, деньги и законы проверяй."},
+  {tip:"Собери первую версию в одном документе. Если выбран видеоформат или клуб, для первого теста хватит одного законченного материала по узкой задаче."},
   {checks:["Наполнил все разделы","Добавил свой опыт и примеры","Проверил факты, цифры и ссылки"]}
  ]},
-{day:2, title:"Проверка строгим покупателем", min:15,
- why:"Третий проход: нейросеть играет придирчивого покупателя, который заплатил и ждёт результат. Доводи до 8 из 10, обычно хватает 2–3 кругов правок.",
+{day:2, title:"Проверка строгим покупателем", min:10,
+ plan:"3 мин — вставить черновик в промпт · 5 мин — исправить главные замечания · 2 мин — перепроверить и внести оценку",
+ why:"Третий проход: нейросеть играет придирчивого покупателя, который заплатил и ждёт результат. Внеси 1–2 самые важные правки и перезапроси оценку. Если черновик всё ещё не набрал 8, используй резерв дня или сократи объём продукта до одного проверяемого результата.",
  result:"Оценка 8 из 10 или выше.",
  blocks:[{prompt:"p10"},{rating:true}]},
 {day:2, title:"Стандарт качества", min:5,
+ plan:"4 мин — пройти ключевое действие покупателя и сверить обещание · 1 мин — отметить критерии",
  why:"Хороший продукт даёт ровно то, что обещал, за обещанный срок. Если хоть один пункт не выполнен, доработай до запуска.",
  result:"Все шесть критериев выполнены.",
  blocks:[{checks:[
@@ -556,111 +809,127 @@ const M = [
   "Каждый раздел заканчивается действием: «сделай», «заполни», «отправь»",
   "Есть готовые инструменты: таблицы, шаблоны, промпты",
   "Есть доказательства: мой опыт, примеры, цифры",
-  "Реальный срок: прошёл продукт сам и засёк время",
+  "Реальный срок: проверил ключевое действие и честно оценил время полного прохождения",
   "Оффер обещает ровно то, что продукт даёт"]},
   {tip:"Формула ценности: результат для человека стоит в разы больше цены. Тогда покупка очевидна."}]},
-{day:2, title:"Обложка", min:10,
- why:"Человек решает купить за несколько секунд: по обложке, названию и первым строкам. Делаем обложку прямо в ChatGPT.",
- result:"Обложка 4:5 с правильно написанным названием.",
- blocks:[{chips:"mood", label:"Настроение обложки", options:["Спокойно и уверенно","Ярко и энергично","Строго и профессионально"]},{prompt:"p11"},{tip:"Ошибка в тексте на картинке? Попроси: «Оставь всё как есть, исправь только надпись»."}]},
-{day:2, title:"Описание и товар в Tribute", min:20,
- why:"Пишем продающее описание и создаём товар. Ссылку на оплату не публикуем в соцсетях: её будет отправлять бот.",
+{day:2, title:"Сдай продукт на обратную связь", min:11,
+ plan:"4 мин — проверить файл или ссылку · 3 мин — отправить работу в Telegram · 4 мин после ответа — записать обратную связь и внести одну правку",
+ why:"Первая версия уже собрана. Покажи её участникам в Telegram-канале «SAVELEV ИНТЕНСИВ»: открой комментарии к посту с заданием и отправь работу в обсуждение.",
+ result:"Продукт показан группе, замечания получены, решение по доработке записано. Теперь можно оформлять товар и собирать воронку.",
+ blocks:[
+  {field:"productAsset", label:"Что получит покупатель? Укажи название готового файла или ссылку", ph:"Дневник привычек.pdf — проверил, что открывается", area:true},
+  {tip:"Шаблон комментария: «Мой продукт — [название]. Для [кого] он помогает [решить какую задачу]. Вот [файл, ссылка или фрагмент для проверки]. Спрос заметил по [поиску, отзывам или комментариям]. Посмотрите, пожалуйста: [один конкретный вопрос]»."},
+  {tip:"Пример: «Собрал трекер привычек в PDF для людей, которым сложно начать. Прикрепляю первые две страницы. Понятно ли, что заполнять в первый день?» Если в файле есть личные данные, отправь обезличенный пример."},
+  {field:"groupSubmission", label:"Где оставил работу? Ссылка на комментарий или название поста и начало сообщения", ph:"Ссылка на сообщение или «День 2», комментарий начинается с «Мой продукт…»", area:true},
+  {tip:"После отправки останови таймер. Когда в обсуждении ответят, вернись сюда: запиши, что тебе сказали и что ты исправил. Если менять ничего не нужно, коротко объясни почему. Одной реакции под сообщением мало: попроси ответить на конкретный вопрос."},
+  {field:"groupFeedback", label:"Что тебе ответили и какую правку ты внёс?", ph:"Сказали, что непонятно, с чего начать. Добавил заполненный пример на первую страницу.", area:true}
+ ]},
+{day:2, title:"Описание и товар в Tribute", min:15,
+ plan:"4 мин — получить и вычитать описание · 7 мин — загрузить готовые материалы и создать товар · 4 мин — проверить оплату и выдачу, сохранить ссылку",
+ why:"После обратной связи оформи карточку и загрузи проверенную версию продукта. Ссылку на оплату сохрани для чат-бота.",
  result:"Товар создан, ссылка на оплату сохранена, тестовая покупка прошла.",
  blocks:[
+  {video:{url:"", min:4, title:"Товар в Tribute и ссылка на оплату"}},
   {prompt:"p12"},
   {links:[["Открыть Tribute",TRIBUTE]]},
-  {field:"payLink", label:"Ссылка на оплату из Tribute", ph:"https://t.me/tribute/app?startapp=…"},
-  {checks:["Создал товар: название, описание, цена, обложка, файл","Купил продукт сам и проверил, что он пришёл"]},
-  {tip:"Проверка Tribute ещё идёт? Не жди. Сохрани описание и файл, иди дальше, ссылку вставишь позже."}
+  {field:"payLink", label:"Ссылка на оплату из Tribute", ph:"https://t.me/tribute/app?startapp=…", type:"url", valid:"tribute", validMsg:"Нужна ссылка на оплату из Tribute: в ней есть слово tribute"},
+  {checks:["Создал товар: название, описание, цена и файл","Купил продукт сам и проверил, что он пришёл"]},
+  {tip:"Если нужна обложка, возьми простой шаблон с названием продукта. Пока Tribute проверяет заявку, подготовь описание и файл. Ожидание не входит в рабочее время. Как только получишь ссылку, вернись, проверь оплату и выдачу, затем сдай миссию."}
  ]},
-{day:2, title:"Подарок для воронки", min:15,
- why:"Лид-магнит — маленькая часть пользы бесплатно. Решает кусочек той же проблемы за 5–10 минут и вызывает желание продолжить.",
- result:"Подарок выбран и написан.",
- blocks:[{prompt:"p13"},{field:"lead", label:"Твой лид-магнит", ph:"Чек-лист: 10 продуктов, которые всегда должны быть в холодильнике"}]},
-{day:2, title:"Воронка в чат-боте", min:30,
- why:"Воронка — путь человека от ролика до оплаты. Собираем её сегодня, чтобы завтра весь контент вёл в готовую систему, а не «в никуда».",
- result:"Бот выдаёт подарок и присылает цепочку из 5 сообщений со ссылкой на оплату.",
+{day:2, title:"Сделай лид-магнит", min:8,
+ plan:"2 мин — отправить запрос и выбрать подарок · 4 мин — вычитать и оформить подарок · 2 мин — сохранить файл и название",
+ why:"Лид-магнит — бесплатный материал для будущего покупателя. Он помогает решить одну небольшую задачу и знакомит с полным продуктом. Возьми из доработанной версии полезный список, шаблон или пример и оформи на одной странице.",
+ result:"Подарок готов и сохранён как отдельный материал для выдачи в боте.",
+ blocks:[
+  {tip:"Путь покупателя: видит контент → открывает бота → получает бесплатный материал и сразу видит предложение микропродукта → может оплатить и получить полный продукт."},
+  {prompt:"p13"},
+  {field:"lead", label:"Название лид-магнита", ph:"Чек-лист: 10 продуктов, которые всегда должны быть в холодильнике"},
+  {field:"leadAsset", label:"Название файла или ссылка на готовый подарок", ph:"Чек-лист покупок.pdf"}
+ ]},
+{day:2, title:"Воронка в чат-боте", min:28,
+ plan:"6 мин — получить по промпту четыре сообщения и проверить тексты · 16 мин — прикрепить подарок, вставить ссылку на оплату и настроить задержки · 6 мин — проверить первый запуск и расписание, сохранить ссылку на бота",
+ why:"Воронка ведёт человека от публикации к лид-магниту и покупке. Выдай подарок и сразу предложи микропродукт с ценой и ссылкой на оплату. Через 1, 2 и 3 дня после выдачи подарка отправь по одному сообщению тем, кто ещё не купил.",
+ result:"Бот сразу выдаёт подарок и предлагает продукт. Три напоминания запланированы через 24, 48 и 72 часа после выдачи.",
  blocks:[
   {funnel:true},
+  {video:{url:"", min:5, title:"Бот в ChatPlace: подарок и цепочка сообщений"}},
   {prompt:"p14"},
-  {checks:["Собрал бота в ChatPlace: подарок + цепочка сообщений","Вставил ссылку на оплату в 4-е и 5-е сообщение","Поставил ссылку на бота в шапку профиля","Прошёл воронку сам: от ссылки до оплаты"]}
+  {tip:"Задержки считаются от выдачи подарка. Если в редакторе задержка задаётся после предыдущего шага, ставь по 24 часа между сообщениями. Перед запуском настрой исключение покупателей из напоминаний: если оплата не меняет статус в боте автоматически, учти покупки вручную."},
+  {field:"botLink", label:"Ссылка на твоего бота", ph:"https://t.me/…", type:"url", valid:"tg", validMsg:"Нужна ссылка на бота в Telegram: t.me/…"},
+  {checks:["Собрал в ChatPlace выдачу подарка и предложение купить сразу при выдаче","Вставил проверенную ссылку на оплату в первое сообщение и напоминания","Сохранил ссылку на бота для публикаций третьего дня","Прошёл воронку сам: от ссылки до оплаты","Проверил напоминания через 24, 48 и 72 часа от выдачи подарка и исключение покупателей из рассылки"]}
  ]},
 
 /* ---------------- DAY 3 ---------------- */
-{day:3, title:"Выбери каналы трафика", min:5,
- why:"Один ролик — не тест. Тест — это 5–10 вариантов контента и цифры через несколько дней. Выбери 1–2 формата, где тебе проще делать контент каждый день.",
- result:"Выбрано 1–2 канала.",
- blocks:[{chips:"channels", multi:true, label:"Где будешь вести людей в бота?", options:["Вертикальные ролики (Reels, Shorts, TikTok, VK Клипы)","SEO-статьи","Pinterest"], hint:"Ролики дают быстрый охват. Статьи и пины приводят людей месяцами."}]},
-{day:3, title:"10 гипотез для контента", min:15,
- why:"Гипотеза — догадка «если сделать так, люди будут переходить». Например: ролик с болью в первой секунде соберёт больше переходов, чем ролик с советом.",
- result:"10 разных гипотез в документе.",
- blocks:[{prompt:"p15"}]},
-{day:3, title:"Сделай 5 вариантов контента", min:40,
- why:"Возьми лучшую гипотезу и сделай 5 вариантов. Меняй только хук и подачу, суть оставь: так будет видно, что именно сработало.",
- result:"Минимум 5 единиц контента опубликованы.",
- blocks:[{prompt:"p16"},{checks:["Сделал 5 вариантов","Опубликовал первые 1–3","Запланировал остальные на следующие дни"]},{tip:"Публикуй по очереди, 1–3 в день в каждом канале, а не все сразу."}]},
-{day:3, title:"Тёплая аудитория", min:20,
- why:"Первые покупатели почти всегда приходят из окружения: друзья, подписчики, тематические чаты. Это нормально, и стесняться не нужно.",
- result:"Анонс опубликован, 10 личных сообщений отправлено.",
+{day:3, title:"Выбери каналы трафика", min:15,
+ plan:"9 мин — сравнить каналы и форматы · 4 мин — уточнить, где можешь опубликовать материал и разместить ссылку · 2 мин — выбрать первый канал",
+ why:"Трафик — люди, которые узнают о продукте и переходят к подарку. Сравни, как они находят короткие видео, пины и статьи. Для первого теста выбери один канал, где у тебя есть доступ к публикации.",
+ result:"Выбран один канал и понятен путь до подарка.",
+ blocks:[{trafficGuide:true},PRIMARY_TRAFFIC]},
+{day:3, title:"10 гипотез для контента", min:10,
+ plan:"3 мин — подставить данные и получить варианты от ИИ · 5 мин — просмотреть и выбрать лучший · 2 мин — зафиксировать гипотезу",
+ why:"Гипотеза — предположение о том, что привлечёт людей к подарку. Например: ролик с разбором одной ошибки даст больше переходов, чем общий совет. Начни с одного канала.",
+ result:"Получены варианты для выбранного канала. Одна гипотеза записана для теста.",
+ blocks:[{...PRIMARY_TRAFFIC,showIf:s=>!s.v.primaryChannel},{prompt:"p15"},{field:"hypo", label:"Лучшая гипотеза: скопируй её из ответа нейросети", ph:"Ролик без лица: типичная ошибка → пример решения → подарок", area:true}]},
+{day:3, title:"Сделай 5 вариантов контента", min:50,
+ plan:"8 мин — посмотреть примеры, выбрать формат и отправить промпт · 27 мин — собрать один материал и четыре коротких черновика · 15 мин — опубликовать первый вариант и сохранить ссылку",
+ why:"Выбери формат под свой канал и возьми один пример за основу. Сделай один материал для публикации. Ещё четыре варианта подготовь как короткие черновики: меняй подачу, сохраняя гипотезу и подарок.",
+ result:"Первый материал опубликован, ещё четыре варианта сохранены как черновики.",
  blocks:[
-  {field:"story", label:"Почему ты это сделал (пара предложений)", ph:"Два года назад сама не понимала, что готовить…", area:true},
-  {prompt:"p17"},{prompt:"p18"},
-  {checks:["Опубликовал пост-анонс","Написал 10 людям лично"]},
-  {sales:true}
+  {...PRIMARY_TRAFFIC,showIf:s=>!s.v.primaryChannel},
+  {trafficKit:true},
+  {chips:"trafficFormat",label:"Какой формат берёшь для первого теста?",fromTraffic:true,showIf:s=>!!s.v.primaryChannel},
+  {prompt:"p16",showIf:s=>!!s.v.trafficFormat},
+  {checks:["Подготовил пять вариантов на одном шаблоне","Опубликовал один вариант","Запланировал публикацию остальных вариантов"]},
+  {field:"contentLinks", label:"Ссылка на первый опубликованный материал", ph:"https://…", area:true, valid:"links", validMsg:"Вставь ссылку на опубликованный ролик, пин или статью"}
  ]},
-{day:3, title:"Ответы на сомнения", min:5,
+{day:3, title:"Проверь путь от публикации до бота", min:10,
+ plan:"4 мин — открыть публикацию и пройти по ссылке как зритель · 4 мин — проверить подарок и предложение в боте · 2 мин — отметить результат",
+ why:"Открой свой материал на телефоне как обычный зритель. Проверь, что понятно, где забрать подарок, ссылка открывает нужного бота, а первое сообщение выдаёт материал и показывает предложение.",
+ result:"Первый материал ведёт в рабочую воронку. Публикация готова собирать переходы.",
+ blocks:[
+  {checks:["Открыл публикацию как зритель и нашёл путь к подарку","Перешёл в бота и получил обещанный материал","Проверил, что в первом сообщении есть актуальное предложение и рабочая ссылка на оплату"]},
+  {tip:"Если ссылка недоступна на этой площадке, укажи зрителю конкретный рабочий путь, например ссылку в профиле канала или на странице с материалом. Пройди его ещё раз."}
+ ]},
+{day:3, title:"Ответы на сомнения", min:10,
+ plan:"3 мин — получить ответы на сомнения · 5 мин — вычитать и адаптировать · 2 мин — сохранить ответы",
  why:"«Это есть бесплатно», «дорого», «кто ты такой». Подготовь спокойные честные ответы заранее и добавь их в бота и описание.",
  result:"Ответы на 5 возражений готовы.",
- blocks:[{prompt:"p19"}]},
+ blocks:[{prompt:"p19"},{field:"objections", label:"Ответы, которые возьмёшь в бота и описание", ph:"«Дорого» → …", area:true}]},
 
 /* ---------------- WEEK 1 ---------------- */
-{day:4, title:"Цифры и рабочая связка", min:20,
- why:"Через 2–3 дня после публикаций внеси цифры. Вариант с лучшей конверсией подсветится: это твоя связка. Её повторяешь и масштабируешь, остальное меняешь.",
- result:"Найден лучший вариант контента и план на следующую неделю.",
- blocks:[
-  {sales:true},
-  {tracker:true},
-  {prompt:"p20"},
-  {tip:"Ориентиры: показы → переходы около 1%, переходы → бот 60%, бот → покупка 3%. Улучшай самое слабое звено: хук, подарок или цепочку."},
-  {checks:["Внёс цифры по всем вариантам","Выбрал лучший формат и делаю его чаще","Собираю отзывы и добавляю в описание"]}
- ]}
+{day:4, title:"Масштабируй цифровой продукт", finale:true, blocks:[]}
 ];
 
 /* Prompts. {{key}} is replaced by the user's answer; [..] stays as a placeholder to fill by hand. */
 const P = {
-p1:{t:"Распаковка личности", x:`Ты — опытный продюсер цифровых продуктов. Твоя задача — найти во мне знания и опыт, на которых можно сделать первый цифровой продукт, даже если мне кажется, что у меня ничего нет.
-
-Правила:
-- Задавай мне ОДИН вопрос за раз и жди ответа.
-- Задай 12 вопросов: о работе, учёбе, хобби, проблемах, которые я решил в жизни, о том, с чем ко мне обращаются друзья, на что я трачу время и деньги, что у меня получается легче, чем у других.
-- Если я отвечаю «не знаю» или коротко — задай уточняющий вопрос с примерами.
-- Говори просто, без терминов.
-
-После всех вопросов выдай:
-1. Мои 3 «золотые жилы» — темы, где я на 2 шага впереди других.
-2. 10 идей цифровых продуктов в форматах: {{types}}. Для каждой: формат, для кого, какую боль решает, цена 290–990 ₽, сколько дней на создание.
-3. Отметь 3 идеи, которые проще всего сделать за 3 дня, и объясни почему.
-
-Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}.
-
+p1:{t:"Распаковка эксперта", x:`Ты — продюсер цифровых продуктов. Помоги мне превратить мою экспертизу в первый цифровой продукт, который продаётся без моего личного участия.
+Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}. Моя профессия или навык: [кем работаешь и сколько лет] С какими клиентами работаю: [кто они]
+Как работаем:
+Задай мне не больше шести вопросов по одному и жди ответа на каждый: какие вопросы мне задают чаще всего; с какими проблемами приходят клиенты; что я объясняю снова и снова; какие ошибки делают новички в моей теме; что я даю клиентам бесплатно; какими таблицами, шаблонами и инструментами пользуюсь сам.
+Если ответ короткий, уточни только самое важное. После шести вопросов или по моей команде «Подведи итог» сразу предложи идеи.
+После вопросов выдай:
+Топ-5 проблем моих клиентов, которые можно решить без моего личного участия.
+10 идей цифровых продуктов на основе моих ответов. Для каждой предложи подходящий формат, который можно собрать за 3 дня. Таблицей: название | для кого | какую проблему решает | формат | цена 490–1990 ₽ | сколько дней на создание.
+3 идеи, которые я сделаю быстрее всего за 3 дня, и почему именно они.
+Для лучшей идеи — какие из моих готовых материалов уже можно использовать.
 Начни с первого вопроса.`},
-p2:{t:"Путь Сборщика", x:`У меня нет профессиональных навыков, но я хочу сделать первый цифровой продукт по пути «Сборщика»: собрать, проверить и упростить полезную информацию, которая разбросана по интернету.
-
+p2:{t:"Путь Сборщика", x:`Ты — продюсер цифровых продуктов. У меня нет профессиональных навыков, но я хочу сделать первый цифровой продукт по пути «Сборщика»: собрать, проверить и упростить полезную информацию, которая разбросана по интернету.
+Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}. Мои интересы: {{interests}} Сколько времени готов тратить в день: [например, 1 час]
+Предложи 15 идей продуктов-подборок. Таблицей: название | кто покупатель и почему он сам не соберёт это бесплатно | что именно я собираю | где это искать (сайты, каналы, сервисы) | формат (таблица, чек-лист, база, PDF) | цена 490–1990 ₽ | сколько часов на сборку.
+Отсортируй от самых простых к самым сложным. В конце выбери 3 лучшие идеи для новичка и для каждой распиши первые 3 шага: с чего начать сборку сегодня.`},
+p3:{t:"Распаковка личного опыта", x:`Ты — опытный продюсер цифровых продуктов. Твоя задача — найти в моём личном опыте идею для первого цифрового продукта. Я не эксперт, но недавно сам прошёл путь, который другим кажется сложным.
 Обо мне: меня зовут {{myName}}, возраст: {{age}}. Моя цель: {{goal}}.
-Мои интересы: {{interests}}
-Сколько времени готов тратить в день: [например, 1 час]
-
-Предложи 15 идей продуктов-подборок. Для каждой укажи:
-- Название продукта
-- Кто покупатель и почему он сам не соберёт это бесплатно
-- Что именно я собираю и где это искать
-- Формат (таблица, чек-лист, база, PDF)
-- Цена 190–690 ₽
-- Сколько часов уйдёт на сборку
-
-Отсортируй от самых простых к самым сложным. В конце выбери 3 лучшие идеи для новичка.`},
+Как работаем:
+Задай мне не больше шести вопросов по одному и жди ответа на каждый: какие задачи я решил за последние 1–3 года (работа, здоровье, переезд, деньги, учёба, семья, хобби); с чем ко мне обращаются друзья; на что я потратил много времени, пока разбирался; какие ошибки совершил и чему научился; что у меня получается легче, чем у других.
+Если я отвечаю «не знаю», дай один пример и двигайся дальше. После шести вопросов или по моей команде «Подведи итог» сразу предложи идеи.
+Говори просто, без терминов.
+После вопросов выдай:
+Мои 3 «золотые жилы»: темы, где я понимаю больше, чем человек в начале этого пути.
+10 идей цифровых продуктов на основе моих ответов. Для каждой предложи подходящий формат, который можно собрать за 3 дня. Таблицей: название | для кого | какую боль решает | формат | цена 490–990 ₽ | сколько дней на создание.
+3 идеи, которые проще всего сделать за 3 дня, и почему.
+Начни с первого вопроса.`},
 p4:{t:"Анализ болей из комментариев", x:`Я проверяю спрос на идею цифрового продукта: {{testIdea}}.
-Ниже я вставлю 20–50 реальных комментариев и вопросов людей по этой теме из YouTube, Instagram и TikTok.
+Ниже я вставлю 8–12 реальных комментариев и вопросов людей по этой теме из YouTube, Instagram и TikTok.
 
 Проанализируй их и выдай:
 1. Топ-7 болей: что людей бесит, пугает или не получается. Для каждой — сколько раз встречается и 2 цитаты дословно.
@@ -681,15 +950,7 @@ p5:{t:"Разбор конкурентов", x:`Я хочу сделать ци�
 2. Слабые места и жалобы покупателей — чем я могу быть лучше.
 3. Что никто не делает, хотя покупатели об этом просят.
 4. 3 варианта, как мне отличаться, если я новичок без имени.
-5. Рекомендованная цена для моего первого продукта и почему.`},
-p6:{t:"Тест-пост с опросом", x:`Напиши короткий пост для соцсетей (до 600 символов), чтобы проверить спрос на мою идею продукта: {{testIdea}}.
-
-Пост должен:
-- начинаться с боли аудитории её же словами: {{pains}};
-- коротко рассказать, что я собираю решение этой проблемы;
-- заканчиваться вопросом: «Если бы это было готово, вы бы взяли? Напишите "+" в комментариях» или опросом с вариантами «Да, надо» / «Интересно, но позже» / «Не моё».
-
-Тон: простой, по-человечески, без пафоса и без слов «уникальный» и «эксклюзивный». Дай 3 варианта.`},
+5. Рекомендованная цена для моего первого продукта в пределах 490–2 990 ₽ и почему.`},
 p7:{t:"Конструктор оффера", x:`Мой продукт: {{idea}}
 Для кого: {{audience}}
 Главная боль аудитории (их словами): {{pains}}
@@ -715,15 +976,15 @@ p8:{t:"Структура продукта", x:`Ты — методолог ци
 
 Составь структуру:
 1. С чего человек начинает (точка А) и что у него будет в конце (точка Б).
-2. Разделы продукта — от 5 до 10. Для каждого: название, что внутри, какое действие человек сделает, сколько минут займёт.
+2. Разбей первую версию на три коротких раздела или блока вокруг одного результата. Для каждого: название, что внутри, какое действие человек сделает, сколько минут займёт.
 3. Где нужны таблицы, шаблоны, примеры и чек-листы.
 4. «Быстрая победа» — что человек может сделать в первые 15 минут, чтобы сразу почувствовать результат.
 5. Чего в продукте быть НЕ должно (лишняя теория, вода).
 
 Принцип: минимум теории, максимум действий. Человек должен получить результат, а не прочитать текст.`},
-p9:{t:"Наполнение раздела", x:`Напиши раздел «[название раздела]» для моего продукта «{{name}}».
+p9:{t:"Черновик первой версии", x:`Напиши все три коротких блока первой версии продукта «{{name}}» одним ответом.
 
-Структура всего продукта (для контекста): [вставь структуру]
+Структура всего продукта (для контекста): {{structure}}
 Мой личный опыт, примеры и детали, которые надо использовать: {{experience}}
 
 Требования:
@@ -732,7 +993,7 @@ p9:{t:"Наполнение раздела", x:`Напиши раздел «[н�
 - Добавь 1–2 примера из реальной жизни.
 - Если уместно, добавь чек-лист или таблицу.
 - Без воды и общих фраз вроде «важно понимать, что».
-- Объём: [например, 1–2 страницы].`},
+- Объём всей версии — до двух страниц или эквивалент в выбранном формате. Если данных не хватает, пометь пробелы, без выдуманных фактов.`},
 p10:{t:"Строгий покупатель", x:`Представь, что ты мой покупатель: {{audience}}. Ты заплатил {{price}} за продукт «{{name}}» и ждёшь: {{result}}.
 
 Прочитай продукт ниже и честно, жёстко оцени:
@@ -747,20 +1008,6 @@ p10:{t:"Строгий покупатель", x:`Представь, что ты
 
 Продукт:
 [вставь текст продукта]`},
-p11:{t:"Обложка продукта", x:`Сгенерируй обложку для моего цифрового продукта.
-
-Название: {{name}}
-Формат продукта: {{format}}
-Для кого: {{audience}}
-Настроение: {{mood}}
-
-Требования:
-- вертикальный формат 4:5, подходит для Telegram и соцсетей;
-- название крупно и читаемо, без ошибок в словах;
-- объёмный мокап продукта: обложка книги, экран телефона или ноутбука с продуктом;
-- 2–3 цвета, чистый фон, без мелких деталей и лишнего текста.
-
-Сделай 3 варианта в разных стилях.`},
 p12:{t:"Продающее описание", x:`Напиши текст продающей страницы для моего цифрового продукта.
 
 Название: {{name}}
@@ -783,67 +1030,50 @@ p12:{t:"Продающее описание", x:`Напиши текст про�
 Тон: честный, простой, без давления и без обещаний заработка. Не придумывай отзывы и цифры, которых у меня нет.`},
 p13:{t:"Лид-магнит", x:`Мой платный продукт: «{{name}}». Оффер: {{offer}}. Цена: {{price}}.
 
-Придумай 5 вариантов бесплатного лид-магнита, который:
+Предложи один бесплатный лид-магнит на основе готового фрагмента продукта, который:
 - решает маленькую часть той же проблемы за 5–10 минут;
 - даёт быстрый результат, после которого хочется продолжения;
 - естественно подводит к платному продукту.
 
-Для каждого: название, формат (чек-лист, мини-таблица, 3 промпта, видео до 5 минут), что внутри, как он связан с платным продуктом. Потом выбери лучший и напиши его полный текст.`},
-p14:{t:"Цепочка сообщений для бота", x:`Напиши серию сообщений для Telegram-бота. Человек пришёл из соцсетей и забрал бесплатный подарок: {{lead}}.
-Цель — мягко подвести к покупке продукта: «{{name}}», {{offer}}, цена {{price}}.
+Назови формат и связь с платным продуктом. Сразу напиши полный текст подарка в объёме до одной страницы.`},
+p14:{t:"Продажа в день выдачи и три напоминания", x:`Напиши четыре сообщения для Telegram-бота. Человек пришёл за бесплатным лид-магнитом. Сразу после выдачи он должен увидеть платный микропродукт и иметь возможность купить его в этот же день.
 
-Серия из 5 сообщений:
-1. Сразу: выдача подарка + как им пользоваться + что будет дальше.
-2. Через 1 день: полезный совет + частая ошибка аудитории.
-3. Через 2 дня: моя история или история человека, который решил эту проблему.
-4. Через 3 дня: предложение купить продукт, что внутри, цена, ссылка: {{payLink}}.
-5. Через 4 дня: ответы на сомнения + напоминание.
+Аудитория: {{audience}}
+Задача аудитории: {{pains}}
+Лид-магнит: {{lead}}
+Файл или ссылка на подарок: {{leadAsset}}
+Микропродукт: «{{name}}»
+Польза платного продукта: {{offer}}
+Цена: {{price}}
+Ссылка на оплату: {{payLink}}
 
-Каждое сообщение до 700 символов, живой тон, одна мысль на сообщение, без давления и выдуманных цифр.`},
+Отсчитывай время от выдачи подарка. Подготовь тексты:
+1. Сразу (0 часов). Сначала выдай обещанный подарок и объясни, что с ним сделать. В том же сообщении предложи микропродукт: чем он дополняет подарок, что получит покупатель, цена и ссылка на оплату.
+2. Через 1 день (24 часа). Дай полезный совет, который помогает применить подарок, и покажи, какую следующую задачу закрывает платный продукт. Напомни цену и дай ссылку.
+3. Через 2 дня (48 часов). Ответь на одно вероятное сомнение. Покажи, что конкретно внутри продукта или как его использовать. Добавь ссылку на оплату.
+4. Через 3 дня (72 часа). Коротко подведи итог: кому пригодится продукт, какой результат можно получить с его помощью и где купить. Это последнее напоминание.
+
+Сообщения 2–4 предназначены только для тех, кто ещё не купил. Пиши до 700 символов на сообщение, без искусственной срочности, обещаний гарантированного результата и выдуманных отзывов. Если подарок прикрепляется файлом, укажи место для вложения. Используй переданную ссылку на оплату без изменений. Если данных не хватает, оставь понятную пометку для заполнения.`},
 p15:{t:"10 гипотез для контента", x:`Мой продукт: «{{name}}», {{offer}}, цена {{price}}
-Аудитория и её боли: {{audience}}; {{pains}}
-Подарок в чат-боте: {{lead}}
-Форматы трафика, которые я тестирую: {{channels}}
+Аудитория и её задачи: {{audience}}; {{pains}}
+Бесплатный подарок в боте: {{lead}}
+Основной канал: {{primaryChannel}}
 
-Придумай 10 гипотез для контента. Для каждой:
-- канал;
-- формат (ролик, пост, карусель, ответ в сообществе);
-- главная мысль и хук: первый кадр или первая строка;
-- почему это может сработать;
-- призыв: забрать подарок по ссылке в шапке профиля.
+Придумай 10 гипотез только для указанного канала. Для каждой дай формат, тему, подачу для первого кадра или заголовка, предположение о том, почему человек захочет перейти в бота, и призыв забрать подарок. Учитывай доступный на площадке путь до ссылки. Для SEO предложи конкретный поисковый запрос, для Pinterest — тему пина и обещание на карточке, для короткого видео — один кадр или приём в первые секунды.
+В конце предложи первый тест, который можно собрать за одно занятие. Пометь, что именно проверяем: например, число переходов к подарку.`},
+p16:{t:"Пять вариантов для выбранного канала", x:`Моя гипотеза: {{hypo}}
+Канал: {{primaryChannel}}
+Формат: {{trafficFormat}}
+Подарок в боте: {{lead}}
+Ссылка на бота: {{botLink}}
 
-Гипотезы должны отличаться подачей: боль, ошибка, история, список, «до и после», разрушение мифа.`},
-p16:{t:"5 вариантов одного контента", x:`Возьми гипотезу: [вставь лучшую гипотезу]
-Канал: {{channels}}
+Подготовь пять вариантов одного материала для этого канала и формата. Только первый распиши полностью для публикации. Для остальных дай по короткому черновику с другим хуком или заголовком. Во всех вариантах оставь ту же гипотезу, подарок и призыв. Укажи, куда поставить рабочую ссылку с учётом площадки.
 
-Сделай 5 вариантов контента на эту тему. Для каждого:
-- хук на первые 2 секунды или первую строку;
-- текст или сценарий. Для ролика — по кадрам, до 30 секунд, без лица: текст на экране, руки, скриншоты, стоковые кадры;
-- призыв в конце: забрать подарок «{{lead}}» по ссылке в шапке.
+Если это короткое видео без лица, для первого варианта дай сценарий по кадрам на 15–30 секунд, отдельные тексты закадровой озвучки, субтитров и описания публикации. Предложи визуалы: запись экрана, собственные кадры или сгенерированные сцены. Добавь промпт для генерации каждого нужного кадра и короткий план сборки.
+Если это Pinterest, дай текст на вертикальной карточке, заголовок, описание и адрес перехода.
+Если это SEO-статья, дай один запрос, структуру, короткий готовый ответ со своим примером и понятный переход к подарку.
 
-Меняй только хук и подачу, суть оставь одинаковой — так будет видно, что именно сработало.`},
-p17:{t:"Пост-анонс запуска", x:`Напиши пост-анонс о запуске моего первого цифрового продукта.
-
-Продукт: «{{name}}», {{offer}}, цена {{price}}
-Моя история: {{story}}
-Для кого: {{audience}}
-
-Требования:
-- Начни с истории или боли, а не с «Друзья, я запустил продукт!».
-- Честно скажи, что это первый продукт и для первых покупателей особая цена.
-- Перечисли 3–4 конкретных результата.
-- В конце — простой призыв и место для ссылки.
-- До 1000 символов, живой тон, без пафоса.
-
-Дай 2 варианта: для соцсетей и короткий для сторис.`},
-p18:{t:"Личные сообщения без спама", x:`Мне нужно написать личные сообщения знакомым и людям из моей аудитории про мой новый продукт: «{{name}}», {{offer}}.
-
-Напиши 3 шаблона:
-1. Для близких знакомых: попросить поддержки и честного мнения.
-2. Для людей, которым продукт реально может помочь: с упоминанием их ситуации.
-3. Для тех, кто оставил «+» под тест-постом: «ты просил — готово».
-
-Правила: коротко (до 300 символов), по-человечески, с местом для имени и личной детали, без давления. Не начинать со ссылки. Первое сообщение — вопрос или повод, ссылка только если человеку интересно.`},
+Не обещай больше, чем есть в бесплатном материале. Если ссылка ещё не указана, пометь место для вставки и не придумывай адрес.`},
 p19:{t:"Ответы на сомнения", x:`Мой продукт: «{{name}}», цена {{price}}, оффер: {{offer}}. Покупатели иногда сомневаются.
 
 Напиши короткие, честные и спокойные ответы на возражения:
@@ -853,33 +1083,63 @@ p19:{t:"Ответы на сомнения", x:`Мой продукт: «{{name}
 - «Кто ты такой, чтобы этому учить?»
 - «Нет времени»
 
-Для каждого — 2 варианта ответа до 250 символов. Без манипуляций и давления, с уважением к выбору человека.`},
-p20:{t:"Разбор результатов теста", x:`Я протестировал контент для продукта «{{name}}». Вот результаты:
-{{trackerData}}
-
-Проанализируй:
-1. Какие варианты сработали лучше и почему.
-2. Что общего у лучших: тема, хук, формат, канал.
-3. Какие 5 новых вариантов сделать на основе лучших.
-4. Что перестать делать.`}
+Для каждого — 2 варианта ответа до 250 символов. Без манипуляций и давления, с уважением к выбору человека.`}
 };
 
 const TYPES = [
- ["Чек-лист","25 пунктов перед переездом","190–490 ₽",1],["Таблица / трекер","Трекер бюджета семьи","290–990 ₽",1],
- ["Промпт-пак","50 промптов для мастера маникюра","290–990 ₽",1],["Шаблоны","30 шаблонов сторис для кондитера","390–1490 ₽",2],
- ["Подборка / база","120 поставщиков упаковки","390–1990 ₽",2],["Мини-гайд","Как сдать на права с первого раза","390–990 ₽",2],
- ["Планер / программа","Тренировки дома на 4 недели","490–1490 ₽",2],["Готовый скилл","Скилл, который пишет 30 постов в твоём стиле","990–4990 ₽",2],
- ["Мини-курс","Монтаж рилс на телефоне за 3 урока","990–2990 ₽",3],["Марафон","21 день без сахара","490–1990 ₽",3],
- ["Закрытый клуб","Новое меню каждую неделю + чат","290–990 ₽/мес",3]
+  ["Чек-лист","490 ₽","Список шагов или проверок на 1–3 страницы: PDF или заметка. Покупатель идёт по пунктам и ставит галочки.",["25 пунктов перед переездом","Проверка квартиры перед приёмкой","Подготовка кошки к визиту к ветеринару"]],
+  ["Промпт-пак","990–1490 ₽","Набор готовых запросов к ChatGPT или Claude под одну задачу, в PDF или Google Документе. Покупатель копирует запрос, вставляет в нейросеть и сразу получает результат.",["50 промптов для мастера маникюра","Запросы для подготовки к собеседованию","Запросы для планирования семейного меню"]],
+  ["Таблица / трекер","990 ₽","Google-таблица с готовыми колонками и формулами. Покупатель делает копию, вписывает свои данные, и всё считается само.",["Трекер бюджета семьи","Учёт заказов для маленькой мастерской","Трекер тренировок с графиком нагрузки"]],
+  ["Подборка / база","990–1990 ₽","Таблица или документ с проверенной информацией: ссылки, контакты, цены, адреса. Экономит покупателю часы поиска.",["120 поставщиков упаковки","Карта бесплатных музеев и выставок","База стипендий и грантов для студентов"]],
+  ["Шаблоны","490–1490 ₽","Готовые заготовки постов, сторис, сообщений или документов в Canva или Google Документах. Покупатель копирует и меняет под себя.",["30 шаблонов сторис для кондитера","Шаблон коммерческого предложения для фотографа","Шаблоны писем для поиска работы"]],
+  ["Мини-гайд","490–1990 ₽","Пошаговая инструкция на 10–20 страниц: PDF или веб-страница. Что делать и в каком порядке, с примерами.",["Как сдать на права с первого раза","Как выставить первый счёт на фрилансе","Как собрать капсульный гардероб на осень"]],
+  ["Планер / программа","490–1490 ₽","Расписание действий по дням или неделям: таблица или PDF с заданием на каждый день.",["Тренировки дома на 4 недели","План подготовки к собеседованию на 14 дней","Календарь подготовки грядок и рассады"]],
+  ["Готовый скилл","990–2990 ₽","Файл-инструкция для нейросети (Claude, GPT). Покупатель загружает его один раз, и нейросеть выполняет задачу в нужном стиле.",["Скилл, который пишет 30 постов в твоём стиле","Скилл, который превращает бриф в смету для дизайнера","Скилл, который собирает FAQ из обращений клиентов"]],
+  ["Мини-курс","990–2990 ₽","3–7 коротких видеоуроков в Telegram-канале или на платформе.",["Монтаж рилс на телефоне за 3 урока","Основы домашнего кофе за 5 уроков","Первый дашборд в Google Таблицах"]],
+  ["Марафон / челлендж","490–2990 ₽","Задания на 5–21 день в чате: каждый день новое задание, участники отчитываются, автор отвечает и поддерживает.",["21 день без сахара","Неделя ежедневной практики английского","10 дней разбора вещей по одной зоне дома"]],
+  ["Закрытый клуб","490–2990 ₽/мес","Платный Telegram-канал или чат по подписке: каждую неделю новые материалы и общение.",["Новое меню каждую неделю + чат","Книжный клуб с ежемесячными разборами","Клуб фрилансеров с разборами заявок"]]
 ];
 const CRIT = ["Боль острая, людям срочно нужно решение","Люди уже платят за похожее","Сделаю первую версию за 3 дня","Результат объясняется одним предложением","Знаю, где сидят эти люди"];
 
 /* ================= STATE ================= */
-const KEY = "savelev-praktikum-v1";
-let S = {cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false, p:{}};
-try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+const KEY = "savelev-praktikum";
+const LEGACY_KEYS = ["savelev-praktikum-preview", "savelev-praktikum-v1"];
+
+function readProgress(key){
+  try{
+    const progress=JSON.parse(localStorage.getItem(key));
+    return progress && typeof progress==="object" && !Array.isArray(progress) ? progress : null;
+  }catch(e){ return null; }
+}
+
+const currentProgress=readProgress(KEY);
+const legacyProgress=currentProgress?null:LEGACY_KEYS.map(readProgress).filter(Boolean).sort((a,b)=>{
+  const completed=progress=>Object.values(progress.done||{}).filter(Boolean).length;
+  return completed(b)-completed(a)
+    || Number(!!b.started)-Number(!!a.started)
+    || Object.keys(b.v||{}).length-Object.keys(a.v||{}).length
+    || Number(!!b.p?.name)-Number(!!a.p?.name);
+})[0];
+let S = Object.assign({cur:0, done:{}, checks:{}, v:{}, scores:{}, track:[], ws:{}, rating:0, started:false, p:{}},currentProgress||legacyProgress);
+if(!S.missionOrder){
+  const swapIndex=i=>i===1?2:i===2?1:i;
+  const reorder=items=>Object.fromEntries(Object.entries(items).map(([i,value])=>[swapIndex(Number(i)),value]));
+  S.done=reorder(S.done);
+  S.checks=reorder(S.checks);
+  S.cur=swapIndex(S.cur);
+  if(S.cur===2&&!S.done[1]) S.cur=1;
+  S.missionOrder=2;
+}
 S.p = S.p || {};
+if(!S.v.primaryChannel && S.v.channels?.length===1 && TRAFFIC_CHANNELS.some(channel=>channel.name===S.v.channels[0])) S.v.primaryChannel=S.v.channels[0];
+if(S.v.path==="На 2 шага впереди") S.v.path="Новичок";
+if(Array.isArray(S.v.types)) S.v.types=S.v.types.map(type=>type==="Марафон"?"Марафон / челлендж":type);
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
+function resetProgress(){
+  if(!confirm("Удалить весь прогресс и ответы?")) return;
+  try{ [KEY,...LEGACY_KEYS].forEach(key=>localStorage.removeItem(key)); }catch(e){}
+  location.reload();
+}
 
 /* Gendered wording: texts are written in masculine past tense; for women they are switched to feminine.
    Only the user's own actions are listed here (not the buyer's in prompts). */
@@ -908,8 +1168,7 @@ function composedOffer(){
 }
 function val(k){
   if (k==="offer") return composedOffer();
-  if (k==="types") return (S.v.types||[]).join(", ");
-  if (k==="channels") return (S.v.channels||[]).join(", ");
+  if (k==="channels") return S.v.primaryChannel||(S.v.channels||[]).join(", ");
   if (k==="myName") return S.p.name||"";
   if (k==="age") return S.p.age||"";
   if (k==="goal") return S.p.goal||"";
@@ -917,7 +1176,7 @@ function val(k){
   if (k==="trackerData") return (S.track||[]).filter(r=>r&&r.hook).map((r,i)=>`Вариант ${i+1}: канал ${r.ch||"—"}, хук «${r.hook}», показы ${r.views||0}, переходы ${r.clicks||0}, заявки ${r.leads||0}`).join("\n");
   const x = S.v[k]; return Array.isArray(x) ? x.join(", ") : (x||"");
 }
-function labelFor(k){ return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="types"?"форматы, которые тебе подходят": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
+function labelFor(k){ if(k==="primaryChannel") return "основной канал"; if(k==="trafficFormat") return "выбранный формат контента"; return k==="myName"?"имя": k==="age"?"возраст": k==="goal"?"цель": k==="trackerData"?"данные из трекера выше": k==="mood"?"настроение":(LABELS[k]||k); }
 
 /* prompt rendering: html with highlights + plain text for copying */
 function renderPrompt(id){
@@ -938,15 +1197,47 @@ function renderTrack(){
   $("#fill").style.width=pct()+"%";
   renderHUD();
 }
-function renderRoad(){
-  $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
-  $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
-  const sx=S.p.sex||"m";
-  const shy=n=>esc(n).replace("Исследо","Исследо&shy;").replace("Предпри","Предпри&shy;").replace("Созда","Созда&shy;").replace("Покори","Покори&shy;");
-  const cur=level();
-  $("#evo").innerHTML=[1,2,3,4,5].map(l=>l<=cur
-    ? `<div class="${l===cur?"cur":""}">${charSVG(sx,l)}<span><b>LV${l}</b>${shy(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`
-    : `<div class="locked">${charSVG(sx,l)}<span><b>LV${l}</b>???</span></div>`).join("");
+
+function renderLanding(){
+  const completed=M.filter((_,i)=>S.done[i]).length;
+  const left=M.length-completed;
+  const next=firstOpen();
+  const rank=level();
+  $("#dashProfile").textContent=S.p.name||"Профиль";
+  $("#dashMissions").textContent=M.length+" миссии";
+  $("#btnStart").textContent=!left?"Открыть итоги":S.started?"Продолжить приключение":"Начать приключение";
+  $("#dashNext").innerHTML=left
+    ? `Миссия ${next+1} из ${M.length} · <strong>${esc(G(M[next].title))}</strong>${M[next].finale?"":` · ${M[next].min} мин`}`
+    : "Все миссии пройдены";
+  $("#dashCharacter").innerHTML=charSVG(S.p.sex||"m",rank);
+  $("#dashLevel").textContent=`Уровень ${rank} · ${lvlName(rank)}`;
+  $("#dashUnlock").textContent=rank<LEVELS.length
+    ? `Следующий уровень — ${lvlName(rank+1)}. ${rank<=3?`Заверши главу ${rank}.`:"Открой финал практикума."}`
+    : "Все уровни открыты";
+  $("#dashXp").textContent=xp()+" XP";
+  $("#dashGoal").innerHTML=S.p.goal?`<strong>Твоя цель</strong> · ${esc(S.p.goal)}`:"Цель можно задать при выборе персонажа.";
+  $("#dashProgress").max=M.length;
+  $("#dashProgress").value=completed;
+  $("#dashDone").textContent=`Пройдено ${completed} из ${M.length} · ${pct()}%`;
+  $("#dashRemaining").textContent=left?`Осталось ${left} из ${M.length}`:"Практикум завершён";
+  const chapterSummary=[
+    ["Поиск идеи","Найди свою суперсилу и придумай цифровой продукт, за который готовы платить.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18h6m-5 4h4m-2-20a6 6 0 0 0-3.5 10.9c.7.5 1 1.1 1 2.1h5c0-1 .3-1.6 1-2.1A6 6 0 0 0 12 2Z\"/></svg>"],
+    ["Создание цифрового продукта","Создай продукт, настрой автоворонку в чат-боте и подбери способ приёма платежей, в том числе если у тебя пока нет ИП, ООО или статуса самозанятого.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10\"/></svg>"],
+    ["Трафик и продажи","Выбери каналы продвижения и начни привлекать клиентов.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h16M6 16l5-5 4 3 5-7m-5 0h5v5\"/></svg>"]
+  ];
+  $("#dashChapters").innerHTML=chapterSummary.map(([title,description,symbol],index)=>{
+    const day=index+1;
+    const missions=M.map((mission,i)=>mission.day===day?i:-1).filter(i=>i>=0);
+    const done=missions.filter(i=>S.done[i]).length;
+    const minutes=missions.reduce((sum,i)=>sum+M[i].min,0);
+    const finished=done===missions.length;
+    const active=left>0&&M[next].day===day;
+    return `<article class="dash-chapter${finished?" finished":active?" current":""}">
+      <div class="dash-row"><span class="dash-chapter-label">${symbol} Глава ${day}${active?" · Сейчас":""}</span><span>${done}/${missions.length}</span></div>
+      <strong>${esc(title)}</strong><p>${esc(description)}</p><p class="dash-day-time">${minutes} мин работы · ${120-minutes} мин резерва</p>
+      <div class="dash-chapter-track"><progress value="${done}" max="${missions.length}" aria-label="Прогресс главы ${day}"></progress></div></article>`;
+  }).join("");
+  $("#dashWeek").textContent=S.done[M.length-1]?"Выполнена":"";
 }
 
 /* ================= TIMER ================= */
@@ -960,7 +1251,7 @@ function drawTimer(){
   box.querySelector(".t").textContent=fmt(T.left);
   box.classList.toggle("running",T.running); box.classList.toggle("over",T.left<=0);
   box.querySelector("#tGo").textContent = T.running?"Пауза": (T.left<T.total&&T.left>0?"Продолжить":"Старт");
-  box.querySelector(".tlabel").textContent = T.left<=0 ? G("Время вышло. Сделал? Жми «Готово».") : T.running ? "Фокус. Только эта задача." : `На миссию ${M[T.idx].min} мин`;
+  box.querySelector(".tlabel").textContent = T.left<=0 ? G("Время вышло. Если результат готов, сдай миссию.") : T.running ? "Фокус. Только эта задача." : `На миссию ${M[T.idx].min} мин`;
 }
 function timerToggle(){
   if(T.running){ clearInterval(T.id); T.running=false; drawTimer(); return; }
@@ -1154,7 +1445,7 @@ function openHero(){
   const l=level(), t=tier(), sex=S.p.sex||"m";
   const inLvl=M.filter(m=>m.day===l), doneIn=M.filter((m,i)=>m.day===l&&S.done[i]).length;
   const p = l<5 ? Math.round(doneIn/inLvl.length*100) : 100;
-  const next = l<5 ? `До уровня «${lvlName(l+1)}»: закрой ${l<4?"день "+l:"неделю 1"} (${doneIn} из ${inLvl.length} миссий).` : "Максимальный уровень. Дальше растёт доход.";
+  const next = l<5 ? `До уровня «${lvlName(l+1)}»: ${l<4?"закрой день "+l:"открой финал"} (${doneIn} из ${inLvl.length} миссий).` : "Максимальный уровень. Дальше растёт доход.";
   const ov=sheet(`<div class="sh"><h2>Мой персонаж</h2><button class="iconbtn" data-close>Закрыть</button></div>
     <div class="scene">${sceneSVG(sex,l,t)}</div>
     <div class="herohead"><h3>${esc(S.p.name||"Игрок")} · ${esc(lvlName(l))}</h3><span class="pxl">LV${l} · ${xp()} XP</span></div>
@@ -1173,7 +1464,7 @@ function openCash(){
     <p class="smallnote">Записывай каждую реальную оплату за свой продукт. Деньги в игре равны деньгам в жизни: персонаж растёт, только когда растёт твой доход.</p>
     <div class="cashbig">${rub(cash())}</div>${tierBar()}
     <div class="cashrow"><input type="number" inputmode="numeric" min="1" id="saleSum" placeholder="Сумма оплаты, ₽"><button class="btn small" id="saleAdd">Добавить</button></div>
-    <div class="chips" style="margin-top:8px">${[290,490,690,990].map(v=>`<button class="chip" data-quick="${v}">+${v} ₽</button>`).join("")}</div>
+    <div class="chips" style="margin-top:8px">${[490,990,1900,2900].map(v=>`<button class="chip" data-quick="${v}">+${rub(v)}</button>`).join("")}</div>
     <ul class="saleslog">${S.sales.slice().reverse().slice(0,12).map(x=>`<li>${new Date(x.at).toLocaleDateString("ru-RU")} · +${rub(x.sum)}</li>`).join("") || "<li>Пока продаж нет. Первая уже близко.</li>"}</ul>
     ${S.sales.length?`<p style="margin:10px 0 0"><button class="iconbtn" id="saleUndo">Отменить последнюю запись</button></p>`:""}`);
   const add=v=>{ v=Math.round(+v); if(!(v>0)) return toast("Введи сумму"); const before=tier(); S.sales.push({sum:v,at:Date.now()}); save(); renderHUD();
@@ -1193,34 +1484,92 @@ function unlockScreen(t){
 
 /* ================= MISSION RENDER ================= */
 const CHECK_SVG='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+function trafficResources(b){
+  const selected=TRAFFIC_CHANNELS.find(channel=>channel.name===S.v.primaryChannel);
+  const channels=b.trafficKit&&selected?[selected]:TRAFFIC_CHANNELS;
+  const community=TRAFFIC_COMMUNITY_URL
+    ? `<a href="${esc(TRAFFIC_COMMUNITY_URL)}" target="_blank" rel="noopener noreferrer">Открыть материалы в Telegram</a>`
+    : "Разборы ищи в «SAVELEV ИНТЕНСИВ» в Telegram, откуда ты открыл практикум. Отдельные ссылки на уроки и примеры появятся здесь.";
+  return `<div class="block"><h3>${b.trafficKit?"Пак форматов и примеров":"Как работают каналы"}</h3>
+    <p class="pnote">${community}</p>
+    <div class="types">${channels.map(channel=>`<details class="format-card">
+      <summary><b>${esc(channel.name)}</b></summary>
+      <div class="format-body">
+        ${b.trafficGuide?`<p><b>Как работает</b> ${esc(channel.mechanism)}</p>`:""}
+        <p><b>Что сделать</b> ${esc(channel.action)}</p>
+        <p><b>Форматы</b> ${channel.formats.map(esc).join(" · ")}</p>
+        <p><b>Пример</b> ${esc(channel.example)}</p>
+        ${channel.lesson?blockHTML({video:{url:channel.lesson,title:"Как работает "+channel.name,min:4}},0):'<p class="pnote">Видеоурок будет добавлен отдельно.</p>'}
+        ${channel.examplesUrl?`<p><a href="${esc(channel.examplesUrl)}" target="_blank" rel="noopener noreferrer">Открыть дополнительные примеры</a></p>`:""}
+        ${channel.guide?`<p><a href="${esc(channel.guide)}" target="_blank" rel="noopener noreferrer">Справка площадки</a></p>`:""}
+      </div>
+    </details>`).join("")}</div>
+    ${b.trafficKit?`<details class="format-card traffic-video-kit"><summary><b>Короткий ролик без съёмки лица</b></summary>
+      <div class="format-body"><ol>
+        <li>В ChatGPT подготовь хук, сценарий по кадрам, текст озвучки, субтитры и описание.</li>
+        <li>Запиши экран, возьми свои кадры или сгенерируй сцены в видеогенераторе. Для озвучки подойдёт закадровый голос или синтез речи.</li>
+        <li>Собери вертикальный ролик в видеоредакторе. В Codex можно подготовить HTML-анимацию или скрипт сборки, если ты работаешь с кодом.</li>
+        <li>Добавь титры, вычитай описание и проверь, куда ведёт призыв забрать подарок.</li>
+      </ol></div>
+    </details>`:""}</div>`;
+}
 function blockHTML(b,bi){
   const i=S.cur;
   if(b.showIf && !b.showIf(S)) return "";
+  if(b.trafficGuide || b.trafficKit) return trafficResources(b);
   if(b.tip) return `<p class="tip">${esc(G(b.tip))}</p>`;
+  if(b.video){ const id=ytId(b.video.url);
+    if(!id) return `<div class="video soon"><div class="frame"><div class="play" aria-hidden="true"><i></i><span>${esc(b.video.title)}</span></div><span class="soonbadge">СКОРО</span></div><div class="vbar"><span><b>Видеоурок</b> · ${b.video.min||3} мин</span><span>появится здесь</span></div></div>`;
+    return `<div class="video" data-yt="${id}"><div class="frame"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><button class="play" data-play="${id}" aria-label="Смотреть видеоурок"><i></i><span>${esc(b.video.title)}</span></button></div><div class="vbar"><span><b>Видеоурок</b> · ${b.video.min||3} мин</span><a href="https://youtu.be/${id}" target="_blank" rel="noopener">Открыть в YouTube ↗</a></div></div>`; }
   if(b.links) return `<div class="block links">${b.links.map(([t,u])=>`<a class="btn small" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`;
   if(b.prompt){ const r=renderPrompt(b.prompt), n=Object.keys(P).indexOf(b.prompt)+1;
     return `<div class="block"><h3><span class="num">Промпт</span>${esc(P[b.prompt].t)}</h3><div class="prompt" data-p="${b.prompt}"><div class="pbar"><span>Скопируй и вставь в нейросеть</span><button class="copy" data-copy="${b.prompt}">Копировать</button></div><pre>${r.html}</pre><button class="more" data-more>Развернуть целиком</button></div>${r.missing?`<p class="pnote">Пустые поля <span class="ph">[в скобках]</span> заполни в предыдущих миссиях или впиши руками.</p>`:`<p class="pnote">Зелёным подставлены твои ответы из прошлых миссий.</p>`}</div>`; }
-  if(b.field) return `<label class="field block"><span>${esc(G(b.label))}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="text" data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
+  if(b.field) return `<label class="field block"><span>${esc(G(b.label))}<i class="saved" data-saved="${b.field}">сохранено</i></span>${b.area?`<textarea data-f="${b.field}" placeholder="${esc(b.ph||"")}">${esc(S.v[b.field]||"")}</textarea>`:`<input type="${b.type||"text"}"${b.type==="url"?' inputmode="url" autocapitalize="off" autocorrect="off"':""} data-f="${b.field}" placeholder="${esc(b.ph||"")}" value="${esc(S.v[b.field]||"")}">`}</label>`;
   if(b.chips){ const cur=S.v[b.chips]; const on=o=>b.multi?(cur||[]).includes(o):cur===o;
-    return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${b.options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(G(b.hint))}</p>`:""}</div>`; }
+    const chosen=b.fromTypes?S.v.types||[]:[];
+    const options=b.fromTypes?[...new Set([...chosen,...TYPES.map(([name])=>name)])]:b.fromTraffic?TRAFFIC_CHANNELS.find(channel=>channel.name===S.v.primaryChannel).formats:b.options;
+    return `<div class="block"><h3>${esc(G(b.label))}</h3>${chosen.length?`<p class="pnote">Из миссии 3: ${esc(chosen.join(", "))}</p>`:""}<div class="chips">${options.map(o=>`<button class="chip${on(o)?" on":""}" data-chip="${b.chips}" data-multi="${b.multi?1:""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>${b.hint?`<p class="pnote">${esc(G(b.hint))}</p>`:""}</div>`; }
   if(b.pick){ const opts=b.from.map(k=>S.v[k]).filter(Boolean); if(!opts.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     if(!S.v[b.pick]) S.v[b.pick]=opts[0];
     return `<div class="block"><h3>${esc(G(b.label))}</h3><div class="chips">${opts.map(o=>`<button class="chip${S.v[b.pick]===o?" on":""}" data-chip="${b.pick}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="pnote">Повтори этот шаг для каждой идеи, если есть время.</p></div>`; }
   if(b.checks){ const st=S.checks[i]||[];
     return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(G(c))}</span></li>`).join("")}</ul></div>`; }
-  if(b.types){ const sel=S.v.types||[];
-    return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе по силам</h3><div class="types">${TYPES.map(([n,ex,pr,lv])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="ex">${esc(ex)}</span><span class="lv">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
+  if(b.types){
+    const sel=S.v.types||[];
+    const ideas=["f1","f2","f3"].map(key=>S.v[key]).filter(Boolean);
+    return `<div class="block"><h3>Как покупатель получит твой продукт?</h3>
+      ${ideas.length?`<p class="pnote"><b>Твои идеи после интервью:</b> ${ideas.map(esc).join(" · ")}</p>`:""}
+      <p class="pnote">Раскрой карточку, сравни примеры и отметь хотя бы один подходящий формат.</p>
+      <div class="types">${TYPES.map(([name,price,description,examples])=>`<details class="format-card${sel.includes(name)?" on":""}">
+        <summary><b>${esc(name)}</b><span class="format-selected">Выбрано</span></summary>
+        <div class="format-body">
+          <p><b>Ориентир по цене</b> ${esc(price)}</p>
+          <p><b>Как выглядит</b> ${esc(description)}</p>
+          <p><b>Примеры в разных нишах</b></p>
+          <ul>${examples.map(example=>`<li>${esc(example)}</li>`).join("")}</ul>
+          <button type="button" class="chip format-pick${sel.includes(name)?" on":""}" data-type="${esc(name)}" aria-pressed="${sel.includes(name)}">${sel.includes(name)?"Убрать из выбора":"Выбрать формат"}</button>
+        </div>
+      </details>`).join("")}</div><p class="pnote" aria-live="polite">Выбрано: <b id="typesCount">${sel.length}</b>. В миссии «Структура продукта» эти форматы появятся первыми.</p></div>`;
+  }
   if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     return `<div class="block"><h3>Сколько запросов в месяц?</h3>${ids.map(k=>{const n=+(S.ws[k]||0);return `<label class="field"><span>${esc(S.v[k])}</span><input type="number" inputmode="numeric" min="0" data-ws="${k}" value="${S.ws[k]||""}" placeholder="число из Wordstat"><small data-wsv="${k}">${wsVerdict(n)}</small></label>`}).join("")}</div>`; }
   if(b.score){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
-    return `<div class="block score" id="score">${scoreHTML(ids)}</div>`; }
+    return `${S.v.ideaSignal?`<p class="tip"><b>Из предыдущей миссии:</b> ${esc(S.v.ideaSignal)}</p>`:""}<div class="block score" id="score">${scoreHTML(ids)}</div>`; }
   if(b.offer){ return `<div class="block"><h3>Формула оффера</h3><div class="offerprev" id="offerPrev">${offerPrevHTML()}</div>
     ${[["audience","Кому помогаешь","мамам в декрете"],["result","Какой конкретный результат","худеть без голода и готовить 30 минут в день"],["term","За какой срок","7 дней"],["fear","Без чего (страх или препятствие)","подсчёта калорий и срывов"]].map(([k,l,ph])=>`<label class="field"><span>${l}</span><input type="text" data-f="${k}" placeholder="${ph}" value="${esc(S.v[k]||"")}"></label>`).join("")}</div>`; }
   if(b.rating){ const r=S.rating||0; return `<div class="block"><h3>Какую оценку поставил строгий покупатель?</h3><div class="dots" id="rating" style="flex-wrap:wrap">${Array.from({length:10},(_,k)=>`<button class="${r===k+1?"on":""}" data-rate="${k+1}">${k+1}</button>`).join("")}</div><p class="pnote" id="rateV">${rateVerdict(r)}</p></div>`; }
-  if(b.funnel) return `<div class="block"><h3>Как это работает</h3><div class="funnel"><div>Ролик или пост</div><div>Ссылка в шапке</div><div>Подарок в боте</div><div>5 сообщений за 4 дня</div><div>Оплата в Tribute</div></div></div>`;
+  if(b.funnel) return `<div class="block"><h3>Как это работает</h3><div class="funnel"><div>Ролик или пост</div><div>Переход в бота</div><div>Подарок сразу</div><div>Оффер и оплата сразу</div><div>Выдача продукта после покупки</div></div>
+    <ul class="funnel-followup" aria-label="Напоминания после выдачи подарка"><li><b>День 1</b> · полезный совет</li><li><b>День 2</b> · ответ на сомнение</li><li><b>День 3</b> · последнее напоминание</li></ul>
+    <p class="pnote">Напоминания получают только те, кто ещё не купил.</p></div>`;
   if(b.sales) return `<div class="block missionsales"><h3><span class="coin"></span> Касса</h3><p class="smallnote">${esc(G("Каждую реальную оплату записывай в кассу. Первая продажа — первые монеты у персонажа, дальше офис, машина и дом."))}</p><div><button class="btn small" data-opencash>Открыть кассу · ${rub(cash())}</button></div></div>`;
   if(b.tracker) return `<div class="block"><h3>Трекер вариантов</h3><div class="trk" id="trk">${trackerHTML()}</div></div>`;
   return "";
+}
+/* Accepts youtu.be/ID, youtube.com/watch?v=ID, /shorts/ID, /embed/ID, /live/ID or a bare 11-char ID. */
+function ytId(u){
+  if(!u) return "";
+  const m=String(u).trim().match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || String(u).trim().match(/^([\w-]{11})$/);
+  return m ? m[1] : "";
 }
 function wsVerdict(n){ if(!n) return "Больше 1000 запросов в месяц — тема живая."; return n>=1000?"✓ Тема живая, спрос есть.": n>=300?"Спрос небольшой. Попробуй сформулировать шире или другими словами.":"Мало запросов. Проверь другие формулировки или бери следующую идею."; }
 function rateVerdict(r){ if(!r) return "Цель: 8 из 10 или выше."; return r>=8?"✓ Отлично, продукт готов к упаковке.":"Внеси правки из списка и прогони промпт ещё раз. Обычно хватает 2–3 кругов."; }
@@ -1239,10 +1588,140 @@ function trackerHTML(){
   return S.track.map((r,i)=>`<div class="trow${i===best?" best":""}"><div class="hk"><input type="text" placeholder="Вариант ${i+1}: хук или идея" data-tr="${i}" data-k="hook" value="${esc(r.hook||"")}"><select data-tr="${i}" data-k="ch"><option value="">Канал</option>${chs.map(c=>`<option${r.ch===c?" selected":""}>${c}</option>`).join("")}</select></div>${[["views","Показы"],["clicks","Переходы"],["leads","Заявки"]].map(([k,l])=>`<div><label>${l}</label><input type="number" inputmode="numeric" min="0" data-tr="${i}" data-k="${k}" value="${r[k]||""}"></div>`).join("")}<div class="cv">${r.views>0?`CTR ${(r.clicks/r.views*100||0).toFixed(1)}% · `:""}${r.clicks>0?`переходы → заявки ${conv(r).toFixed(0)}%`:"Внеси цифры через 2–3 дня"}${i===best?" · <b style=\"color:var(--accent)\">лучший</b>":""}</div></div>`).join("");
 }
 
+
+function updateFinalCalculator(){
+  const price=$("#calcPrice"), goal=$("#calcGoal"), tax=$("#calcTax"), withholding=$("#calcWithholding");
+  const sales=$("#calcSales"), detail=$("#calcDetail");
+  const inputError=[price,goal,tax,withholding].some(field=>!field.validity.valid);
+  const remaining=10000-Math.round(tax.valueAsNumber*100)-Math.round(withholding.valueAsNumber*100);
+  if(inputError||remaining<=0){
+    sales.textContent="—";
+    detail.textContent=inputError
+      ?"Укажи цену и цель больше нуля. Налог и удержания можно оставить равными 0%."
+      :"Сумма налога и других удержаний должна быть меньше 100%.";
+    return;
+  }
+  const priceKopecks=Math.round(price.valueAsNumber*100);
+  const goalKopecks=Math.round(goal.valueAsNumber*100);
+  const netPerSale=priceKopecks*remaining;
+  const count=Math.ceil(goalKopecks*10000/netPerSale);
+  const format=new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",minimumFractionDigits:0,maximumFractionDigits:2});
+  sales.textContent=count.toLocaleString("ru-RU");
+  detail.textContent=`С продажи после удержаний: ${format.format(netPerSale/1000000)}. При ${count.toLocaleString("ru-RU")} продажах выручка составит ${format.format(count*priceKopecks/100)}, после удержаний останется около ${format.format(count*netPerSale/1000000)}.`;
+}
+
+function renderFinale(i){
+  if(firstOpen()<i) return go(firstOpen());
+  if(!S.done[i]){ S.done[i]=true; save(); }
+  if(T.running){ clearInterval(T.id); T.running=false; }
+  const rank=level();
+  const sex=S.p.sex||"m";
+  const price=Number(String(S.v.price||"").replace(/[\s₽]/g,""));
+  $("#mDay").textContent=DAYS[3].title;
+  $("#mCount").textContent=`${M.length} из ${M.length} миссий`;
+  const card=$("#card");
+  card.className="final-page";
+  card.innerHTML=`
+    <section class="final-hero">
+      <div>
+        <span class="final-label">Практикум пройден</span>
+        <h2>${esc(S.p.name?S.p.name+", твой продукт запущен":"Твой продукт запущен")}</h2>
+        <p>Ты собрал продукт, настроил путь от подарка до покупки и опубликовал первый материал. Теперь можно развивать трафик и продажи.</p>
+        <div class="final-stats"><span>${M.length} миссий пройдено</span><span>${xp().toLocaleString("ru-RU")} XP</span></div>
+      </div>
+      <figure class="final-avatar">
+        <div class="final-sprites" aria-hidden="true">${charSVG(sex,1)}<span>→</span>${charSVG(sex,rank)}</div>
+        <figcaption>Уровень ${rank} · ${esc(lvlName(rank))}</figcaption>
+      </figure>
+    </section>
+    <section class="final-road">
+      <h2>Как масштабировать продукт до 100 тыс. ₽ и выше</h2>
+      <section class="final-calculator" id="finalCalculator" aria-labelledby="finalCalcTitle">
+        <h3 id="finalCalcTitle">Сколько продаж тебе нужно</h3>
+        <p>Поставь цель на месяц и укажи, что удерживается с каждой продажи.</p>
+        <div class="final-calc-inputs">
+          <label>Цена продукта, ₽<input id="calcPrice" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="${price>0?price:""}" required></label>
+          <label>Цель после удержаний, ₽<input id="calcGoal" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="100000" required></label>
+          <label>Налог, %<input id="calcTax" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="0" required></label>
+          <label>Комиссии и другие удержания, %<input id="calcWithholding" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="0" required></label>
+        </div>
+        <p class="final-calc-hint">Оба процента считаются от полной цены продажи. Ставки введи сам. Фиксированные расходы в расчёт не входят.</p>
+        <div class="final-calc-result" role="status" aria-atomic="true">
+          <div><span>Продаж нужно</span><strong id="calcSales">—</strong></div>
+          <p id="calcDetail"></p>
+        </div>
+      </section>
+      <div class="growth-stages">
+        <details class="growth-stage">
+          <summary><span class="growth-index">01</span><b>Повтори удачный формат</b></summary>
+          <div class="growth-copy"><p>Найди контент, который уже привлекает внимание аудитории, и сделай на его основе несколько вариаций.</p><p class="growth-note"><b>Практическая фишка.</b> Из одной удачной темы сделай пять материалов с разными заголовками, визуалами и заходами. Сравни просмотры и переходы в воронку.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">02</span><b>Найди, где теряются покупатели</b></summary>
+          <div class="growth-copy"><p>Отслеживай весь путь клиента: просмотр контента → переход → получение подарка → знакомство с продуктом → покупка.</p><p>Если мало переходов, проверь заголовок, призыв и ссылку. Если подарок забирают, но покупок мало, пересмотри предложение, покажи продукт изнутри и ответь на частые возражения.</p><p class="growth-note"><b>Инструменты.</b> Яндекс Метрика, UTM-метки, статистика чат-бота и платёжной системы.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">03</span><b>Увеличивай объём постепенно</b></summary>
+          <div class="growth-copy"><p>Сначала добейся регулярных переходов и продаж из одного канала, затем подключай следующий.</p><p class="growth-note"><b>Практическая фишка.</b> Если формат уже приводит покупателей, увеличивай количество качественного контента в этом формате.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">04</span><b>Создай контент-конвейер</b></summary>
+          <div class="growth-copy"><p>Из одного полезного материала можно сделать:</p><ul><li>5 изображений для Pinterest</li><li>3 коротких вертикальных видео</li><li>5 публикаций для Threads</li><li>1 SEO-статью</li><li>2 поста для Telegram</li></ul><p>Начни с форматов для работающего канала. Остальную подборку используй, когда будешь готов тестировать другие площадки.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">05</span><b>Автоматизируй повторяющиеся действия</b></summary>
+          <div class="growth-copy"><p>Выпиши всё, что делаешь вручную: создание контента, публикации, выдачу подарка, ответы на вопросы, приём оплаты и предоставление доступа.</p><p>Автоматизируй по одному процессу. Начни с самого частого, например с выдачи подарка, и проверь, что он работает, когда тебя нет за компьютером.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">06</span><b>Возвращай тех, кто не купил сразу</b></summary>
+          <div class="growth-copy"><p>Продли цепочку в боте на 5–7 дней после выдачи подарка. Добавь полезный материал, демонстрацию продукта, реальные результаты покупателей, ответы на вопросы и повторное предложение.</p><p class="growth-note"><b>Практическая фишка.</b> Пусть каждое сообщение само по себе помогает решить задачу. Останови напоминания для тех, кто уже купил.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">07</span><b>Увеличивай средний чек</b></summary>
+          <div class="growth-copy"><p>Подготовь дополнительное предложение для тех, кто уже получил пользу от основного продукта: расширенную инструкцию, шаблоны, набор инструментов или персональную консультацию.</p><p class="growth-note"><b>Практическая фишка.</b> Предлагай следующий продукт, когда покупатель получил первый результат и у него появилась новая задача.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">08</span><b>Создавай накопительный трафик</b></summary>
+          <div class="growth-copy"><p>Добавляй материалы, которые люди могут находить спустя время, например SEO-статьи и пины по конкретным вопросам аудитории.</p><p class="growth-note"><b>Практическая фишка.</b> Собери 30–50 поисковых запросов и постепенно выпускай материалы, которые отвечают на них. Так из отдельных публикаций получится библиотека по теме.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">09</span><b>Улучшай продукт на основе покупателей</b></summary>
+          <div class="growth-copy"><p>Прежде чем делать новый продукт, задай покупателям три вопроса:</p><ul><li>Почему ты решил приобрести продукт?</li><li>Что оказалось самым полезным?</li><li>Какой следующий результат ты хочешь получить?</li></ul><p class="growth-note"><b>Практическая фишка.</b> Используй реальные формулировки покупателей в заголовках и описаниях. По ответам реши, что улучшить и какой материал сделать следующим.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">10</span><b>Управляй бизнесом через цифры</b></summary>
+          <div class="growth-copy"><p>Раз в неделю фиксируй количество публикаций, просмотры, переходы в воронку, полученные контакты, покупки, выручку, расходы и конверсию в продажу.</p><p>Выбери один показатель, который сейчас ограничивает рост, и работай над ним следующую неделю.</p><p class="growth-note"><b>Главный принцип масштабирования.</b> Делай больше того, что приносит результат.</p></div>
+        </details>
+      </div>
+    </section>
+    <section class="final-offer">
+      <h2>Хочешь масштабировать продукт и выйти на <em>выручку от 200–300 тыс. ₽ в месяц?</em></h2>
+      <p>Присоединяйся к закрытому сообществу <b>PINOK</b>, где уже более 100 участников продвигают и развивают свои цифровые продукты.</p>
+      <h3>Внутри мы разбираем</h3>
+      <ul class="final-offer-topics">
+        <li><b>Каналы трафика</b><span>Как привлекать клиентов без постоянных затрат на рекламу.</span></li>
+        <li><b>Рабочие связки и воронки</b><span>Как превращать просмотры и подписчиков в покупателей.</span></li>
+        <li><b>Цифровые продукты</b><span>Востребованные форматы, идеи и модели монетизации.</span></li>
+        <li><b>Контент и нейросети</b><span>Как создавать больше контента за меньшее время.</span></li>
+        <li><b>Автоматизация</b><span>Как масштабировать продажи, сокращая объём ручной работы.</span></li>
+      </ul>
+      <p class="final-offer-note">Ты уже сделал первый шаг. Теперь пора выстроить систему, которая позволит развивать твой цифровой бизнес.</p>
+      <div class="final-join-row"><a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в PINOK</a></div>
+    </section>`;
+  const calculator=$("#finalCalculator");
+  calculator.addEventListener("input", updateFinalCalculator);
+  updateFinalCalculator();
+  renderTrack();
+  window.scrollTo(0,0);
+}
+
 function renderMission(dir){
   const i=S.cur, m=M[i];
+  $("#screen-mission").classList.toggle("finale",!!m.finale);
+  $("#actions").classList.toggle("hidden",!!m.finale);
+  if(m.finale) return renderFinale(i);
   if(T.idx!==i) timerReset(i);
-  $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:"Неделя 1 · Результаты";
+  $("#mDay").textContent = m.day<4?`День ${m.day} · ${DAYS[m.day-1].title}`:DAYS[3].title;
   $("#mCount").innerHTML = `Миссия ${i+1} из ${M.length}${S.done[i]?"":`<span class="xpchip">+100 XP</span>`}`;
   const C=(2*Math.PI*32).toFixed(1);
   const card=$("#card");
@@ -1250,7 +1729,8 @@ function renderMission(dir){
   card.innerHTML = `<h2>${esc(G(m.title))}</h2><p class="why">${G(m.why)}</p>
     <div class="timer" id="timer"><div class="ring"><svg viewBox="0 0 76 76"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fgc" cx="38" cy="38" r="32" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span class="t">${fmt(T.left)}</span></div>
     <div class="tctl"><span class="tlabel"></span><div class="tbtns"><button class="btn small" id="tGo">Старт</button><button class="btn small ghost" id="tAdd">+5 мин</button></div></div></div>
-    ${m.blocks.map(blockHTML).join("")}
+    <p class="mission-plan"><b>План по времени</b> · ${esc(m.plan)}</p>
+    ${m.blocks.map((b,bi)=>{ const h=blockHTML(b,bi); return h?`<div class="bw" data-bi="${bi}">${h}</div>`:""; }).join("")}
     <p class="result"><b>Результат миссии:</b> ${esc(G(m.result))}</p>`;
   void card.offsetWidth;
   drawTimer(); updateDoneBtn(); renderTrack();
@@ -1261,13 +1741,52 @@ function updatePrompts(){
   document.querySelectorAll(".prompt[data-p]").forEach(el=>{ el.querySelector("pre").innerHTML=renderPrompt(el.dataset.p).html; });
   const op=$("#offerPrev"); if(op) op.innerHTML=offerPrevHTML();
 }
+/* ================= MISSION REQUIREMENTS =================
+   A mission is handed in only when its visible tasks are done: every checklist item ticked, every field
+   filled (links checked by VALID), choices made. Prompts, tips, videos and links need nothing. */
+const VALID = {
+  links: v => /(https?:\/\/|www\.|t\.me\/)\S+/i.test(v),
+  tribute: v => /tribute/i.test(v) && /(https?:\/\/|t\.me\/)\S+/i.test(v),
+  tg: v => /(t\.me|telegram\.me)\/\S+/i.test(v)
+};
+function missing(i){
+  const m=M[i], out=[];
+  m.blocks.forEach((b,bi)=>{
+    if(b.showIf && !b.showIf(S)) return;
+    if(b.field && !b.opt){ const v=String(S.v[b.field]||"").trim();
+      if(!v) out.push({bi, t:`Заполни поле «${G(b.label)}»`});
+      else if(b.valid && !VALID[b.valid](v)) out.push({bi, t:b.validMsg||`Проверь ссылку в поле «${b.label}»`}); }
+    if(b.chips && !b.opt){ const v=S.v[b.chips]; if(!v || (Array.isArray(v)&&!v.length)) out.push({bi, t:`Сделай выбор: ${G(b.label).replace(/[?:]\s*$/,"")}`}); }
+    if(b.checks){ const st=S.checks[i]||[], n=b.checks.filter((_,ci)=>st[ci]).length; if(n<b.checks.length) out.push({bi, t:G(`Отметь все пункты чек-листа (сделано ${n} из ${b.checks.length})`)}); }
+    if(b.types && !(S.v.types||[]).length) out.push({bi, t:"Выбери хотя бы один формат продукта"});
+    if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length || ids.some(k=>!(+S.ws[k]>0))) out.push({bi, t:"Впиши число запросов из Wordstat для каждой идеи"}); }
+    if(b.pick && !["f1","f2","f3"].some(k=>S.v[k])) out.push({bi, t:"Сначала запиши идеи-финалисты в миссии 2"});
+    if(b.score && !S.v.idea) out.push({bi, t:"Оцени идеи и нажми «Выбрать эту идею»"});
+    if(b.offer && ["audience","result","term","fear"].some(k=>!String(S.v[k]||"").trim())) out.push({bi, t:"Заполни все 4 поля формулы оффера"});
+    if(b.rating && (S.rating||0)<8) out.push({bi, t:"Доведи оценку строгого покупателя до 8 из 10"});
+    if(b.tracker && !S.track.some(r=>r && r.hook && (r.views>0 || r.clicks>0))) out.push({bi, t:"Внеси в трекер хотя бы один вариант с цифрами"});
+  });
+  return out;
+}
+function firstOpen(){ const k=M.findIndex((_,i)=>!S.done[i]); return k<0?M.length-1:k; }
 function updateDoneBtn(){
-  const i=S.cur, m=M[i], b=$("#btnDone");
-  const total=m.blocks.filter(x=>x.checks).reduce((s,x)=>s+x.checks.length,0);
-  const got=(S.checks[i]||[]).filter(Boolean).length;
+  const i=S.cur, b=$("#btnDone");
   b.classList.toggle("isdone",!!S.done[i]);
-  if(S.done[i]) b.innerHTML = i<M.length-1?"Сделано · дальше →":"Сделано · итоги";
-  else b.innerHTML = `Готово →${total?` <span class="cnt">${got}/${total}</span>`:""}`;
+  if(S.done[i]){ b.classList.remove("locked","ready"); b.innerHTML = i<M.length-1?"Сделано · дальше →":"Сделано · итоги"; return; }
+  const n=missing(i).length;
+  b.classList.toggle("locked", n>0); b.classList.toggle("ready", n===0);
+  b.innerHTML = n ? `Сдать миссию <span class="cnt">· осталось ${n}</span>` : "Сдать миссию →";
+  document.querySelectorAll(".bw.miss").forEach(el=>{ if(!missing(i).some(x=>String(x.bi)===el.dataset.bi)) el.classList.remove("miss"); });
+}
+function showMissing(list){
+  document.querySelectorAll(".bw.miss").forEach(el=>el.classList.remove("miss"));
+  list.forEach(x=>{ const el=document.querySelector(`.bw[data-bi="${x.bi}"]`); if(el){ el.classList.add("miss"); } });
+  chime(220,.25,.05); try{navigator.vibrate&&navigator.vibrate(120);}catch(e){}
+  const ov=sheet(`<div class="sh"><h2>Миссия ещё не сдана</h2><button class="iconbtn" data-close>Закрыть</button></div>
+    <p class="why" style="margin-bottom:12px">${esc(G("Это практикум: чтобы перейти дальше, выполни задание и покажи результат. Осталось:"))}</p>
+    <ul class="todo">${list.map(x=>`<li>${esc(x.t)}</li>`).join("")}</ul>
+    <button class="btn block" id="missOk" style="margin-top:14px">Понятно, доделаю</button>`);
+  ov.querySelector("#missOk").onclick=()=>{ ov.remove(); const el=document.querySelector(".bw.miss"); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); };
 }
 
 /* ================= NAV ================= */
@@ -1277,47 +1796,50 @@ function show(screen){
   $("#screen-mission").classList.toggle("hidden",screen!=="mission");
   $("#top").classList.toggle("hidden",screen!=="mission");
   $("#actions").classList.toggle("hidden",screen!=="mission");
-  if(screen==="start") renderRoad();
+  if(screen==="start") renderLanding();
 }
 function go(i,dir=1){ S.cur=Math.max(0,Math.min(M.length-1,i)); save(); renderMission(dir); }
 function complete(){
   const i=S.cur, was=!!S.done[i], d=M[i].day;
+  if(!was){ const miss=missing(i); if(miss.length) return showMissing(miss); }
   S.done[i]=true; save(); renderTrack();
   if(!was){ chime(784,.25,.06); setTimeout(()=>chime(1046,.4,.06),120); confetti(45,.85); toast("+100 XP"); }
   if(!was && dayDone(d)) return celebrate(d);
-  if(i<M.length-1) go(i+1,1); else celebrate(4,true);
+  go(i+1,1);
 }
-function celebrate(d,final){
+function celebrate(d){
   const v=S.v, have=[];
   if(d===1){ if(v.idea) have.push(`Идея: ${v.idea}`); if(v.pains) have.push("Боли аудитории её словами"); have.push("Заявка на приём оплаты в Tribute"); }
   if(d===2){ if(v.name) have.push(`Продукт «${v.name}»${v.price?` за ${v.price}`:""}`); if(composedOffer()) have.push("Оффер одним предложением"); if(v.lead) have.push(`Подарок: ${v.lead}`); have.push("Бот с цепочкой и ссылкой на оплату"); }
-  if(d===3){ have.push("10 гипотез и 5 вариантов контента"); have.push("Анонс для тёплой аудитории"); have.push("Ответы на сомнения"); }
-  if(d===4){ have.push("Цифры по каждому варианту"); have.push("Рабочая связка, которую масштабируешь"); if(S.p.goal) have.push(`Твоя цель: ${S.p.goal}`); }
+  if(d===3){ have.push("10 гипотез, одна публикация и четыре черновика"); have.push("Проверенный путь от публикации до бота"); have.push("Ответы на сомнения"); }
   const nm = S.p.name ? S.p.name + ", " : "";
-  const head = d<4 ? `день ${d} закрыт` : "практикум пройден";
+  const head = `день ${d} закрыт`;
   const title = nm ? nm + head : head[0].toUpperCase() + head.slice(1);
   confetti(160,.6); chime(523,.3); setTimeout(()=>chime(659,.3),140); setTimeout(()=>chime(784,.6),280);
   const ov=document.createElement("div"); ov.className="celebrate";
-  const next = d<4 ? (d<3?`Начать день ${d+1}`:"Перейти к неделе 1") : "Открыть персонажа";
+  const next = d<3?`Начать день ${d+1}`:"Открыть финал";
   const sx=S.p.sex||"m";
-  ov.innerHTML=`<div class="cel"><span class="pxl big">Level up!</span><div class="lvlup"><div class="from">${charSVG(sx,d)}</div><span class="arrow">›</span><div class="to">${charSVG(sx,d+1)}</div></div><h2>${esc(title)}</h2><p style="color:var(--accent);font-weight:700;margin-bottom:4px">Новый уровень: ${esc(lvlName(d+1))}</p><p>${d<4?DAYS[d-1].got:G("Ты прошёл путь от нуля до своего продукта и первых цифр.")}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: свежая голова, и тест-пост соберёт ответы.</p>`:""}</div>`;
+  ov.innerHTML=`<div class="cel"><span class="pxl big">Level up!</span><div class="lvlup"><div class="from">${charSVG(sx,d)}</div><span class="arrow">›</span><div class="to">${charSVG(sx,d+1)}</div></div><h2>${esc(title)}</h2><p style="color:var(--accent);font-weight:700;margin-bottom:4px">Новый уровень: ${esc(lvlName(d+1))}</p><p>${DAYS[d-1].got}</p><ul>${have.map(h=>`<li>${esc(h)}</li>`).join("")}</ul><button class="btn block" id="celGo">${next}</button>${d<3?`<p style="font-size:13px;margin:10px 0 0">Лучше продолжить завтра: ты сможешь вернуться к продукту со свежей головой.</p>`:""}</div>`;
   document.body.appendChild(ov);
-  ov.querySelector("#celGo").onclick=()=>{ ov.remove(); if(d<4){ const ni=M.findIndex(m=>m.day===d+1); go(ni,1); } else openHero(); };
+  ov.querySelector("#celGo").onclick=()=>{ ov.remove(); go(M.findIndex(m=>m.day===d+1),1); };
 }
 
 /* ================= SHEETS ================= */
 function sheet(html){ const ov=document.createElement("div"); ov.className="overlay"; ov.innerHTML=`<div class="sheet">${html}</div>`; ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-close]")) ov.remove(); }); document.body.appendChild(ov); return ov; }
 function openMap(){
-  const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:"Неделя 1 · Результаты"}</h3>${M.map((m,i)=>m.day!==d.n?"":`<button class="mapitem${S.done[i]?" done":""}${i===S.cur?" cur":""}" data-go="${i}"><span class="n">${S.done[i]?"✓":i+1}</span><span>${esc(m.title)}</span><span class="m">${m.min} мин</span></button>`).join("")}</div>`).join("");
-  const ov=sheet(html); ov.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ ov.remove(); go(+b.dataset.go, +b.dataset.go<S.cur?-1:1); } });
+  const html=`<div class="sh"><h2>Карта практикума</h2><button class="iconbtn" data-close>Закрыть</button></div>`+DAYS.map(d=>`<div class="mapday"><h3>${d.n<4?"День "+d.n+" · "+d.title:DAYS[3].title}</h3>${M.map((m,i)=>{ if(m.day!==d.n) return ""; const lock=!S.done[i] && i>firstOpen();
+    return lock ? `<div class="mapitem locked"><span class="n">🔒</span><span>${esc(m.title)}</span><span class="m">${m.finale?"Финал":`${m.min} мин`}</span></div>`
+                : `<button class="mapitem${S.done[i]?" done":""}${i===S.cur?" cur":""}" data-go="${i}"><span class="n">${S.done[i]?"✓":i+1}</span><span>${esc(m.title)}</span><span class="m">${m.finale?"Финал":`${m.min} мин`}</span></button>`; }).join("")}</div>`).join("")
+    +`<p class="smallnote" style="text-align:center">Следующие миссии открываются, когда сдашь текущую.</p>`;
+  const ov=sheet(html); ov.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ ov.remove(); if(!(S.p.name&&S.p.sex&&S.p.goal)) return openProfile(true); S.started=true; show("mission"); go(+b.dataset.go, +b.dataset.go<S.cur?-1:1); } });
 }
-function passportItems(){ return [["Имя",S.p.name],["Возраст",S.p.age],["Цель",S.p.goal],["Идея",S.v.idea],["Оффер",composedOffer()],["Название",S.v.name],["Цена",S.v.price],["Формат",S.v.format],["Боли аудитории",S.v.pains],["Мой опыт",S.v.experience],["Лид-магнит",S.v.lead],["Ссылка на оплату",S.v.payLink],["Каналы трафика",val("channels")]]; }
+function passportItems(){ return [["Имя",S.p.name],["Возраст",S.p.age],["Цель",S.p.goal],["Идея",S.v.idea],["Оффер",composedOffer()],["Название",S.v.name],["Цена",S.v.price],["Формат",S.v.format],["Боли аудитории",S.v.pains],["Мой опыт",S.v.experience],["Лид-магнит",S.v.lead],["Ссылка на оплату",S.v.payLink],["Бот",S.v.botLink],["Каналы трафика",val("channels")]]; }
 function openPassport(){
   const items=passportItems();
   const ov=sheet(`<div class="sh"><h2>Мой продукт</h2><button class="iconbtn" data-close>Закрыть</button></div><p class="why" style="margin-bottom:14px">Всё, что ты записал в миссиях, собрано здесь. Готовый бриф продукта.</p><dl class="passport">${items.map(([k,v])=>`<div><dt>${k}</dt><dd class="${v?"":"empty"}">${v?esc(v):"ещё не заполнено"}</dd></div>`).join("")}</dl><button class="btn block" id="passCopy">Скопировать всё</button><p style="text-align:center;margin:14px 0 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="iconbtn" id="passEdit">Изменить профиль</button><button class="iconbtn" id="passReset">Сбросить прогресс</button></p>`);
   ov.querySelector("#passEdit").onclick=()=>{ ov.remove(); openProfile(); };
   ov.querySelector("#passCopy").onclick=e=>copyText(items.filter(x=>x[1]).map(([k,v])=>`${k}: ${v}`).join("\n"),e.target);
-  ov.querySelector("#passReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+  ov.querySelector("#passReset").onclick=resetProgress;
 }
 
 /* ================= COPY ================= */
@@ -1342,25 +1864,46 @@ document.addEventListener("click",e=>{
   const ck=t.closest(".check"); if(ck){ const i=S.cur, ci=+ck.dataset.ck; S.checks[i]=S.checks[i]||[]; S.checks[i][ci]=!S.checks[i][ci]; ck.classList.toggle("on",S.checks[i][ci]); ck.setAttribute("aria-checked",S.checks[i][ci]); if(S.checks[i][ci]) chime(880,.12,.04); save(); updateDoneBtn(); renderHUD(); return; }
   const cp=t.closest("[data-copy]"); if(cp){ copyText(renderPrompt(cp.dataset.copy).plain,cp); if(!S.copied[cp.dataset.copy]){ S.copied[cp.dataset.copy]=1; save(); renderHUD(); } return; }
   if(t.closest("[data-opencash]")) return openCash();
+  const pl=t.closest("[data-play]"); if(pl){ const id=pl.dataset.play; const fr=pl.closest(".frame");
+    if(T.running) timerToggle(); /* pause the focus timer while watching */
+    fr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Видеоурок" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; return; }
   const mo=t.closest("[data-more]"); if(mo){ const p=mo.closest(".prompt"); p.classList.toggle("open"); mo.textContent=p.classList.contains("open")?"Свернуть":"Развернуть целиком"; return; }
   const ch=t.closest("[data-chip]"); if(ch){ const k=ch.dataset.chip, o=ch.dataset.o;
     if(ch.dataset.multi){ const a=S.v[k]||[]; S.v[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; ch.classList.toggle("on"); }
-    else { S.v[k]=o; ch.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===ch)); if(k==="path"){ save(); renderMission(0); return; } }
+    else { S.v[k]=o; ch.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===ch)); if(k==="primaryChannel"){ const formats=TRAFFIC_CHANNELS.find(channel=>channel.name===o).formats; if(!formats.includes(S.v.trafficFormat)) delete S.v.trafficFormat; }
+      if(k==="path"||k==="primaryChannel"||k==="trafficFormat"){ save(); renderMission(0); return; } }
     save(); updatePrompts(); return; }
-  const ty=t.closest("[data-type]"); if(ty){ const a=S.v.types||[], n=ty.dataset.type; S.v.types=a.includes(n)?a.filter(x=>x!==n):[...a,n]; ty.classList.toggle("on"); $("#typesCount").textContent=S.v.types.length; save(); return; }
+  const ty=t.closest("[data-type]"); if(ty){
+    const a=S.v.types||[], n=ty.dataset.type, selected=!a.includes(n);
+    S.v.types=selected?[...a,n]:a.filter(x=>x!==n);
+    ty.classList.toggle("on",selected);
+    ty.closest(".format-card").classList.toggle("on",selected);
+    ty.setAttribute("aria-pressed",String(selected));
+    ty.textContent=selected?"Убрать из выбора":"Выбрать формат";
+    $("#typesCount").textContent=S.v.types.length;
+    save(); return;
+  }
   const sc=t.closest("[data-sc]"); if(sc){ const k=sc.dataset.sc; S.scores[k]=S.scores[k]||[]; S.scores[k][+sc.dataset.c]=+sc.dataset.n; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); return; }
   const w=t.closest("[data-win]"); if(w){ S.v.idea=S.v[w.dataset.win]; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); confetti(40,.6); toast("Идея выбрана"); return; }
   const rt=t.closest("[data-rate]"); if(rt){ S.rating=+rt.dataset.rate; save(); document.querySelectorAll("#rating button").forEach(b=>b.classList.toggle("on",b===rt)); $("#rateV").textContent=rateVerdict(S.rating); if(S.rating>=8) confetti(40,.6); return; }
   if(t.closest("#tGo")) return timerToggle();
   if(t.closest("#tAdd")) return timerAdd();
 });
+/* Keep «Сдать миссию · осталось N» live as the person types, ticks and picks. */
+const refreshDone=()=>{ if(!$("#screen-mission").classList.contains("hidden")) setTimeout(updateDoneBtn,0); };
+document.addEventListener("input",refreshDone);
+document.addEventListener("change",refreshDone);
+document.addEventListener("click",e=>{ if(e.target.closest("#card")) refreshDone(); });
 document.addEventListener("keydown",e=>{ if((e.key===" "||e.key==="Enter")&&e.target.classList.contains("check")){ e.preventDefault(); e.target.click(); } });
 
 /* ================= PROFILE ================= */
-const GOALS = ["Первые продажи за неделю","Доп. доход 30 000 ₽ в месяц","Перейти из найма в онлайн","Запустить продукт по своему хобби"];
+const GOALS = ["Хочу начать зарабатывать онлайн","Дополнительный доход 50–100 тыс. ₽ в месяц","Хочу уволиться из найма и уйти в онлайн","Запустить продукт по своему хобби"];
 let editingProfile = false;
-function openProfile(){
+let profileFromDashboard=false;
+function openProfile(fromDashboard=false){
+  profileFromDashboard=fromDashboard;
   editingProfile = S.started;
+  $("#profileBack").classList.toggle("hidden",!fromDashboard);
   $("#pName").value = S.p.name||""; $("#pAge").value = S.p.age||""; $("#pGoal").value = S.p.goal||"";
   document.querySelectorAll(".sexcard").forEach(c=>c.classList.toggle("on",c.dataset.sex===S.p.sex));
   document.querySelectorAll("[data-spr]").forEach(s=>s.innerHTML=charSVG(s.dataset.spr,1));
@@ -1378,10 +1921,17 @@ $("#screen-profile").addEventListener("click",e=>{
   const sc=e.target.closest(".sexcard"); if(sc){ S.p.sex=sc.dataset.sex; document.querySelectorAll(".sexcard").forEach(c=>c.classList.toggle("on",c===sc)); applyTheme(); save(); checkProfile(); chime(sc.dataset.sex==="f"?784:523,.25,.05); return; }
   const gc=e.target.closest("[data-goal]"); if(gc){ $("#pGoal").value=gc.dataset.goal; S.p.goal=gc.dataset.goal; save(); checkProfile(); }
 });
-$("#btnGo").onclick=()=>{ if($("#btnGo").disabled) return; const first=!S.started; S.started=true; save(); show("mission"); renderMission(1); if(first){ confetti(70,.5); toast(`${S.p.name}, поехали!`); } };
+$("#btnGo").onclick=()=>{ if($("#btnGo").disabled) return; const first=!S.started; if(profileFromDashboard&&!first){ save(); show("start"); return; } S.started=true; if(first) S.cur=firstOpen(); save(); show("mission"); renderMission(1); if(first){ confetti(70,.5); toast(`${S.p.name}, поехали!`); } };
 
-$("#btnStart").onclick=()=>{ if(!(S.p.name&&S.p.sex&&S.p.goal)) return openProfile(); S.started=true; save(); show("mission"); renderMission(1); };
-$("#btnReset").onclick=()=>{ if(confirm("Удалить весь прогресс и ответы?")){ try{localStorage.removeItem(KEY);}catch(e){} location.reload(); } };
+$("#btnStart").onclick=()=>{
+  if(!(S.p.name&&S.p.sex&&S.p.goal)) return openProfile(true);
+  S.started=true; show("mission"); go(firstOpen());
+};
+$("#dashProfile").onclick=()=>openProfile(true);
+$("#profileBack").onclick=()=>{ show("start"); window.scrollTo(0,0); };
+$("#dashMap").onclick=openMap;
+$("#btnHome").onclick=()=>{ if(T.running) timerToggle(); show("start"); window.scrollTo(0,0); };
+$("#btnReset").onclick=resetProgress;
 $("#btnPrev").onclick=()=>{ if(S.cur>0) go(S.cur-1,-1); };
 $("#btnDone").onclick=complete;
 $("#btnMap").onclick=openMap;
@@ -1389,12 +1939,7 @@ $("#btnHero").onclick=openHero;
 $("#btnCash").onclick=openCash;
 
 /* ================= INIT ================= */
-renderRoad();
-if(S.started && Object.keys(S.done).length){
-  $("#btnStart").textContent=`Продолжить: миссия ${S.cur+1} из ${M.length}`;
-  $("#btnReset").classList.remove("hidden");
-}
-if(S.p.name){ const g=$("#greet"); g.textContent=`С возвращением, ${S.p.name}! Твоя цель: ${S.p.goal||"не указана"}`; g.classList.remove("hidden"); }
+if(legacyProgress) save();
 show("start");
 </script>
 </body>
