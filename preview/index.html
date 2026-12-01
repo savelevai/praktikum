@@ -381,11 +381,11 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 .dash-card{min-width:0;padding:clamp(17px,3vw,34px);border:1px solid var(--dash-line);border-radius:16px;background:#fff}
 .dash-kicker{display:block;margin-bottom:9px;color:var(--dash-green);font-size:13px;font-weight:700}
 .dash-card h1{max-width:18ch;font-size:clamp(28px,3.8vw,48px);line-height:1.1;letter-spacing:-.055em;overflow-wrap:break-word}
-.dash-card h1 em{display:block;margin-top:3px;color:var(--dash-green);font-style:normal}
+.dash-card h1 em{display:block;width:fit-content;margin-top:4px;padding:0 .14em .04em;border-radius:4px;color:#3E330A;background:#FFE066;font-style:normal}
 .dash-intro{max-width:54ch;margin:12px 0;color:var(--dash-muted);font-size:15px}
 .dash-facts{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 20px;padding:0;list-style:none}
 .dash-facts li{padding:4px 8px;border-radius:6px;background:#EEF3ED;color:#385D4D;font-size:12px;font-weight:600}
-.dash-cta{min-height:45px;padding:10px 16px;border:1px solid #13775B;border-radius:9px;color:#fff;background:#13775B;font-size:15px;font-weight:700}
+.dash-cta{min-height:50px;padding:11px 20px;border:1px solid #13775B;border-radius:9px;color:#fff;background:#13775B;font-size:15px;font-weight:700}
 .dash-cta:hover{background:#0D634B}
 #profileBack{margin-bottom:12px}
 .dash-action{display:grid;justify-items:start;gap:9px}
@@ -408,15 +408,34 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 .dash-section{margin:0 0 20px}
 .dash-section>.dash-row{margin-bottom:10px}
 .dash-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.dash-chapter{min-width:0;padding:13px;border:1px solid var(--dash-line);border-radius:11px;background:white}
+.dash-chapter{display:flex;flex-direction:column;min-width:0;padding:13px;border:1px solid var(--dash-line);border-radius:11px;background:white}
 .dash-chapter.current{border-color:#75AA94}
 .dash-chapter.finished{border-color:#C5A66B}
 .dash-chapter .dash-row{color:var(--dash-muted);font-size:12px}
+.dash-icon{display:block;flex:none;width:20px;height:20px;color:var(--dash-green)}
+.dash-chapter-label{display:flex;align-items:center;gap:7px}
+.dash-chapter-track{margin-top:auto;padding-top:10px}
+.dash-chapter progress{display:block;width:100%;height:4px;border:0;border-radius:99px;background:#E7EFE8;appearance:none;overflow:hidden}
+.dash-chapter progress::-webkit-progress-bar{background:#E7EFE8}
+.dash-chapter progress::-webkit-progress-value{background:var(--dash-green)}
+.dash-chapter progress::-moz-progress-bar{background:var(--dash-green)}
+.dash-chapter.finished progress::-webkit-progress-value{background:#C5A66B}
+.dash-chapter.finished progress::-moz-progress-bar{background:#C5A66B}
+.dash-bonus{display:flex;align-items:center;gap:10px;margin-top:10px;padding:12px 13px;border:1px solid var(--dash-line);border-radius:11px;background:#fff}
+.dash-bonus h3{font:700 14px/1.35 var(--f-body)}
+.dash-bonus p{margin:2px 0 0;color:var(--dash-muted);font-size:13px}
+.dash-bonus .dash-icon{color:#54665C}
+.dash-bonus .dash-muted{margin-left:auto;text-align:right}
+.dash-bonus .dash-muted:empty{display:none}
 .dash-chapter strong{display:block;margin-top:5px;font-size:14px}
 .dash-chapter p{margin:2px 0 0;color:var(--dash-muted);font-size:13px}
 .dash-outcomes{padding:16px 18px;border:1px solid var(--dash-line);border-radius:12px;background:#EEF3ED}
 .dash-outcomes h2{margin-bottom:8px}
-.dash-outcomes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;padding-left:17px;margin:0;color:#40584D;font-size:14px}
+.dash-outcomes ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px;padding:0;margin:0;list-style:none;color:#40584D;font-size:14px}
+.dash-outcomes li{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.dash-outcomes li strong{font-weight:600}
+.dash-outcomes li span,.dash-outcome-note{display:block;color:var(--dash-muted);font-size:13px}
+.dash-outcome-note{margin:12px 0 0}
 #btnHome{flex-shrink:0}
 @media(max-width:740px){
  .dash-nav{min-height:60px}
@@ -426,10 +445,13 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
  .dash-main{grid-template-columns:1fr;margin:14px 0;gap:10px}
  .dash-card h1{max-width:21ch}
  .dash-chapters{grid-template-columns:1fr;gap:6px}
+ .dash-outcomes ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dash-bonus{flex-wrap:wrap}
+ .dash-bonus .dash-muted{margin-left:30px;text-align:left}
  .dash-stage svg{width:92px;height:126px}
  .dash-stage{min-height:123px}
 }
-@media(max-width:370px){.dash-outcomes ul{grid-template-columns:1fr}.dash-tools{gap:4px}.dash-tools button,.dash-tools summary{padding-inline:7px}}
+@media(max-width:420px){.dash-outcomes ul{grid-template-columns:1fr}.dash-tools{gap:4px}.dash-tools button,.dash-tools summary{padding-inline:7px}}
 </style>
 </head>
 <body>
@@ -468,9 +490,9 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
         <section class="dash-card">
           <span class="dash-kicker">Твоё приключение</span>
           <h1>Запусти свой цифровой продукт <em>за 3 дня</em></h1>
-          <p class="dash-intro">И начни зарабатывать реальные деньги онлайн. Выполняй миссии в реальной жизни, развивай персонажа и создай собственный источник дохода.</p>
+          <p class="dash-intro">И начни зарабатывать реальные деньги онлайн. Выполняй миссии в реальной жизни, развивай своего персонажа и создай собственный источник дохода в интернете.</p>
           <ul class="dash-facts" aria-label="Объём практикума">
-            <li id="dashMissions">24 миссии</li><li title="Среднее время по таймерам первых трёх дней">≈ 2 часа в день по таймерам</li><li>3 главы</li>
+            <li id="dashMissions">24 миссии</li><li title="Среднее время по таймерам первых трёх дней">Около 2 часов в день</li><li>3 главы</li>
           </ul>
           <div class="dash-action">
             <button type="button" class="dash-cta" id="btnStart">Начать приключение</button>
@@ -492,14 +514,26 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
       </div>
 
       <section class="dash-section">
-        <div class="dash-row"><h2>Маршрут</h2><button class="dash-link" type="button" id="dashMap">Открыть карту</button></div>
+        <div class="dash-row"><h2>Твой маршрут</h2><button class="dash-link" type="button" id="dashMap">Открыть карту</button></div>
         <div class="dash-chapters" id="dashChapters"></div>
-        <p class="dash-muted" id="dashWeek"></p>
+        <div class="dash-bonus">
+          <svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg>
+          <div><h3>Бонусная миссия · Первая неделя</h3><p>Цифровой продукт, который продаётся 24/7, первые заявки и продажи.</p></div>
+          <span class="dash-muted" id="dashWeek"></span>
+        </div>
       </section>
 
       <section class="dash-section dash-outcomes">
         <h2>Что будет у тебя в итоге</h2>
-        <ul><li>Продукт, позиционирование и упаковка</li><li>Путь покупателя и настроенный приём оплат</li><li>Каналы привлечения и контент для запуска</li><li>Первые данные и план дальнейшего роста</li></ul>
+        <ul>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10"/></svg><div><strong>Готовый цифровой продукт</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8L3 4Z"/></svg><div><strong>Автоворонка продаж</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m5 8v-2a4 4 0 0 0-3-3.9"/></svg><div><strong>Система привлечения клиентов</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8m-8 3h8m-8 3h5"/></svg><div><strong>Автоматизация контента</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M7 12h.01M17 12h.01"/></svg><div><strong>Регулярные продажи</strong></div></li>
+          <li><svg class="dash-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16v-3m6 3V9m6 7V5"/></svg><div><strong>Стратегия масштабирования</strong><span>Пошаговый план роста до 1 000 000 ₽ выручки.</span></div></li>
+        </ul>
+        <p class="dash-outcome-note">Продажи и выручка зависят от выполнения задач, спроса и продвижения.</p>
       </section>
     </div>
   </section>
@@ -1103,16 +1137,23 @@ function renderLanding(){
   $("#dashProgress").value=completed;
   $("#dashDone").textContent=`Пройдено ${completed} из ${M.length} · ${pct()}%`;
   $("#dashRemaining").textContent=left?`Осталось ${left} из ${M.length}`:"Практикум завершён";
-  $("#dashChapters").innerHTML=DAYS.slice(0,3).map(day=>{
-    const missions=M.map((mission,i)=>mission.day===day.n?i:-1).filter(i=>i>=0);
+  const chapterSummary=[
+    ["Поиск идеи","Найди свою суперсилу и придумай цифровой продукт, за который готовы платить.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18h6m-5 4h4m-2-20a6 6 0 0 0-3.5 10.9c.7.5 1 1.1 1 2.1h5c0-1 .3-1.6 1-2.1A6 6 0 0 0 12 2Z\"/></svg>"],
+    ["Создание цифрового продукта","Создай продукт, настрой автоворонку в чат-боте и подбери способ приёма платежей, в том числе если у тебя пока нет ИП, ООО или статуса самозанятого.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10\"/></svg>"],
+    ["Трафик и продажи","Выбери каналы продвижения и начни привлекать клиентов.","<svg class=\"dash-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h16M6 16l5-5 4 3 5-7m-5 0h5v5\"/></svg>"]
+  ];
+  $("#dashChapters").innerHTML=chapterSummary.map(([title,description,symbol],index)=>{
+    const day=index+1;
+    const missions=M.map((mission,i)=>mission.day===day?i:-1).filter(i=>i>=0);
     const done=missions.filter(i=>S.done[i]).length;
     const finished=done===missions.length;
-    const active=left>0&&M[next].day===day.n;
+    const active=left>0&&M[next].day===day;
     return `<article class="dash-chapter${finished?" finished":active?" current":""}">
-      <div class="dash-row"><span>Глава ${day.n}${active?" · Сейчас":""}</span><span>${done}/${missions.length}</span></div>
-      <strong>${esc(day.title)}</strong><p>${esc(day.got)}</p></article>`;
+      <div class="dash-row"><span class="dash-chapter-label">${symbol} Глава ${day}${active?" · Сейчас":""}</span><span>${done}/${missions.length}</span></div>
+      <strong>${esc(title)}</strong><p>${esc(description)}</p>
+      <div class="dash-chapter-track"><progress value="${done}" max="${missions.length}" aria-label="Прогресс главы ${day}"></progress></div></article>`;
   }).join("");
-  $("#dashWeek").textContent=S.done[M.length-1]?"Первая неделя · итоги подведены":"После третьей главы — миссия первой недели: первые заявки и оплаты.";
+  $("#dashWeek").textContent=S.done[M.length-1]?"Выполнена":"";
 }
 
 /* ================= TIMER ================= */
