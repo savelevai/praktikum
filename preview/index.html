@@ -181,6 +181,19 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .final-sprites svg:first-child{width:clamp(40px,7vw,72px);opacity:.66}
 .final-sprites span{color:#54665C}
 .final-avatar figcaption{font-size:13px;font-weight:700;color:#245241}
+.final-calculator{margin-top:14px;padding:clamp(12px,3vw,20px);border:1px solid #D4E5D9;border-radius:12px;background:#F2F7F1}
+.final-calculator h3{font-size:clamp(16px,2.4vw,20px)}
+.final-calculator p{color:#40584D;font-size:14px}
+.final-calc-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:12px 0}
+.final-calc-inputs label{display:grid;align-content:space-between;gap:4px;min-width:0;font-size:13px;font-weight:600;color:#25483A}
+.final-calc-inputs input{width:100%;min-width:0;padding:9px 10px;border:1px solid #B9CEC0;border-radius:7px;color:#17251F;background:#fff;font:inherit;font-size:16px}
+.final-calc-inputs input:focus-visible{outline:2px solid #13775B;outline-offset:2px}
+.final-calculator .final-calc-hint{margin:0;color:#52675D;font-size:12px}
+.final-calc-result{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px;padding:11px 12px;border:1px solid #D4E5D9;border-radius:8px;background:#fff}
+.final-calc-result div{min-width:100px}
+.final-calc-result span{display:block;color:#40584D;font-size:12px}
+.final-calc-result strong{color:#13775B;font:700 clamp(20px,4vw,29px)/1.2 var(--f-display);overflow-wrap:anywhere}
+.final-calc-result p{flex:1 1 190px;margin:0;font-size:13px}
 .growth-stages{display:grid;gap:7px;margin-top:16px}
 .growth-stage{border:1px solid #DDE5DD;border-radius:11px;background:#F7F9F6}
 .growth-stage[open]{border-color:#9BBDAF;background:#fff}
@@ -196,15 +209,18 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .growth-copy ul{margin:8px 0 0;padding-left:20px}
 .growth-copy .growth-note{padding:8px 10px;border-left:2px solid #13775B;background:#EEF5EF;color:#294D3D}
 .final-offer{background:#13775B;border-color:#13775B;color:#fff}
-.final-offer .final-label{color:#E0F5E9}
+.final-offer h2{max-width:28ch}
+.final-offer h2 em{color:#FFE066;font-style:normal}
+.final-offer h3{margin-top:18px;font-size:16px}
 .final-offer-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 12px;padding:0;list-style:none}
 .final-offer-topics li{padding:8px 0 0;border-top:1px solid #FFFFFF52;font-size:14px}
 .final-offer-topics span{display:block;color:#E7F5ED}
 .final-page .final-offer-note{margin-bottom:10px}
-.final-join{display:inline-flex;align-items:center;gap:12px;margin-top:4px;padding:12px 18px;border-radius:9px;background:#fff;color:#0D5A44;font-size:15px;font-weight:700;text-decoration:none}
-.final-join:hover{background:#E7EFE8}
+.final-join-row{display:flex;justify-content:center;margin-top:18px}
+.final-join{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;border-radius:9px;background:#FFE066;color:#2C2B16;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
+.final-join:hover{background:#FFEB95}
 .final-join:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:580px){.final-hero,.final-offer-topics{grid-template-columns:1fr}.final-page{gap:10px}}
+@media(max-width:580px){.final-hero,.final-offer-topics{grid-template-columns:1fr}.final-page{gap:10px}.final-join{width:100%}}
 .format-pick{font-weight:700;min-height:44px}
 
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -1550,6 +1566,27 @@ function trackerHTML(){
 }
 
 
+function updateFinalCalculator(){
+  const price=$("#calcPrice"), goal=$("#calcGoal"), tax=$("#calcTax"), withholding=$("#calcWithholding");
+  const sales=$("#calcSales"), detail=$("#calcDetail");
+  const inputError=[price,goal,tax,withholding].some(field=>!field.validity.valid);
+  const remaining=10000-Math.round(tax.valueAsNumber*100)-Math.round(withholding.valueAsNumber*100);
+  if(inputError||remaining<=0){
+    sales.textContent="—";
+    detail.textContent=inputError
+      ?"Укажи цену и цель больше нуля. Налог и удержания можно оставить равными 0%."
+      :"Сумма налога и других удержаний должна быть меньше 100%.";
+    return;
+  }
+  const priceKopecks=Math.round(price.valueAsNumber*100);
+  const goalKopecks=Math.round(goal.valueAsNumber*100);
+  const netPerSale=priceKopecks*remaining;
+  const count=Math.ceil(goalKopecks*10000/netPerSale);
+  const format=new Intl.NumberFormat("ru-RU",{style:"currency",currency:"RUB",minimumFractionDigits:0,maximumFractionDigits:2});
+  sales.textContent=count.toLocaleString("ru-RU");
+  detail.textContent=`С продажи после удержаний: ${format.format(netPerSale/1000000)}. При ${count.toLocaleString("ru-RU")} продажах выручка составит ${format.format(count*priceKopecks/100)}, после удержаний останется около ${format.format(count*netPerSale/1000000)}.`;
+}
+
 function renderFinale(i){
   if(firstOpen()<i) return go(firstOpen());
   if(!S.done[i]){ S.done[i]=true; save(); }
@@ -1557,7 +1594,6 @@ function renderFinale(i){
   const rank=level();
   const sex=S.p.sex||"m";
   const price=Number(String(S.v.price||"").replace(/[\s₽]/g,""));
-  const sales=price>0?Math.ceil(100000/price):0;
   $("#mDay").textContent=DAYS[3].title;
   $("#mCount").textContent=`${M.length} из ${M.length} миссий`;
   const card=$("#card");
@@ -1577,7 +1613,21 @@ function renderFinale(i){
     </section>
     <section class="final-road">
       <h2>Как масштабировать продукт до 100 тыс. ₽ и выше</h2>
-      <p>${sales?`При цене ${rub(price)} ориентир в 100 тыс. ₽ — это ${sales.toLocaleString("ru-RU")} продаж. Расчёт показывает выручку до расходов.`:"Раздели 100 000 ₽ на цену продукта и округли вверх. Так ты узнаешь, сколько продаж нужно для этой цели."}</p>
+      <section class="final-calculator" id="finalCalculator" aria-labelledby="finalCalcTitle">
+        <h3 id="finalCalcTitle">Сколько продаж тебе нужно</h3>
+        <p>Поставь цель на месяц и укажи, что удерживается с каждой продажи.</p>
+        <div class="final-calc-inputs">
+          <label>Цена продукта, ₽<input id="calcPrice" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="${price>0?price:""}" required></label>
+          <label>Цель после удержаний, ₽<input id="calcGoal" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" value="100000" required></label>
+          <label>Налог, %<input id="calcTax" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="0" required></label>
+          <label>Комиссии и другие удержания, %<input id="calcWithholding" type="number" inputmode="decimal" min="0" max="99.99" step="0.01" value="0" required></label>
+        </div>
+        <p class="final-calc-hint">Оба процента считаются от полной цены продажи. Ставки введи сам. Фиксированные расходы в расчёт не входят.</p>
+        <div class="final-calc-result" role="status" aria-atomic="true">
+          <div><span>Продаж нужно</span><strong id="calcSales">—</strong></div>
+          <p id="calcDetail"></p>
+        </div>
+      </section>
       <div class="growth-stages">
         <details class="growth-stage">
           <summary><span class="growth-index">01</span><b>Повтори удачный формат</b></summary>
@@ -1622,19 +1672,22 @@ function renderFinale(i){
       </div>
     </section>
     <section class="final-offer">
-      <span class="final-label">Закрытое сообщество PINOK</span>
-      <h2>Хочешь масштабировать продукт до 200–300 тыс. ₽ выручки в месяц?</h2>
-      <p>Присоединяйся к закрытому сообществу <b>PINOK</b>, где уже более 100 участников создают, продвигают и развивают цифровые продукты. Приходи со своим продуктом: вместе выберем, что усилить на следующем этапе.</p>
+      <h2>Хочешь масштабировать продукт и выйти на <em>выручку от 200–300 тыс. ₽ в месяц?</em></h2>
+      <p>Присоединяйся к закрытому сообществу <b>PINOK</b>, где уже более 100 участников продвигают и развивают свои цифровые продукты.</p>
+      <h3>Внутри мы разбираем</h3>
       <ul class="final-offer-topics">
         <li><b>Каналы трафика</b><span>Как привлекать клиентов без постоянных затрат на рекламу.</span></li>
         <li><b>Рабочие связки и воронки</b><span>Как превращать просмотры и подписчиков в покупателей.</span></li>
         <li><b>Цифровые продукты</b><span>Востребованные форматы, идеи и модели монетизации.</span></li>
         <li><b>Контент и нейросети</b><span>Как создавать больше контента за меньшее время.</span></li>
-        <li><b>Автоматизация</b><span>Как развивать продажи и сокращать объём ручной работы.</span></li>
+        <li><b>Автоматизация</b><span>Как масштабировать продажи, сокращая объём ручной работы.</span></li>
       </ul>
-      <p class="final-offer-note">Ты уже сделал первый шаг. Теперь пора выстроить систему, которая поможет развивать твой цифровой бизнес.</p>
-      <a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в PINOK <span aria-hidden="true">→</span></a>
+      <p class="final-offer-note">Ты уже сделал первый шаг. Теперь пора выстроить систему, которая позволит развивать твой цифровой бизнес.</p>
+      <div class="final-join-row"><a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в сообщество</a></div>
     </section>`;
+  const calculator=$("#finalCalculator");
+  calculator.addEventListener("input", updateFinalCalculator);
+  updateFinalCalculator();
   renderTrack();
   window.scrollTo(0,0);
 }
