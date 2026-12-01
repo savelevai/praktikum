@@ -353,6 +353,48 @@ svg.px{shape-rendering:crispEdges;image-rendering:pixelated;display:block}
 .greet{font-size:15px;color:var(--accent);font-weight:600;margin:12px 0 0}
 footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Preview landing */
+#screen-start.landing{max-width:none;padding:0;background:#101817;color:#fff7de}
+.launch{max-width:1280px;margin:auto;padding:22px clamp(18px,5vw,76px) 76px}
+.launch-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #334740;font:600 11px/1.3 var(--f-mono);letter-spacing:.11em;color:#a6c1b2}
+.launch-top strong{color:#fff7de;font-family:var(--f-display);letter-spacing:.14em}
+.launch-main{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(28px,6vw,88px) 0}
+.launch h1{font-size:clamp(30px,5.25vw,74px);letter-spacing:-.06em;line-height:1.04}
+.launch h1 em{display:block;color:#ceff71;font-style:normal;margin-top:.14em}
+.launch-copy>p{max-width:48ch;color:#c1d5ca;margin:18px 0}
+.launch .launch-start{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:57px;padding:12px 24px;color:#162011;background:#ceff71;border:1px solid #dfffac;border-radius:6px;box-shadow:0 5px 0 #668d38;font-weight:700}
+.launch .launch-start:hover{background:#e2ffa5}
+.launch .launch-start::after{content:"→";font-size:1.3em}
+.launch button:focus-visible{outline:2px solid #fff7de;outline-offset:6px}
+.launch-stage{margin:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #52695e;border-radius:14px;background:#1a3028}
+.launch-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 68% 45%,#4a613b,transparent 58%),radial-gradient(circle,#cdeda254 1px,transparent 1.4px);background-size:auto,23px 23px}
+.launch-characters{display:grid;grid-template-columns:.75fr .96fr 1.2fr;align-items:end;gap:3px;padding:28px 6% 14px;min-height:clamp(150px,30vw,345px)}
+.launch-unit{text-align:center;min-width:0;color:#e3efdf;font:600 clamp(9px,1.15vw,13px)/1.3 var(--f-mono)}
+.launch-unit svg{display:block;width:100%;height:auto;margin:0 auto 4px;max-height:265px;shape-rendering:crispEdges;filter:drop-shadow(0 10px 0 #0c17117d)}
+.launch-unit:nth-child(2) svg{max-width:156px}
+.launch-unit:first-child svg{max-width:121px}
+.launch-unit:last-child{color:#ebffab}
+.launch-stage figcaption{padding:10px 14px;border-top:1px solid #52695e;color:#b9d1c3;font:500 11px/1.4 var(--f-mono);background:#14231d}
+.launch-details{padding:32px 0;border-top:1px solid #334740}
+.launch-details h2{font-size:clamp(21px,3vw,34px);letter-spacing:-.04em;margin-bottom:16px}
+.launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.launch-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.launch-grid article{padding:16px 18px;border:1px solid #334740;border-radius:8px;background:#17231f}
+.launch-grid b{color:#ceff71;font-size:15px}
+.launch-grid p,.launch .launch-note{margin:5px 0 0;color:#c1d5ca;font-size:14px}
+.launch-bottom{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.launch #btnReset{color:#fff7de;background:#25342d;border-color:#53675d}
+.launch .greet{color:#c1d5ca;font-size:14px;margin:12px 0 0}
+.type .type-desc,.type .type-fit{grid-column:1/-1;color:var(--fg);font-size:14px;line-height:1.42}
+.type .type-fit{color:var(--muted);font-size:13px}
+@media(max-width:740px){
+ .launch-main{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0 34px}
+ .launch-copy>p{margin:11px 0 14px;font-size:16px}
+ .launch-characters{min-height:0;padding:13px 10% 12px}
+ .launch-unit svg{max-height:126px}
+ .launch-grid,.launch-grid.two{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -371,47 +413,45 @@ footer{color:var(--muted);font-size:13px;padding:10px 0 30px}
 
 <main>
   <!-- Start -->
-  <section id="screen-start" class="wrap">
-    <div class="hero">
-      <span class="kicker">Игра-практикум · SAVELEV</span>
-      <h1>Запусти свой цифровой продукт <mark>за 3 дня</mark></h1>
-      <p class="lead">Ты выполняешь задания в реальной жизни, а твой персонаж растёт вместе с тобой: от новичка, который ничего не понимает, до предпринимателя со своим продуктом и первыми деньгами.</p>
 
-      <div class="evo" id="evo"></div>
-
-      <div class="ab">
-        <div class="a"><span class="pxl">Точка А</span><b>Сейчас</b><p>Хочу начать зарабатывать в интернете, но не знаю, что продавать. Нет продукта, нет системы, нет денег в онлайне.</p></div>
-        <div class="b"><span class="pxl">Точка Б</span><b>Через 3 дня</b><p>Есть свой цифровой продукт, воронка продаж, контент и первые результаты. Понятный план, что делать дальше, и понимание, как расти.</p></div>
+  <section id="screen-start" class="landing">
+    <div class="launch">
+      <div class="launch-top"><strong>SAVELEV</strong><span>ИГРА-ПРАКТИКУМ</span></div>
+      <div class="launch-main">
+        <div class="launch-copy">
+          <h1>Запусти свой цифровой продукт <em>за 3 дня</em></h1>
+          <p>Проверяй идеи, собирай продукт и запускай продажи. За каждую выполненную миссию твой персонаж получает опыт, а ты делаешь реальный шаг к первому доходу онлайн.</p>
+          <button class="launch-start" id="btnStart" type="button">Начать игру</button>
+          <p class="greet hidden" id="greet"></p>
+        </div>
+        <figure class="launch-stage">
+          <div class="launch-characters" id="launchCharacters" aria-hidden="true"></div>
+          <figcaption>Персонаж растёт вместе с твоим прогрессом</figcaption>
+        </figure>
       </div>
 
-      <div class="quest">
-        <span class="pxl">Главная миссия</span>
-        <p>Создать цифровой продукт, запустить его и заработать на нём реальные деньги. Каждая выполненная задача даёт опыт, а каждая продажа меняет жизнь твоего персонажа и твою жизнь в реальном времени.</p>
+      <section class="launch-details">
+        <h2>Путь на три дня</h2>
+        <div class="launch-grid">
+          <article><b>День 1 · Найди идею</b><p>Выбери посильный формат, проверь спрос и настрой приём оплаты.</p></article>
+          <article><b>День 2 · Собери продукт</b><p>Подготовь первую версию и настрой путь покупателя в чат-боте.</p></article>
+          <article><b>День 3 · Запусти продажи</b><p>Опубликуй контент, приведи первых людей к продукту и начни отслеживать результаты.</p></article>
+        </div>
+      </section>
+
+      <section class="launch-details">
+        <h2>С чего ты начинаешь?</h2>
+        <div class="launch-grid two">
+          <article><b>С нуля</b><p>Найди идею в том, что уже умеешь или знаешь. Собери простой продукт, который решает одну задачу покупателя.</p></article>
+          <article><b>Уже есть экспертиза</b><p>Упакуй то, за чем к тебе обращаются, в готовый продукт. Проверь, какие темы и каналы приводят заявки.</p></article>
+        </div>
+      </section>
+
+      <div class="launch-details launch-bottom">
+        <button class="launch-start" id="btnStartAgain" type="button">Начать игру</button>
+        <button class="iconbtn hidden" id="btnReset" type="button">Начать заново</button>
+        <p class="launch-note"><span id="sMissions">24</span> миссии · <span id="sPrompts">20</span> готовых промптов · прогресс сохраняется в браузере</p>
       </div>
-
-      <div class="road">
-        <h3>Твой путь</h3>
-        <ol id="roadList"></ol>
-      </div>
-
-      <div class="stats">
-        <div><b id="sMissions">24</b><span>миссии</span></div>
-        <div><b id="sPrompts">19</b><span>готовых промптов</span></div>
-        <div><b>1–2 ч</b><span>в день, не больше</span></div>
-      </div>
-
-      <ul class="rules">
-        <li><b>Это игра.</b> За каждую миссию +100 XP, за каждый пункт +10. Закрываешь день — персонаж получает новый уровень. Записываешь продажи в «Кассу» — у него появляются офис, машина, дом.</li>
-        <li><b>Одна задача за раз.</b> Видишь только текущую миссию. Сделал, нажал «Готово», получил следующую.</li>
-        <li><b>Таймер фокуса.</b> На каждую миссию отведено время. Запускай и не отвлекайся.</li>
-        <li><b>Промпты заполняются сами.</b> Твои ответы из прошлых миссий подставляются в следующие промпты. Копируешь, вставляешь в ChatGPT или Claude, получаешь результат.</li>
-        <li><b>Прогресс сохраняется.</b> Можно закрыть страницу и вернуться завтра.</li>
-      </ul>
-
-      <p class="greet hidden" id="greet"></p>
-      <button class="btn block" id="btnStart">Начать</button>
-      <p style="text-align:center;margin:12px 0 0"><button class="iconbtn hidden" id="btnReset" style="display:inline-flex">Начать заново</button></p>
-      <p class="smallnote" style="text-align:center;margin-top:16px;opacity:.7">Версия 1.6</p>
     </div>
   </section>
 
@@ -903,12 +943,12 @@ p20:{t:"Разбор результатов теста", x:`Я протести�
 };
 
 const TYPES = [
- ["Чек-лист","25 пунктов перед переездом","190–490 ₽",1],["Таблица / трекер","Трекер бюджета семьи","290–990 ₽",1],
- ["Промпт-пак","50 промптов для мастера маникюра","290–990 ₽",1],["Шаблоны","30 шаблонов сторис для кондитера","390–1490 ₽",2],
- ["Подборка / база","120 поставщиков упаковки","390–1990 ₽",2],["Мини-гайд","Как сдать на права с первого раза","390–990 ₽",2],
- ["Планер / программа","Тренировки дома на 4 недели","490–1490 ₽",2],["Готовый скилл","Скилл, который пишет 30 постов в твоём стиле","990–4990 ₽",2],
- ["Мини-курс","Монтаж рилс на телефоне за 3 урока","990–2990 ₽",3],["Марафон","21 день без сахара","490–1990 ₽",3],
- ["Закрытый клуб","Новое меню каждую неделю + чат","290–990 ₽/мес",3]
+ ["Чек-лист","25 пунктов перед переездом","190–490 ₽",1,"PDF или страница со списком действий, которые можно отмечать по порядку.","Для старта. Нужен понятный порядок действий. Можно без камеры."],["Таблица / трекер","Трекер бюджета семьи","290–990 ₽",1,"Таблица с колонками, подсчётами и примером заполнения. Покупатель делает свою копию.","Для старта. Достаточно базовых навыков работы с таблицами. Можно без камеры."],
+ ["Промпт-пак","50 промптов для мастера маникюра","290–990 ₽",1,"Документ с готовыми запросами к нейросети и примерами ответов.","Для старта. Можно собрать без аудитории, если проверить каждый запрос на реальной задаче. Камера не нужна."],["Шаблоны","30 шаблонов сторис для кондитера","390–1490 ₽",2,"Набор редактируемых макетов, документов или заготовок, куда покупатель подставляет свои данные.","Подойдёт, если уверенно работаешь в редакторе и можешь показать пример заполнения. Можно без камеры."],
+ ["Подборка / база","120 поставщиков упаковки","390–1990 ₽",2,"Каталог ссылок, контактов или инструментов с кратким описанием и критериями отбора.","Подойдёт новичку, который умеет находить, проверять и структурировать источники. Камера не нужна."],["Мини-гайд","Как сдать на права с первого раза","390–990 ₽",2,"Короткая PDF-инструкция с шагами, примерами и ответами на частые вопросы.","Подойдёт, если уже сам прошёл этот путь или проверил инструкцию. Можно без камеры."],
+ ["Планер / программа","Тренировки дома на 4 недели","490–1490 ₽",2,"Календарь или расписание с заданиями по дням и местом для отметок.","Нужно уметь разбить цель на реалистичные шаги. Можно без камеры."],["Готовый скилл","Скилл, который пишет 30 постов в твоём стиле","990–4990 ₽",2,"Файл или папка с инструкциями для ИИ, примерами и правилами запуска. Покупатель подключает их к своему инструменту.","Нужны навыки настройки ИИ и проверка на разных примерах. Для инструкции хватит текста или записи экрана."],
+ ["Мини-курс","Монтаж рилс на телефоне за 3 урока","990–2990 ₽",3,"Несколько коротких уроков с заданиями, собранных вокруг одного результата.","Подойдёт, если умеешь объяснять тему по шагам. Можно использовать текст, слайды или запись экрана."],["Марафон","21 день без сахара","490–1990 ₽",3,"Серия заданий по расписанию с напоминаниями и, при необходимости, обратной связью.","Потребуются участники и время на сопровождение. Можно вести текстом, если обещанный результат это допускает."],
+ ["Закрытый клуб","Новое меню каждую неделю + чат","290–990 ₽/мес",3,"Платная подписка на закрытый чат или канал с регулярными материалами и общением.","Лучше запускать, когда аудитория уже доверяет тебе и есть время регулярно вести сообщество. Камера зависит от программы клуба."]
 ];
 const CRIT = ["Боль острая, людям срочно нужно решение","Люди уже платят за похожее","Сделаю первую версию за 3 дня","Результат объясняется одним предложением","Знаю, где сидят эти люди"];
 
@@ -976,15 +1016,14 @@ function renderTrack(){
   $("#fill").style.width=pct()+"%";
   renderHUD();
 }
-function renderRoad(){
-  $("#roadList").innerHTML = MILESTONES.map((m,i)=>`<li class="${(i===0||dayDone(i))?"on":""}"><span class="dot">${i===0?"0":i<4?i:"7"}</span><div><b>${m.t}</b><span>${m.d}</span></div></li>`).join("");
-  $("#sMissions").textContent=M.length; $("#sPrompts").textContent=Object.keys(P).length;
-  const sx=S.p.sex||"m";
-  const shy=n=>esc(n).replace("Исследо","Исследо&shy;").replace("Предпри","Предпри&shy;").replace("Созда","Созда&shy;").replace("Покори","Покори&shy;");
-  const cur=level();
-  $("#evo").innerHTML=[1,2,3,4,5].map(l=>l<=cur
-    ? `<div class="${l===cur?"cur":""}">${charSVG(sx,l)}<span><b>LV${l}</b>${shy(LEVELS[l-1][sx==="f"?"f":"m"])}</span></div>`
-    : `<div class="locked">${charSVG(sx,l)}<span><b>LV${l}</b>???</span></div>`).join("");
+function renderLanding(){
+  $("#sMissions").textContent=M.length;
+  $("#sPrompts").textContent=Object.keys(P).length;
+  $("#launchCharacters").innerHTML=[
+    ["m", 1, "Новичок"],
+    ["f", 3, "Создательница"],
+    ["m", 5, "Предприниматель"]
+  ].map(([sex, rank, title])=>`<div class="launch-unit">${charSVG(sex,rank)}${title}</div>`).join("");
 }
 
 /* ================= TIMER ================= */
@@ -1250,7 +1289,7 @@ function blockHTML(b,bi){
   if(b.checks){ const st=S.checks[i]||[];
     return `<div class="block"><h3><span class="num">Чек</span>Отметь, что сделано</h3><ul class="checks">${b.checks.map((c,ci)=>`<li class="check${st[ci]?" on":""}" data-ck="${ci}" role="checkbox" aria-checked="${!!st[ci]}" tabindex="0"><span class="box">${CHECK_SVG}</span><span>${esc(G(c))}</span></li>`).join("")}</ul></div>`; }
   if(b.types){ const sel=S.v.types||[];
-    return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе по силам</h3><div class="types">${TYPES.map(([n,ex,pr,lv])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="ex">${esc(ex)}</span><span class="lv">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
+    return `<div class="block"><h3>Нажми на 3–4 формата, которые тебе по силам</h3><div class="types">${TYPES.map(([n,ex,pr,lv,description,fit])=>`<button class="type${sel.includes(n)?" on":""}" data-type="${esc(n)}" aria-pressed="${sel.includes(n)}"><b>${esc(n)}</b><span class="pr">${pr}</span><span class="type-desc">${esc(description)}</span><span class="ex">Пример · ${esc(ex)}</span><span class="type-fit">${esc(fit)}</span><span class="lv" aria-label="Сложность ${lv} из 3">${"●".repeat(lv)}${"○".repeat(3-lv)}</span></button>`).join("")}</div><p class="pnote">Выбрано: <b id="typesCount">${sel.length}</b>. Эти форматы подставятся в промпт распаковки.</p></div>`; }
   if(b.wordstat){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
     return `<div class="block"><h3>Сколько запросов в месяц?</h3>${ids.map(k=>{const n=+(S.ws[k]||0);return `<label class="field"><span>${esc(S.v[k])}</span><input type="number" inputmode="numeric" min="0" data-ws="${k}" value="${S.ws[k]||""}" placeholder="число из Wordstat"><small data-wsv="${k}">${wsVerdict(n)}</small></label>`}).join("")}</div>`; }
   if(b.score){ const ids=["f1","f2","f3"].filter(k=>S.v[k]); if(!ids.length) return `<p class="tip">Сначала запиши идеи-финалисты в миссии «Распакуй себя».</p>`;
@@ -1363,7 +1402,7 @@ function show(screen){
   $("#screen-mission").classList.toggle("hidden",screen!=="mission");
   $("#top").classList.toggle("hidden",screen!=="mission");
   $("#actions").classList.toggle("hidden",screen!=="mission");
-  if(screen==="start") renderRoad();
+
 }
 function go(i,dir=1){ S.cur=Math.max(0,Math.min(M.length-1,i)); save(); renderMission(dir); }
 function complete(){
@@ -1440,7 +1479,7 @@ document.addEventListener("click",e=>{
     if(ch.dataset.multi){ const a=S.v[k]||[]; S.v[k]=a.includes(o)?a.filter(x=>x!==o):[...a,o]; ch.classList.toggle("on"); }
     else { S.v[k]=o; ch.parentElement.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===ch)); if(k==="path"){ save(); renderMission(0); return; } }
     save(); updatePrompts(); return; }
-  const ty=t.closest("[data-type]"); if(ty){ const a=S.v.types||[], n=ty.dataset.type; S.v.types=a.includes(n)?a.filter(x=>x!==n):[...a,n]; ty.classList.toggle("on"); $("#typesCount").textContent=S.v.types.length; save(); return; }
+  const ty=t.closest("[data-type]"); if(ty){ const a=S.v.types||[], n=ty.dataset.type; S.v.types=a.includes(n)?a.filter(x=>x!==n):[...a,n]; ty.classList.toggle("on",S.v.types.includes(n)); ty.setAttribute("aria-pressed",String(S.v.types.includes(n))); $("#typesCount").textContent=S.v.types.length; save(); return; }
   const sc=t.closest("[data-sc]"); if(sc){ const k=sc.dataset.sc; S.scores[k]=S.scores[k]||[]; S.scores[k][+sc.dataset.c]=+sc.dataset.n; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); return; }
   const w=t.closest("[data-win]"); if(w){ S.v.idea=S.v[w.dataset.win]; save(); $("#score").innerHTML=scoreHTML(["f1","f2","f3"].filter(x=>S.v[x])); confetti(40,.6); toast("Идея выбрана"); return; }
   const rt=t.closest("[data-rate]"); if(rt){ S.rating=+rt.dataset.rate; save(); document.querySelectorAll("#rating button").forEach(b=>b.classList.toggle("on",b===rt)); $("#rateV").textContent=rateVerdict(S.rating); if(S.rating>=8) confetti(40,.6); return; }
@@ -1487,9 +1526,11 @@ $("#btnHero").onclick=openHero;
 $("#btnCash").onclick=openCash;
 
 /* ================= INIT ================= */
-renderRoad();
+renderLanding();
+$("#btnStartAgain").onclick=()=>$("#btnStart").click();
 if(S.started && Object.keys(S.done).length){
   $("#btnStart").textContent=`Продолжить: миссия ${S.cur+1} из ${M.length}`;
+  $("#btnStartAgain").textContent=$("#btnStart").textContent;
   $("#btnReset").classList.remove("hidden");
 }
 if(S.p.name){ const g=$("#greet"); g.textContent=`С возвращением, ${S.p.name}! Твоя цель: ${S.p.goal||"не указана"}`; g.classList.remove("hidden"); }
