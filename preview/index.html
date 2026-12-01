@@ -181,15 +181,30 @@ input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 .final-sprites svg:first-child{width:clamp(40px,7vw,72px);opacity:.66}
 .final-sprites span{color:#54665C}
 .final-avatar figcaption{font-size:13px;font-weight:700;color:#245241}
-.final-road ol{display:grid;gap:8px;margin:12px 0 0;padding-left:22px;font-size:14px;color:#40584D}
-.final-road li::marker{font-weight:700;color:#13775B}
+.growth-stages{display:grid;gap:7px;margin-top:16px}
+.growth-stage{border:1px solid #DDE5DD;border-radius:11px;background:#F7F9F6}
+.growth-stage[open]{border-color:#9BBDAF;background:#fff}
+.growth-stage summary{display:grid;grid-template-columns:30px minmax(0,1fr) 18px;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border-radius:10px;list-style:none;cursor:pointer;font-size:15px;line-height:1.35}
+.growth-stage summary::-webkit-details-marker{display:none}
+.growth-stage summary::after{content:"＋";color:#13775B;text-align:center}
+.growth-stage[open] summary::after{content:"−"}
+.growth-stage summary:hover,.growth-stage[open] summary{background:#EAF3EC}
+.growth-stage summary:focus-visible{outline:2px solid #13775B;outline-offset:3px}
+.growth-index{display:grid;place-items:center;min-height:28px;border-radius:6px;color:#176044;background:#E0EEE4;font:600 11px/1 var(--f-mono)}
+.growth-copy{padding:0 14px 14px;color:#40584D}
+.growth-copy p,.growth-copy ul{font-size:14px;line-height:1.55}
+.growth-copy ul{margin:8px 0 0;padding-left:20px}
+.growth-copy .growth-note{padding:8px 10px;border-left:2px solid #13775B;background:#EEF5EF;color:#294D3D}
 .final-offer{background:#13775B;border-color:#13775B;color:#fff}
 .final-offer .final-label{color:#E0F5E9}
-.final-offer ul{display:grid;gap:4px;padding-left:19px;margin:12px 0;font-size:14px}
+.final-offer-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:16px 0 12px;padding:0;list-style:none}
+.final-offer-topics li{padding:8px 0 0;border-top:1px solid #FFFFFF52;font-size:14px}
+.final-offer-topics span{display:block;color:#E7F5ED}
+.final-page .final-offer-note{margin-bottom:10px}
 .final-join{display:inline-flex;align-items:center;gap:12px;margin-top:4px;padding:12px 18px;border-radius:9px;background:#fff;color:#0D5A44;font-size:15px;font-weight:700;text-decoration:none}
 .final-join:hover{background:#E7EFE8}
 .final-join:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(max-width:580px){.final-hero{grid-template-columns:1fr}.final-page{gap:10px}}
+@media(max-width:580px){.final-hero,.final-offer-topics{grid-template-columns:1fr}.final-page{gap:10px}}
 .format-pick{font-weight:700;min-height:44px}
 
 .checks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -1563,21 +1578,61 @@ function renderFinale(i){
     <section class="final-road">
       <h2>Как масштабировать продукт до 100 тыс. ₽ и выше</h2>
       <p>${sales?`При цене ${rub(price)} ориентир в 100 тыс. ₽ — это ${sales.toLocaleString("ru-RU")} продаж. Расчёт показывает выручку до расходов.`:"Раздели 100 000 ₽ на цену продукта и округли вверх. Так ты узнаешь, сколько продаж нужно для этой цели."}</p>
-      <ol>
-        <li><b>Повтори удачный формат.</b> Выбери один канал и выпусти ещё три материала по одной гипотезе. Сравни, сколько людей дошли до подарка.</li>
-        <li><b>Найди, где теряются покупатели.</b> Если мало переходов, проверь призыв и ссылку. Если подарок забирают, но покупок мало, уточни предложение и покажи, что входит в продукт.</li>
-        <li><b>Увеличивай объём постепенно.</b> Повторяй то, что приносит переходы и покупки. Второй канал подключай, когда можешь регулярно выпускать контент в первом.</li>
-      </ol>
+      <div class="growth-stages">
+        <details class="growth-stage">
+          <summary><span class="growth-index">01</span><b>Повтори удачный формат</b></summary>
+          <div class="growth-copy"><p>Найди контент, который уже привлекает внимание аудитории, и сделай на его основе несколько вариаций.</p><p class="growth-note"><b>Практическая фишка.</b> Из одной удачной темы сделай пять материалов с разными заголовками, визуалами и заходами. Сравни просмотры и переходы в воронку.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">02</span><b>Найди, где теряются покупатели</b></summary>
+          <div class="growth-copy"><p>Отслеживай весь путь клиента: просмотр контента → переход → получение подарка → знакомство с продуктом → покупка.</p><p>Если мало переходов, проверь заголовок, призыв и ссылку. Если подарок забирают, но покупок мало, пересмотри предложение, покажи продукт изнутри и ответь на частые возражения.</p><p class="growth-note"><b>Инструменты.</b> Яндекс Метрика, UTM-метки, статистика чат-бота и платёжной системы.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">03</span><b>Увеличивай объём постепенно</b></summary>
+          <div class="growth-copy"><p>Сначала добейся регулярных переходов и продаж из одного канала, затем подключай следующий.</p><p class="growth-note"><b>Практическая фишка.</b> Если формат уже приводит покупателей, увеличивай количество качественного контента в этом формате.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">04</span><b>Создай контент-конвейер</b></summary>
+          <div class="growth-copy"><p>Из одного полезного материала можно сделать:</p><ul><li>5 изображений для Pinterest</li><li>3 коротких вертикальных видео</li><li>5 публикаций для Threads</li><li>1 SEO-статью</li><li>2 поста для Telegram</li></ul><p>Начни с форматов для работающего канала. Остальную подборку используй, когда будешь готов тестировать другие площадки.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">05</span><b>Автоматизируй повторяющиеся действия</b></summary>
+          <div class="growth-copy"><p>Выпиши всё, что делаешь вручную: создание контента, публикации, выдачу подарка, ответы на вопросы, приём оплаты и предоставление доступа.</p><p>Автоматизируй по одному процессу. Начни с самого частого, например с выдачи подарка, и проверь, что он работает, когда тебя нет за компьютером.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">06</span><b>Возвращай тех, кто не купил сразу</b></summary>
+          <div class="growth-copy"><p>Продли цепочку в боте на 5–7 дней после выдачи подарка. Добавь полезный материал, демонстрацию продукта, реальные результаты покупателей, ответы на вопросы и повторное предложение.</p><p class="growth-note"><b>Практическая фишка.</b> Пусть каждое сообщение само по себе помогает решить задачу. Останови напоминания для тех, кто уже купил.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">07</span><b>Увеличивай средний чек</b></summary>
+          <div class="growth-copy"><p>Подготовь дополнительное предложение для тех, кто уже получил пользу от основного продукта: расширенную инструкцию, шаблоны, набор инструментов или персональную консультацию.</p><p class="growth-note"><b>Практическая фишка.</b> Предлагай следующий продукт, когда покупатель получил первый результат и у него появилась новая задача.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">08</span><b>Создавай накопительный трафик</b></summary>
+          <div class="growth-copy"><p>Добавляй материалы, которые люди могут находить спустя время, например SEO-статьи и пины по конкретным вопросам аудитории.</p><p class="growth-note"><b>Практическая фишка.</b> Собери 30–50 поисковых запросов и постепенно выпускай материалы, которые отвечают на них. Так из отдельных публикаций получится библиотека по теме.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">09</span><b>Улучшай продукт на основе покупателей</b></summary>
+          <div class="growth-copy"><p>Прежде чем делать новый продукт, задай покупателям три вопроса:</p><ul><li>Почему ты решил приобрести продукт?</li><li>Что оказалось самым полезным?</li><li>Какой следующий результат ты хочешь получить?</li></ul><p class="growth-note"><b>Практическая фишка.</b> Используй реальные формулировки покупателей в заголовках и описаниях. По ответам реши, что улучшить и какой материал сделать следующим.</p></div>
+        </details>
+        <details class="growth-stage">
+          <summary><span class="growth-index">10</span><b>Управляй бизнесом через цифры</b></summary>
+          <div class="growth-copy"><p>Раз в неделю фиксируй количество публикаций, просмотры, переходы в воронку, полученные контакты, покупки, выручку, расходы и конверсию в продажу.</p><p>Выбери один показатель, который сейчас ограничивает рост, и работай над ним следующую неделю.</p><p class="growth-note"><b>Главный принцип масштабирования.</b> Делай больше того, что приносит результат.</p></div>
+        </details>
+      </div>
     </section>
     <section class="final-offer">
       <span class="final-label">Закрытое сообщество PINOK</span>
-      <h2>Хочешь выйти на 200–300 тыс. ₽ выручки?</h2>
-      <p>Приходи со своим продуктом. Вместе с командой выберем цель и каналы, где есть твоя аудитория, и составим план продвижения.</p>
-      <ul>
-        <li>Разбираем каналы органического трафика под твой продукт.</li>
-        <li>Готовим контент и тестируем подачу, которая ведёт людей к покупке.</li>
-        <li>По результатам решаем, что повторять и куда расширяться дальше.</li>
+      <h2>Хочешь масштабировать продукт до 200–300 тыс. ₽ выручки в месяц?</h2>
+      <p>Присоединяйся к закрытому сообществу <b>PINOK</b>, где уже более 100 участников создают, продвигают и развивают цифровые продукты. Приходи со своим продуктом: вместе выберем, что усилить на следующем этапе.</p>
+      <ul class="final-offer-topics">
+        <li><b>Каналы трафика</b><span>Как привлекать клиентов без постоянных затрат на рекламу.</span></li>
+        <li><b>Рабочие связки и воронки</b><span>Как превращать просмотры и подписчиков в покупателей.</span></li>
+        <li><b>Цифровые продукты</b><span>Востребованные форматы, идеи и модели монетизации.</span></li>
+        <li><b>Контент и нейросети</b><span>Как создавать больше контента за меньшее время.</span></li>
+        <li><b>Автоматизация</b><span>Как развивать продажи и сокращать объём ручной работы.</span></li>
       </ul>
+      <p class="final-offer-note">Ты уже сделал первый шаг. Теперь пора выстроить систему, которая поможет развивать твой цифровой бизнес.</p>
       <a class="final-join" href="${PINOK_ACCESS_URL}" target="_blank" rel="noopener noreferrer">Вступить в PINOK <span aria-hidden="true">→</span></a>
     </section>`;
   renderTrack();
